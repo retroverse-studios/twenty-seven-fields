@@ -36,4 +36,19 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 
 **Decided by Michael.** *Combat* is the base. The twenty-seven fields stay as an idea. The world comes first. A journal is kept from the first day.
 
-**Open.** Whether he likes the rule and the story; everything in "Open questions" in `docs/ideas.md`.
+**Open.** Everything in "Open questions" in `docs/ideas.md`.
+
+### 4. Timers, grind and the missing field
+
+**Asked.** Whether every field is still timed, and how you get from one to the next. Michael said it sounded as if every map had to be played, which "could feel like a grind". He checked that the playfields would be our own and that twenty-seven is a homage. For the arcade game he wants a tool people download to patch their own ROM; he considered a web app and turned it down, because it might feel as if it runs on our server. He wants a real story with goals, and suggested the missing field is hidden in the centre and stops the war.
+
+**Turned down or changed.**
+
+- A clock on each field. Now one bell for the whole country.
+- The model's twenty-eighth field off the edge of the map, where the bell could not be heard. Michael's centre is better: the bell itself stands there, and it can be followed by ear.
+
+**Came back.** About seven fields needed out of twenty-seven, with more clues than the player has to find. Driving off the screen edge in place of portals. Three questions, one after another, in place of ranks. A patching tool that is one page saved to disk.
+
+**Decided by Michael.** Our own playfields. Twenty-seven as homage. No need to play every field. The search for a missing field is the story. A downloaded tool for the arcade patch.
+
+**Open.** Whether the opponent or the world is built first.

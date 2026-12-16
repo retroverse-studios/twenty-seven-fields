@@ -1,6 +1,6 @@
 # Twenty-Seven Fields: the concept so far
 
-Written 2026-12-17. **Everything here is a proposal unless it is listed under "What Michael has said".** Nothing has been built or tested.
+Written 2026-12-17, and changed the same day after Michael's questions. **Everything here is a proposal unless it is listed under "What Michael has said".** Nothing has been built or tested.
 
 **Spoilers.** This file gives away the story.
 
@@ -11,6 +11,10 @@ Written 2026-12-17. **Everything here is a proposal unless it is listed under "W
 - The map of twenty-seven fields is "a very cool idea".
 - The map must not become a picture of the console's buttons. The world is the reason to play, and not an easier way to reach the variations.
 - Free roaming is one thing a player can do, among others. There should be quests, a main story and an objective.
+- Playing every field must not be needed. It would be a grind. Some players will do it anyway.
+- Twenty-seven, the tank, the biplane and the jet are a homage. The playfields are our own.
+- He likes the search for a missing field that ends the war, and suggested hiding it in the centre.
+- The arcade game is the player's own *Combat* ROM, changed by a tool they download. Not a web app, since that could feel as if it runs on our server.
 
 ## The test for every place
 
@@ -26,26 +30,50 @@ Take that as the truth about a country:
 
 It has gone on so long that people farm round it. They know which fields are fought over and at what hour, and they cross between bells.
 
-## Why you fight
+## One bell, not twenty-seven clocks
 
-Winning a field does not win the war. It makes that field quiet until the next bell. While it is quiet you can cross it, search it, or bring someone over.
+No field has its own timer. The whole country shares one bell, every few minutes (the figure needs play to set).
+
+Winning a field does not win the war. A few hits and the other tank pulls back, and the field is quiet until the next bell. While it is quiet you can cross it, search it, or bring someone over.
 
 So a fight buys time, and the time is spent in the world. Fields go back to being fought over. What you do for people stays done: a mended bridge, a moved family, a lit lamp. The war resets and the country does not.
+
+## Getting about
+
+- **Drive off the edge of the screen and you are in the next place**, as in *Dot & Dash*. No portals and no picking a fight from a list.
+- **A field can be crossed without fighting:** slip through the hedges, go round, wait for a quiet hour, or win it.
+- **The tank** goes next door. **The biplane** flies over walls and rivers, between airfields. **The jet** crosses the country. Each new machine makes the world smaller and shows more of it.
+
+## Not a grind
+
+- The main story needs about seven of the twenty-seven fields.
+- There are more clues than you need. Any four of seven are enough to find the missing field, so two players can finish by different roads.
+- The other fields are there for people, work, short cuts and secrets. Skipping them costs nothing.
+- Nothing in the game counts fields won as progress.
 
 ## The mystery
 
 On the first screens there is a wrecked tank, burnt out, with grass growing through it. In a war where nothing is destroyed, that cannot be.
 
-The trail leads to a twenty-eighth field. The map has no place for it, and from the air you can see a road that runs off the map's edge towards it. There the bell cannot be heard, and a shell does what a shell does.
+Everyone will tell you there are twenty-seven fields, and every map shows twenty-seven. There are twenty-eight. The missing one is in the middle, and the map does not show a gap. It is drawn as if the fields on either side touch.
 
-The truth: the bell is what brings everyone back. Nobody evil is behind it. The two quartermasters, one on each side, have wound it together for longer than anyone knows, because it keeps their drivers alive. It also means the war can never end.
+How a player can find it:
+
+- **The bell is louder the nearer you are to the centre.** The console has sixteen steps of volume.
+- A road between two neighbours bends for no reason.
+- A farmer says the walk takes longer than the map says.
+- From the jet, one cloud never moves.
+
+The missing field is where the bell stands. It stopped once, for one day, and the wreck is from that day. Nobody evil is behind it. The two quartermasters, one on each side, have wound the bell together for longer than anyone knows, because it keeps their drivers alive. It also means the war can never end.
+
+*Long Haul* already has a dark patch in the middle of its chart. The difference has to be kept: there the hole is plain from the first minute, and here the map lies and the player catches it out.
 
 ## The choice
 
 - **Stop the bell.** The war can end. From then on, anyone who is hit is gone.
 - **Keep it wound.** Nobody dies, and nobody goes home.
 
-The last scene is one more round of *Combat* against the rival, with the bell stopped. You can win it. Or nobody fires until the time runs out, and that ends the war. The rival holds fire only if you have earned it. With a second person on the other joystick, the two of you have to trust each other.
+The last scene is one more duel against the rival, in the missing field, with the bell stopped. You can win it. Or nobody fires until the time runs out, and that ends the war. The rival holds fire only if you have earned it. With a second person on the other joystick, the two of you have to trust each other.
 
 ## The rival
 
@@ -53,9 +81,19 @@ The other tank. The same driver each time, who is hit and gets up as you do. The
 
 A second player can pick up the other joystick at any time and drive the rival.
 
+## What the player is trying to do
+
+There is always one question to answer, and it changes three times. There are no ranks.
+
+| Part | The question | What you gain |
+| --- | --- | --- |
+| 1. The wreck | How can a tank be destroyed here? | People who trust you, then the biplane |
+| 2. The map | Why does the map not add up? | The jet, and a map you have corrected yourself |
+| 3. The bell | Should it ring again? | The ending you choose |
+
 ## The country
 
-- **Twenty-seven fields** where the fighting is, and perhaps thirty quiet places between: a town, farms, a ford, two depots, an airfield, a bell tower. *Dot & Dash* holds sixty rooms in 32K, so the number is possible.
+- **Twenty-seven fields** where the fighting is, and perhaps thirty quiet places between: a town, farms, a ford, two depots, airfields. *Dot & Dash* holds sixty rooms in 32K, so the number is possible.
 - **Three heights of one country.** The ground, by tank. The low cloud, by biplane. The high sky, by jet. From above you see what walls hide below. Fields are spread where the country needs them, and not nine to a row.
 - **The map** is a strip at the top or on a held button. It starts dark and shows what you have seen, who holds each field, and the rival when someone has told you.
 
@@ -82,13 +120,13 @@ A few fields per kind, each with one thing found nowhere else. If twenty-seven c
 | The far bank of the river | The ford at low water, or a ferry once its owner trusts you |
 | The walled depot | The biplane, or papers from the quartermaster |
 | The marsh at night | Someone who knows the way, or your own memory |
-| The road off the map | The jet to see it, the tank to drive it |
+| The missing field | Enough clues to know where it is. The road was always there |
 
 At least two of these can be opened in either order.
 
 ## Things to do
 
-- **The main story**, about seven steps, waiting until you want it: the wreck, its driver's name, the other side's record of the same day, the bell tower, the two quartermasters, the road, the twenty-eighth field.
+- **The main story**, about seven steps, waiting until you want it: the wreck, its driver's name, the other side's record of the same day, the map that does not add up, the two quartermasters, the missing field, the bell.
 - **Work for people:** tow, carry, escort across a quiet field before the bell, find, mend.
 - **The war**, for its own sake: how many fields can be quiet at once?
 - **Exploring**, with the map filling in.
@@ -112,9 +150,15 @@ Two powers, with standing kept for each, could carry over. Ranks probably should
 
 | Part | Proposal |
 | --- | --- |
-| **Arcade game** | The real *Combat* with a computer opponent added. The player supplies their own copy and a small tool adds our part. We never share Atari's program |
+| **Arcade game** | The real *Combat* with a computer opponent added. The player supplies their own ROM and downloads our tool, which adds our part on their own machine. We never share Atari's program or link to it |
 | **Open-world game** | Our own program, pictures and name, with the handling matched to *Combat* by measuring it |
 | **What is shared** | The opponent. It decides stick directions and fire, so the same brain can drive a tank in either game |
+
+The tool: one web page saved as a file. It is downloaded once, opens by double-click, needs no installing and works with the network off. It contains only our own bytes, checks that the ROM is one it knows, and writes a new file beside it. A standard patch file can sit next to it for people who have their own patching program.
+
+Keep the patch in its own repo, under its own name, so that a complaint about one project does not touch the other.
+
+The open-world game uses none of *Combat*'s playfields, pictures, sounds, code or name.
 
 Why the open world cannot run inside the original: its two players use both of the console's main movable pictures, its arenas have no way out, and it has no idea of a place. The world would be menus between fights.
 
@@ -133,7 +177,7 @@ A patch avoids sharing Atari's program. It is common among hobbyists and is not 
 
 ## Open questions
 
-1. Does the rule hold up: do fights feel worth it if fields go back?
+1. Do fights feel worth it if fields go back at the bell? How long between bells?
 2. Is a computer tank fun to fight in a maze? This is the first thing to test.
 3. Tone. A cartoon war with a sad centre, or sadder throughout?
 4. Cartridge size: 32K like *Dot & Dash*, or the larger kind used for *Long Haul*, which runs on fewer flash cartridges.
