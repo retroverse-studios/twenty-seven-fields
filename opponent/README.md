@@ -4,35 +4,53 @@ Adds a computer player to the fourteen tank games of *Combat* (Atari, 1977). You
 
 It will move to its own repo, under its own name, before anything is published.
 
-**Status, 2026-12-17:** a first build. It plays all fourteen tank games. The plane games are unchanged and need two people.
+**Status, 2026-12-17:** it plays all fourteen tank games at three levels. The plane games are unchanged and need two people. There are two cartridges to choose from:
+
+| | 4K | 8K |
+| --- | --- | --- |
+| | ![The 4K cartridge's name and menu](../docs/img/title-4k.png) | ![The 8K cartridge's title screen](../docs/img/title-8k.png) |
+| Size | One bank, no bank switching. One byte is left | Two banks (F8). The title has a bank of its own |
+| Title | The name and the kind of game, over the field you are about to play | The name, two machines chasing each other, and the options in words |
+| Game | Left and right: number on the left | First line: kind. Second line: number |
+| Level | Up and down: number on the right. 0 two people, 1 easy, 2 normal, 3 hard | Third line |
+| Start | Press and let go of the button, or RESET | The same |
+| After a game | The score stays. The menu works again after three seconds | The button or SELECT goes back to the title |
 
 ## Build and play
 
 Put your own 2K ROM at `rom/combat.a26`. You need `dasm`, Python 3 and Stella.
 
 ```
-make        build build/combat-opponent.bin
-make run    play it in Stella
-make test   play all fourteen games in an emulator with no window
+make          build both
+make run      play the 8K one in Stella
+make run4     play the 4K one
+make plain    a 4K one with no name and no menu
+make test     work the menus and play all fourteen games in an emulator with no window
 ```
+
+Add `LEVEL=1`, `2` or `3` for the level at power on, and `NAME=WORD` for another name on the title. After changing either, use `make -B`.
 
 | In Stella | Key |
 | --- | --- |
-| Choose a game | F1 (Fn+F1 on a Mac laptop) |
-| Start | F2 (Fn+F2 on a Mac laptop) |
-| Drive and fire | Arrow keys and Space |
+| Menu, drive and fire | Arrow keys and Space |
+| Start (RESET) | F2 (Fn+F2 on a Mac laptop) |
+| Next game (SELECT) | F1 (Fn+F1 on a Mac laptop) |
 
 The computer has the blue tank on the right. If anyone touches the second joystick it hands over to them until the next game.
+
+The kinds of game are our own short names. The manual calls GHOST "Invisible Tank".
 
 ## How it works
 
 - **It only moves the second joystick.** Turning, driving, shooting and being hit all work as they do for a person.
-- **Four places in the original are changed**, 18 bytes in all: where it reads the joysticks, where it reads a button, where it moves something sideways, and once in its main loop. The cartridge grows from 2K to 4K.
+- **Four places in the original are changed**: where it reads the joysticks, where it reads a button, where it moves something sideways, and once in its main loop. The 4K menu changes two more: the start, and the first line of the field.
 - **Where am I?** The original does not know where a tank is from side to side, so the opponent adds up every sideways move.
 - **Can I see you?** It walks along the line between the two tanks and looks for walls.
 - **How do I get there?** `tools/routes.py` works out turning points for each maze from your ROM, and a table says which to go to next.
 - **Invisible tanks.** It uses only what is on the screen: it heads for where it last saw you.
 - **Bouncing shells.** When a shot must bounce to count, it aims at your reflection in a wall.
+- **Levels.** Easy looks for you, and is ready to fire, every four seconds, and rests half the time. Normal looks every second. Hard never stops looking. So the way to beat the lower levels is to keep moving.
+- **After a miss** it goes somewhere else before it tries again.
 - **It thinks in slices**, a few steps a frame, and does nothing on a frame where the original is busy.
 
 ## What has been checked
@@ -41,6 +59,16 @@ In the 6502.ts emulator, by `tools/test.mjs`, with a scripted player in place of
 
 - About two minutes of each of the fourteen games. Every frame was 263 lines, the same as the original.
 - It scored in every one, against a player that wanders about at random.
+- The levels differ. Hits by the computer and by the player, added up over games 1 to 5:
+
+  | Player | Easy | Normal | Hard |
+  | --- | --- | --- | --- |
+  | Stands still | 18-0 | 33-0 | 39-0 |
+  | Wanders, fires a little | 19-7 | 27-5 | 44-3 |
+  | Wanders, fires a lot | 10-21 | 33-11 | 43-5 |
+
+- Both menus, with `tools/test-menus.mjs`: every choice, every game started from the 8K title, and the way back.
+- Stella reads the two files as 4K and as F8.
 - The tracked position matched the picture in all 77 places it was compared.
 - The second joystick takes over, and RESET gives it back.
 
@@ -48,10 +76,13 @@ Cartographer's check against a second emulator (Gopher2600) says the two disagre
 
 ## Known faults
 
-- One level only. In the open field it rarely misses a tank that stands still.
-- It sometimes fires at a wall corner several times before moving on.
-- In the bouncing-shell games it plays less well than in the others.
-- 69 bytes are left in the 4K cartridge, so a menu or a second level needs 8K.
+- In the bouncing-shell games it plays less well than in the others, at any level.
+- In the 4K cartridge, pressing SELECT past game 27 makes the picture jump once. The joystick does not.
+- Going between the title and a game in the 8K cartridge makes one or two frames a few lines too long.
+
+## Before this is published
+
+*Combat* is Atari's name. The name on the title is drawn by our tool, so it can be changed with one word. Decide which word the public version draws.
 
 ## Thanks
 

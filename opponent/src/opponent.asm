@@ -8,9 +8,29 @@
 ; driving, shooting and being hit all work as they do for a person. Touch the
 ; real second joystick and it hands over until the next game.
 
+; MENU says which cartridge this is for:
+;   0  4K, as the original: SELECT and RESET only
+;   1  4K, with a name and a menu on the original's own select screen
+;   2  8K, with a title screen in a bank of its own (title.asm)
+; DEFLEVEL is the computer's level at power on: 1 easy, 2 normal, 3 hard.
+
 	processor 6502
 
+	IFNCONST MENU
+MENU	= 1
+	ENDIF
+	IFNCONST DEFLEVEL
+DEFLEVEL = 2
+	ENDIF
+
 ; --- the console ---
+WSYNC	= $02
+COLUPF	= $08
+COLUBK	= $09
+CTRLPF	= $0A
+PF0	= $0D
+PF1	= $0E
+PF2	= $0F
 HMP0	= $20
 CXP1FB	= $33		; bit 7: the second tank touched a wall
 INPT4	= $3C
@@ -20,21 +40,30 @@ SWCHB	= $0282
 INTIM	= $0284		; what is left of the time before the picture, in 64s
 
 ; --- places in the original's memory, from the published disassembly ---
+BINvar	= $80		; the game, from 0
+BCDvar	= $81		; the same from 1, in tens and units
 BILLIARD = $84		; bit 6: a shot must bounce before it counts
 GUIDED	= $83		; bit 7: shells steer with the tank
 CLOCK	= $86		; counts frames
+SHOWSCR	= $87		; $0F: show the right score too
 GameOn	= $88		; bit 7: a game is being played
 DIRECTN	= $95		; headings: 0 right, 4 up, 8 left, 12 down
 MisLife	= $99		; shell in flight if not 0
 GameTimer = $DD
+SCORE	= $A1
 GAMVAR	= $A3		; which game
 TankY0	= $A4
 TankY1	= $A5
 MissileY1 = $A7
 Color0	= $D6
+ColorPF	= $DA
 ColorBK	= $DB
 LORES	= $B5		; where the walls are drawn from
+ScanLine = $B4
 START	= $F000
+MLOOP	= $F014
+NEWGAME	= $F15D		; what it does when RESET is pressed
+ClrGam	= $F1A3		; set up the game BINvar says, and show its number
 SCROT	= $F1F2
 
 ; --- scratch bytes of its own, free at the moment we run ---
@@ -63,6 +92,10 @@ LERR	= $F3
 LCNT	= $F4
 LMAJ	= $F5		; the longer side, in cells
 LMIN	= $8F		; the shorter side
+LEVEL	= $F6		; 0 a second person, 1 easy, 2 normal, 3 hard
+PREV	= $F7		; the menu: the joystick and button last time
+HOLD	= FIRE		; how long the joystick has been held
+LINE	= PTR
 
 HANDED	= $80		; a person has the second joystick
 CLEAR	= $40		; heading straight for the player, with nothing between
@@ -77,14 +110,12 @@ DOWNISH	= $04		; it is longer up and down than across
 
 ; --- in place of reading both joysticks ---
 PadHook
-	lda FLAGS
-	bmi PadReal
 	lda SWCHA
+	bit FLAGS
+	bmi PadReal
 	and #$F0
 	ora STICK
-	rts
-PadReal	lda SWCHA
-	rts
+PadReal	rts
 
 ; --- in place of reading a button. Minus clear means pressed ---
 TrigHook
@@ -110,26 +141,35 @@ MoveHook
 
 ; --- once a frame, before the score is worked out ---
 Frame
+	IF MENU == 2
+	lda SWCHB		; SELECT goes back to the title
+	and #$02
+	bne NoSelect
+	jmp ToTitle
+NoSelect
+	ENDIF
 	lda SWCHB
 	lsr
 	bcs NoReset
-	lda #15			; where the original puts the tanks
-	sta HX
-	sta KX
-	sta TX
-	lda #147
-	sta CX
-	lda #48
-	sta KY
-	sta TY
-	lda #$0F
-	sta STICK
-	lda #$80
-	sta FIRE
-	sta NODE
-	and GAMVAR		; the plane games stay as they were, for two people
-	sta FLAGS
+	jsr Ready
 NoReset
+	bit GameOn
+	bmi Playing
+	IF MENU == 0
+	jmp SCROT
+	ENDIF
+	IF MENU == 1
+	jmp Menu
+	ENDIF
+	IF MENU == 2
+	lda GameTimer		; over: the button goes back to the title, but not at
+	cmp #3			; once, or the last shot of the game would do it
+	bcc Out
+	bit INPT4
+	bmi Out
+	jmp ToTitle
+	ENDIF
+Playing
 	bit CXP1FB
 	bpl NoBump
 	bit FLAGS		; only if we were driving straight at them
@@ -160,8 +200,6 @@ InAir	lda SH+3
 Wiped	lda #0
 	sta SH+3
 
-	bit GameOn
-	bpl Out
 	lda FLAGS
 	bmi Out
 	lda SWCHA		; has a person picked up the second joystick?
@@ -187,39 +225,58 @@ Think	lda INTIM		; the original is busy this frame: do not think
 	jmp Decide
 NotLast	and #$03
 	cmp #$02
-	bne GoMarch
-	jmp Act
-GoMarch	jmp March
+	beq ToAct
 
-Signed	lsr
-	lsr
-	lsr
-	lsr
-	eor #8
-	sta PTR
-	rts
-
-Moved	sec
-	sbc PTR
-	clc
-	adc #8
-	cmp #160		; off one side and back on the other, as the picture does
-	bcc MovedX
-	cmp #208
-	bcs OffLeft
-	sbc #159		; (carry is clear, so this takes 160)
-	rts
-OffLeft	sbc #96
-MovedX	rts
-
-OwnY	lda TankY1
+; --- go along that line a few cells at a time, until a wall or the player ---
+March	lda FLAGS
+	and #LOOKING
+	beq MarchX
+	ldx #3
+	stx PTR
+Step	lda INTIM
+	cmp #9
+	bcc MarchX
+	dec LCNT
+	bmi MarchX		; got there: leave LOOKING set, LCNT minus
+	ldx #1
+	lda FLAGS
+	and #DOWNISH
+	bne Major
+	dex
+Major	jsr Along
+	jsr Solid		; look here too, or a line slips past a corner
+	bne Wall
+	lda LERR
 	sec
-	sbc #39
-	lsr
-	rts
+	sbc LMIN
+	bcs NoMinor
+	adc LMAJ
+	sta LERR
+	ldx #0
+	lda FLAGS
+	and #DOWNISH
+	bne Minor
+	inx
+Minor	jsr Along
+	jsr Solid
+	bne Wall
+	beq Stepped
+NoMinor	sta LERR
+Stepped	dec PTR
+	bne Step
+	beq MarchX
+Wall	lda FLAGS
+	and #$FF-LOOKING
+	sta FLAGS
+MarchX	jmp SCROT
+ToAct	jmp Act
 
 ; --- where is the player? Start checking the line to them ---
-Look	lda GAMVAR
+Look	ldx LEVEL		; the lower levels are slow to see you have moved
+	lda CLOCK
+	and Waits-1,x
+	bne NotSeen
+	lda GAMVAR
 	and #$81
 	cmp #1
 	bne Seen
@@ -229,17 +286,14 @@ Look	lda GAMVAR
 Seen	lda HX
 	sta KX
 	lda TankY0
-	sec
-	sbc #39
-	lsr
+	jsr HalfY
 	sta KY
 NotSeen
 	lda FLAGS		; a long check may take two thoughts
 	and #LOOKING
 	beq Begin
 	lda LCNT
-	bmi Begin
-	jmp SCROT
+	bpl LookX
 Begin	lda #LOOKING
 	sta WAY
 	lda CX
@@ -288,50 +342,7 @@ Started	lda LMAJ
 	and #CLEAR+BUMPED+DETOUR
 	ora WAY
 	sta FLAGS
-	jmp SCROT
-
-; --- go along that line a few cells at a time, until a wall or the player ---
-March	lda FLAGS
-	and #LOOKING
-	beq MarchX
-	ldx #3
-	stx PTR
-Step	lda INTIM
-	cmp #9
-	bcc MarchX
-	dec LCNT
-	bmi MarchX		; got there: leave LOOKING set, LCNT minus
-	ldx #1
-	lda FLAGS
-	and #DOWNISH
-	bne Major
-	dex
-Major	jsr Along
-	jsr Solid		; look here too, or a line slips past a corner
-	bne Wall
-	lda LERR
-	sec
-	sbc LMIN
-	bcs NoMinor
-	adc LMAJ
-	sta LERR
-	ldx #0
-	lda FLAGS
-	and #DOWNISH
-	bne Minor
-	inx
-Minor	jsr Along
-	jsr Solid
-	bne Wall
-	beq Stepped
-NoMinor	sta LERR
-Stepped	dec PTR
-	bne Step
-MarchX	jmp SCROT
-Wall	lda FLAGS
-	and #$FF-LOOKING
-	sta FLAGS
-	jmp SCROT
+LookX	jmp SCROT
 
 Solid	lda LY			; the lower half mirrors the upper
 	cmp #12
@@ -368,6 +379,98 @@ Back	dec LX,x
 	rts
 SignBit	.byte LEFTW, UPW
 
+Signed	lsr
+	lsr
+	lsr
+	lsr
+	eor #8
+	sta PTR
+	rts
+
+Moved	sec
+	sbc PTR
+	clc
+	adc #8
+	cmp #160		; off one side and back on the other, as the picture does
+	bcc MovedX
+	cmp #208
+	bcs OffLeft
+	sbc #159		; (carry is clear, so this takes 160)
+	rts
+OffLeft	sbc #96
+MovedX	rts
+
+OwnY	lda TankY1
+HalfY	sec
+	sbc #39
+	lsr
+	rts
+
+; --- a new game: where the original puts the tanks, and nothing known yet ---
+Ready	lda #15
+	sta HX
+	sta KX
+	sta TX
+	sta STICK		; (15 is also a joystick left alone)
+	lda #147
+	sta CX
+	lda #48
+	sta KY
+	sta TY
+	IF MENU == 0
+	lda #DEFLEVEL
+	sta LEVEL
+	ENDIF
+	lda #$80
+	sta FIRE
+	sta NODE
+	ldx LEVEL		; level 0 hands the tank to a second person
+	beq Person
+	and GAMVAR		; so do the plane games
+Person	sta FLAGS
+	rts
+
+; which turning point to make for, from A across and Y down
+Nearest	ldx #0
+	stx WAY
+	cmp #80
+	bcc N1
+	eor #$FF
+	sbc #96			; 159 - it
+	ldx #8
+	stx WAY
+N1	lsr
+	lsr
+	lsr
+	sta PTR
+	tya
+	cmp #48
+	bcc N2
+	eor #$FF
+	sbc #160		; 95 - it
+	tax
+	lda WAY
+	ora #16
+	sta WAY
+	txa
+N2	lsr
+	lsr
+	lsr
+	tay
+	lda Tens,y
+	clc
+	adc PTR
+	tay
+	jsr Maze
+	beq N3
+	tya
+	clc
+	adc #60
+	tay
+N3	lda Enter,y
+	eor WAY
+	rts
+
 ; --- nothing between us: go for the player. Otherwise, round the walls ---
 Decide	lda GAMVAR
 	bmi Straight		; planes: no walls
@@ -395,7 +498,7 @@ Straight
 	and #$FF-CLEAR-BUMPED
 	ora #DETOUR
 	sta FLAGS
-	jmp Afresh
+	bne Afresh		; always
 Free	lda FLAGS
 	ora #CLEAR
 	sta FLAGS
@@ -406,19 +509,15 @@ ToThem	lda KX
 	sta TX
 	lda KY
 	sta TY
-	jmp SCROT
+	bpl NotYet		; always
 
 Round	lda FLAGS
 	tay
 	and #$FF-CLEAR
 	sta FLAGS
-	lda CLOCK		; every 17 seconds, forget the route and start again
-	cmp #$0F
-	bne Keep
-	lda GameTimer
-	and #$0C
+	lda GameTimer		; every half a minute, forget the route and start again
+	and #$1F
 	beq Afresh
-Keep
 	ldx NODE
 	bmi Afresh
 	tya
@@ -442,101 +541,51 @@ OnRoute	lda TX			; at the turning point yet?
 	bcc Arrived
 NotYet	jmp SCROT
 
-Afresh	ldx #0			; the first turning point, from where we are
-	stx WAY
+Afresh	jsr OwnY		; the first turning point, from where we are
+	tay
 	lda CX
-	cmp #80
-	bcc E1
-	lda #8
-	sta WAY
-	lda #159
-	sec
-	sbc CX
-E1	lsr
-	lsr
-	lsr
-	sta PTR
-	jsr OwnY
-	cmp #48
-	bcc E2
-	ldx #16
-	eor #$FF
-	adc #95			; 95 - it
-E2	lsr
-	lsr
-	lsr
-	tay
-	txa
-	ora WAY
-	sta WAY
-	lda Tens,y
-	clc
-	adc PTR
-	tay
-	jsr Maze
-	beq E3
-	tya
-	clc
-	adc #60
-	tay
-E3	lda Enter,y
-	eor WAY
-	jmp SetNode
+	jsr Nearest
+	bpl SetNode		; always
 
 Arrived	lda FLAGS
 	and #$FF-DETOUR-BUMPED
 	sta FLAGS
-	txa			; the next one
+	lda KX			; the next one, on the way to the one by the player
+	ldy KY
+	jsr Nearest
+	sta PTR
+	lda NODE
 	and #$18
 	sta WAY
-	lda KX
-	lsr
-	lsr
-	lsr
-	lsr
+	eor PTR
+	tax
+	and #7
 	sta PTR
-	lda WAY
-	and #8
-	beq A1
-	lda #9
-	sec
-	sbc PTR
-	sta PTR
-A1	lda KY
-	lsr
-	lsr
-	lsr
-	lsr
-	cmp #6
-	bcc A2
-	lda #5
-A2	tay
-	lda WAY
-	and #16
-	beq A3
-	tya
-	eor #$FF
-	clc
-	adc #6			; 5 - it
-	tay
-A3	lda Tens,y
-	clc
-	adc PTR
-	tay
 	txa
+	lsr
+	lsr
+	lsr
+	tay
+	clc
+	lda NODE
 	and #7
 	tax
 	jsr Maze
 	beq A4
 	txa
-	clc
 	adc #POINTS
 	tax
-A4	lda HopLo,x
+	iny
+	iny
+	iny
+	iny
+A4	lda Columns,y
+	adc PTR
 	sta PTR
-	lda HopHi,x
-	sta PTR+1
-	lda (PTR),y
+	lda Rows,x
+	adc PTR
+	tay
+	lda Hop,y
 	eor WAY
 	cmp NODE
 	bne SetNode
@@ -573,7 +622,14 @@ Maze	lda GAMVAR		; zero: the harder one
 	rts
 
 ; --- work the joystick ---
-Act	lda #0
+Act	ldx LEVEL
+	lda CLOCK		; they also sit still some of the time
+	and Waits-1,x
+	bpl Awake
+	lda #$0F
+	ldy #$80
+	jmp SetPad
+Awake	lda #0
 	sta WAY
 	bit GUIDED
 	bpl FromTank
@@ -590,14 +646,11 @@ Act	lda #0
 	sbc #33
 	lsr
 	sta ADY
-	jmp Aim
+	bpl Aim			; always
 FromTank
 	lda CX
 	sta ADX
-	lda TankY1
-	sec
-	sbc #39
-	lsr
+	jsr OwnY
 	sta ADY
 
 Aim	lda TX
@@ -696,7 +749,7 @@ Left	bvc LeftDown
 	eor #$FF		; left and up: 8 - it
 	clc
 	adc #9
-	jmp Headed
+	bpl Headed		; always
 LeftDown clc
 	adc #8
 Headed	sec
@@ -710,6 +763,7 @@ Headed	sec
 	bpl Ahead
 	ldx MisLife+1
 	beq Ahead
+	iny			; ($81: button up, but a shell is out)
 	ora #$01		; steering a shell: stand still
 	bne SetPad
 Ahead	cmp #$0E		; pointing the right way?
@@ -718,20 +772,30 @@ Ahead	cmp #$0E		; pointing the right way?
 	lda FLAGS
 	and #CLEAR
 	beq NoShot
-	txa
-	ldx MISS
-	cpx #5
-	bcs SetPad
-	tax
+	lda MISS
+	cmp #5
+	bcs NoShot
 	lda ADY
 	lsr
 	clc
 	adc ADX
 	cmp #88			; a shell only flies so far
-	txa
-	bcs SetPad
-	ldy #0			; and it would hit: fire, and keep rolling
-	beq SetPad
+	bcs NoShot2
+	ldy LEVEL		; and are not always ready to fire
+	lda CLOCK
+	and Waits-1,y
+	bne NoShot2
+	tay			; it would hit: fire, and keep rolling
+	lda MisLife+1
+	bne NoShot
+	lda FIRE
+	cmp #$80
+	beq NoShot
+	lda FLAGS		; the last one missed: try from somewhere else
+	ora #BUMPED
+	sta FLAGS
+	bne NoShot
+NoShot2	ldy #$80
 NoShot	txa
 SetPad	sta STICK
 	sty FIRE
@@ -741,6 +805,9 @@ SetPad	sta STICK
 Turn	.byte $0E,$0A,$0B,$0B,$0B,$0B,$0B,$0B
 	.byte $0B,$07,$07,$07,$07,$07,$07,$06
 
+Waits	.byte $F0,$30,$00	; looks for you, and fires, every four seconds, one, always
+Columns	.byte 0,6,12,18, 0,4,8,12
+Rows	.byte 0,24,48,72,96,120,144,160,176,192
 Tens	.byte 0,10,20,30,40,50
 ColMask	.byte $10,$20,$40,$80
 	.byte $80,$40,$20,$10,$08,$04,$02,$01
@@ -748,6 +815,33 @@ ColMask	.byte $10,$20,$40,$80
 
 	include "routes.inc"
 
-	echo "Opponent: ", [$FFFA - *]d, "bytes free"
+	IF MENU == 1
+	include "menu.inc"
+	ENDIF
+
+	IF MENU == 2
+; --- the way between the two banks; the same in both (see title.asm) ---
+FromTitle			; the title leaves everything up to $E5 clear,
+	ldx #$FF
+	txs
+	lda #$10		; BINvar the game, and BCDvar its number less one
+	sta SWCHB+1
+	jsr ClrGam
+	jsr NEWGAME
+	jsr Ready
+	jmp MLOOP
+	echo "Opponent: ", [$FFE0 - *]d, "bytes free"
+	org $FFE0
+ToTitle	sta $FFF8
+	jmp ToTitle		; (the title's bank has its own address here)
+	sta $FFF9
+	jmp FromTitle
+Cold	sta $FFF8
+	jmp Cold
 	org $FFFA
-	.word START, START, START
+	.word Cold, Cold, Cold
+	ELSE
+	echo "Opponent: ", [$FFFC - *]d, "bytes free"
+	org $FFFC
+	.word START, START
+	ENDIF

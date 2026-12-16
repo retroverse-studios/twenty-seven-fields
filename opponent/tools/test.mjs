@@ -1,8 +1,8 @@
 import { load } from './sim.mjs';
 import fs from 'node:fs';
-const sym = Object.fromEntries(fs.readFileSync('build/opponent.sym', 'utf8').split('\n').map((l) => l.match(/^(\S+)\s+([0-9a-f]{4})/)).filter(Boolean).map((m) => [m[1], parseInt(m[2], 16)]));
+const sym = Object.fromEntries(fs.readFileSync('build/small.sym', 'utf8').split('\n').map((l) => l.match(/^(\S+)\s+([0-9a-f]{4})/)).filter(Boolean).map((m) => [m[1], parseInt(m[2], 16)]));
 const game = Number(process.argv[2] ?? 1), secs = Number(process.argv[3] ?? 120), mode = process.argv[4] ?? 'still';
-const s = await load(process.env.ROM ?? 'build/combat-opponent.bin');
+const s = await load(process.env.ROM ?? 'build/combat-4k.bin');
 let seed = 7; const rnd = (n) => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return (seed >> 8) % n; };
 s.run(30);
 while (s.peek(0x80) + 1 !== game) { s.select(true); s.run(3); s.select(false); s.run(70); }

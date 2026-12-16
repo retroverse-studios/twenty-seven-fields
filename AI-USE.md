@@ -7,10 +7,12 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Design documents.** Wrote every document in this folder, and proposed many of the ideas in them. One model wrote the concept in [`docs/input-other-model.md`](docs/input-other-model.md); another criticised it and wrote [`docs/ideas.md`](docs/ideas.md).
 - **Research.** Read the published disassembly of *Combat* and looked for earlier versions with a computer opponent.
 
-- **Code.** Wrote all of the computer opponent in [`opponent/`](opponent/): the 6507 assembly, the Python that works out routes and joins the two parts, and the test scripts.
+- **Code.** Wrote all of the computer opponent in [`opponent/`](opponent/): the 6507 assembly, the title screens and menus, the Python that works out routes, draws the titles and joins the parts, and the test scripts.
 - **Tests.** Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.
 
-There is no art, sound, manual or web page yet.
+- **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code.
+
+There is no manual or web page yet. The only sound is a click in the menu.
 
 ## What I did
 
@@ -26,7 +28,7 @@ The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella]
 
 I check the work by playing it. I do not review the code line by line; the automated checks do that job. The first build of the opponent is new today, and what I find when I play it will go in [`JOURNAL.md`](JOURNAL.md).
 
-The automated checks play all fourteen tank games with a scripted player and count the TV lines of every frame. [`opponent/README.md`](opponent/README.md) lists them, and the one that could not settle anything.
+The automated checks play all fourteen tank games with a scripted player, work both menus, and count the TV lines of every frame. [`opponent/README.md`](opponent/README.md) lists them, and the one that could not settle anything.
 
 Mistakes may remain.
 

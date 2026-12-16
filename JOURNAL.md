@@ -70,4 +70,23 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 7. It forgot its route every 4 seconds when it was meant to be every 17.
 8. It stood still close to a wall corner and fired into it for ever. Now it keeps rolling.
 
-**Open.** How the duel feels to a person. Levels, a title and a menu, which need 8K.
+**Open.** How the duel feels to a person. Levels, a title and a menu, which I thought needed 8K (they did not: see 6).
+
+### 6. Titles, menus and levels
+
+**Asked.** A title with a gradient and an options menu: either a basic one in the 69 bytes left and a better one in a larger cartridge, or "if you can magically" a title and options in 4K. The sprite letters used in his other games for the options. Easy, normal and hard. Then, seeing it fit, whether the games could have names as well as numbers, or whether that was too much.
+
+**Came back.** Both. A 4K cartridge with the name in a gradient, the kind of game under it, the number, the level, and the field below; and an 8K one with a full title, a chase, and the options in words.
+
+**How it fitted.** The routes round the mazes were stored for every part of the arena. Storing them from turning point to turning point took 392 bytes off, and made them better: 4,000 of 4,000 test drives arrive, where 3,956 did. The names needed about 40 bytes more than were left, and those came from going over the code for waste. One byte is free.
+
+**What went wrong.**
+
+1. The 4K cartridge started a game by itself at power on. The original clears the byte I was using to tell.
+2. The first three levels were alike in the open field: 12, 12 and 16 hits. Firing less often did not help, since each shot still hit. Being slow to notice that you have moved did.
+3. It still fired into a wall corner for ever in one game, at a tank that stood still. It was counting a steered shell as a fresh start each time. Now it moves after a miss.
+4. Leaving an 8K game scrambled the choices. Each start had left two bytes on the stack.
+
+**His reaction to the 4K one.** "keeping it in 4K is awesome". It gave him the idea of a tool that adds a title screen to any old cartridge, noted in `../ideas/title-screens-for-old-cartridges.md`.
+
+**Open.** How the levels feel to a person. Which word the public version shows as its name. A page that does the patching without any tools.

@@ -2,16 +2,18 @@
 
 Reads the arenas from the player's own ROM and writes two small tables for each:
 
-  Hop    standing at this turning point, to reach that part of the arena,
-         go to this turning point next (or straight there)
+  Hop    standing at this turning point, to reach that one, go to this one next
   Enter  from this part of the arena (8 by 8), the turning point to make for first
 
 The arenas look the same in a mirror, across and up and down, so six turning
 points in one quarter stand for twenty-four. A turning point's number is 0 to 5
 for which one, plus 8 if flipped across, plus 16 if flipped up and down.
 
+To reach a place, look up its own turning point in Enter and head for that. The
+player is in plain sight from there, or nearly.
+
 Space: x 0-159 in dots, y 0-95 in pairs of TV lines, so a step is as long one
-way as the other. Parts are 16 by 16: 10 across and 6 down.
+way as the other.
 """
 import sys, heapq, math, random
 rom = open(sys.argv[1], 'rb').read()
@@ -84,17 +86,9 @@ def solve(cells, name, N):
             if s2 <= sc: ch, sc = c2, s2
         best = min(best, (sc, ch))
     ch = best[1]; nodes, vis = graph(ch); M = 4*N
-    goals = [(cx, cy) for cy in range(6) for cx in range(10)]
-    pts = {t: [(x, y) for y in range(t[1]*16+2, t[1]*16+16, 4) for x in range(t[0]*16+2, t[0]*16+16, 4) if fr[4][y][x]] for t in goals}
-    hop = [[0]*60 for _ in range(N)]
-    for g, t in enumerate(goals):
-        D = [1e9]*M; nx = list(range(M)); h = []
-        for i, n in enumerate(nodes):
-            if not pts[t]: continue
-            seen = [math.dist(n, p) for p in pts[t] if clear(n, p, 4)]
-            if seen:
-                D[i] = sum(seen)/len(seen) + 150*(1-len(seen)/len(pts[t])); h.append((D[i], i))
-        heapq.heapify(h)
+    hop = [[0]*M for _ in range(N)]
+    for g in range(M):
+        D = [1e9]*M; nx = list(range(M)); D[g] = 0; h = [(0, g)]
         while h:
             d, i = heapq.heappop(h)
             if d > D[i]: continue
@@ -111,21 +105,20 @@ def solve(cells, name, N):
     ok = tot = 0; long = []
     for _ in range(4000):
         p = random.choice(spots); g = random.choice(spots); tot += 1; d0 = math.dist(p, g); node = None; trip = 0
-        t = (g[0]//16, g[1]//16)
+        find = lambda p: (lambda f, q: xor(enter[int(q[1]//8)*10+int(q[0]//8)], f))(*(lambda f: (f, flip(p, f)))((4 if p[0] >= 80 else 0) | (8 if p[1] >= 48 else 0)))
+        goal = find(g)
         for _ in range(60):
             if clear(p, g, 4): ok += 1; long.append((trip+math.dist(p, g))/max(d0, 10)); break
             if node is None:
-                f = (4 if p[0] >= 80 else 0) | (8 if p[1] >= 48 else 0)
-                q = flip(p, f); node = xor(enter[int(q[1]//8)*10+int(q[0]//8)], f)
+                node = find(p)
             else:
-                f = (node//N) << 2; tt = (9-t[0] if f & 4 else t[0], 5-t[1] if f & 8 else t[1])
-                new = xor(hop[node % N][tt[1]*10+tt[0]], f)
+                f = (node//N) << 2; new = xor(hop[node % N][xor(goal, f)], f)
                 if new == node: node = None; p = min(spots, key=lambda s: math.dist(s, g) if clear(p, s, 4) else 1e9); continue
                 node = new
             trip += math.dist(p, nodes[node]); p = nodes[node]
     print(f'{name}: turning points {ch}; {ok} of {tot} test drives arrive; trip {sum(long)/len(long):.2f} times the straight line')
     code = lambda i: i % N + 8*(i//N)
-    return ch+[(0, 0)]*(6-N), [[code(i) for i in r] for r in hop], [code(i) for i in enter]
+    return ch, [[code(i) for i in r] for r in hop], [code(i) for i in enter]
 
 lines = ['; Made by tools/routes.py. Do not edit.', f'POINTS = {N}']
 made = [solve(arena(0), 'harder', 6), solve(arena(2), 'easier', 4)]
@@ -133,6 +126,5 @@ byte = lambda v: '\t.byte ' + ','.join(str(a) for a in v)
 lines += ['PointX', byte([c[0] for m in made for c in m[0]]), 'PointY', byte([c[1] for m in made for c in m[0]])]
 lines += ['Enter'] + [byte(m[2]) for m in made]
 rows = [row for m in made for row in m[1]]
-lines += ['HopLo', '\t.byte ' + ','.join(f'#<(Hop+{i*60})' for i in range(len(rows))), 'HopHi', '\t.byte ' + ','.join(f'#>(Hop+{i*60})' for i in range(len(rows)))]
 lines += ['Hop'] + [byte(row) for row in rows]
 open(out, 'w').write('\n'.join(lines)+'\n')

@@ -1,17 +1,53 @@
-ROM = rom/combat.a26
+# Put your own 2K ROM at rom/combat.a26, then:
+#
+#   make          both cartridges: 4K with the small menu, 8K with the title screen
+#   make plain    4K with no name and no menu, as the original
+#   make run      play the 8K one in Stella      make run4    play the 4K one
+#
+# Options:  LEVEL=1 easy, 2 normal, 3 hard: the level at power on
+#           NAME=WORD, up to six letters, for the name on the title
 
-all: build/combat-opponent.bin
+ROM = rom/combat.a26
+NAME = COMBAT
+LEVEL = 2
+HUES = -DNAMEHUE=16 -DKINDHUE=14
+DASM = dasm src/opponent.asm -Isrc -Ibuild -f3 -DDEFLEVEL=$(LEVEL) $(HUES)
+SRC = Makefile src/opponent.asm src/menu.inc build/routes.inc build/name.inc tools/patch.py
+
+all: build/combat-4k.bin build/combat-8k.bin
+plain: build/combat-plain.bin
 
 build/routes.inc: tools/routes.py $(ROM)
 	mkdir -p build
-	python3 tools/routes.py $(ROM) build/routes.inc
+	python3 tools/routes.py $(ROM) $@
 
-build/combat-opponent.bin: src/opponent.asm build/routes.inc tools/patch.py
-	dasm src/opponent.asm -Ibuild -f3 -obuild/opponent.bin -lbuild/opponent.lst -sbuild/opponent.sym
-	python3 tools/patch.py $(ROM) build/opponent.bin build/opponent.sym $@
+build/name.inc: tools/name.py Makefile
+	mkdir -p build
+	python3 tools/name.py $(NAME) $@
 
-run: all
-	stella build/combat-opponent.bin
+build/title.inc: tools/title.py tools/name.py Makefile
+	mkdir -p build
+	python3 tools/title.py $(NAME) $@
+
+build/combat-plain.bin: $(SRC)
+	$(DASM) -DMENU=0 -obuild/plain.bin -lbuild/plain.lst -sbuild/plain.sym
+	python3 tools/patch.py $(ROM) build/plain.bin build/plain.sym $@
+
+build/combat-4k.bin: $(SRC)
+	$(DASM) -DMENU=1 -obuild/small.bin -lbuild/small.lst -sbuild/small.sym
+	python3 tools/patch.py $(ROM) build/small.bin build/small.sym $@
+
+build/combat-8k.bin: $(SRC) src/title.asm build/title.inc
+	$(DASM) -DMENU=2 -obuild/full.bin -lbuild/full.lst -sbuild/full.sym
+	dasm src/title.asm -Isrc -Ibuild -f3 -DDEFLEVEL=$(LEVEL) -obuild/title.bin -lbuild/title.lst -sbuild/title.sym
+	python3 tools/patch.py $(ROM) build/full.bin build/full.sym $@ build/title.bin
+
+run: build/combat-8k.bin
+	stella build/combat-8k.bin
+
+run4: build/combat-4k.bin
+	stella build/combat-4k.bin
 
 test: all
+	node tools/test-menus.mjs
 	for g in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do node tools/test.mjs $$g 130 wander; done
