@@ -52,3 +52,22 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 **Decided by Michael.** Our own playfields. Twenty-seven as homage. No need to play every field. The search for a missing field is the story. A downloaded tool for the arcade patch.
 
 **Open.** Whether the opponent or the world is built first.
+
+### 5. Getting about, being hit, and the first build
+
+**Asked.** Whether each room has four exits and no way to jump, since seven fields far apart would be slow to reach, and close together would make it "Seven Fields". Michael suggested a special exit to the map and a cursor to jump, energy that sets how far, shields for finishing a field quickly, and some fear of death. He thought aloud about a helicopter, and about a spacecraft in the missing field as a hint at another game. He said to start on the opponent, supplied his ROM, asked how hard a title screen and a menu of variations would be, and pointed to *Cartographer* as a tool that might help.
+
+**Came back.** Proposals for all of these in `docs/ideas.md`, and a first build of the opponent in `opponent/`, which plays all fourteen tank games.
+
+**How the build went.** The faults, in the order they were found by running it:
+
+1. The tank's tracked position ran off. One hardware address was wrong, and it was resetting the tank when it should have moved it.
+2. A tank knocked through the edge comes back on the other side. The tracking did not allow for it.
+3. The first route tables sent the tank back and forth between two places: 3,484 of 10,800 test drives arrived. The design was changed to turning points and a check for a clear line.
+4. With four turning points to a quarter the tank wedged in tight gaps. Six, with wide gaps preferred, got 3,956 of 4,000 test drives home.
+5. It fired from further away than a shell can fly.
+6. Some frames ran long and the picture would have rolled. It now checks the time left and thinks less when the original is busy.
+7. It forgot its route every 4 seconds when it was meant to be every 17.
+8. It stood still close to a wall corner and fired into it for ever. Now it keeps rolling.
+
+**Open.** How the duel feels to a person. Levels, a title and a menu, which need 8K.

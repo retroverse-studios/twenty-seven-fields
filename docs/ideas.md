@@ -44,6 +44,37 @@ So a fight buys time, and the time is spent in the world. Fields go back to bein
 - **A field can be crossed without fighting:** slip through the hedges, go round, wait for a quiet hour, or win it.
 - **The tank** goes next door. **The biplane** flies over walls and rivers, between airfields. **The jet** crosses the country. Each new machine makes the world smaller and shows more of it.
 
+### Exits and jumping (proposal, after Michael's questions)
+
+- A place has exits where its walls have gaps: one, two, three or four, and not always in the middle. The shape of the exits helps you know where you are.
+- Driving everywhere is too slow. In *Combat* a tank covers about 7 dots a second, so one screen takes 20 seconds and nine in a row take three minutes.
+- **Jump from a depot or airfield.** Open the map, move the cursor to any place you have already found, and go. Fuel sets how far. The first trip to a place is always driven or flown, so finding it still counts.
+- The seven story fields are spread over the whole map, two or three to a region, each near a depot.
+
+### Being hit
+
+- **Shields.** You carry up to three. A hit takes one. You earn one by winning a field quickly, or without being hit.
+- **Fuel** fills up slowly, and at each bell.
+- Two things to watch, and no more. Better shields and bigger tanks come from people you help, and not from counting fields.
+- **With no shields left** you are not killed, because nobody is in this war. You wake at the last depot when the bell rings. The rival has the field, and what you were carrying is gone.
+- **In the missing field, with the bell stopped, one hit is the end.** The fear of death is kept for the one place where it is true.
+
+### Machines
+
+Michael is thinking aloud about a helicopter. *Combat*'s biplane and jet fly the same way at different speeds. Three machines that do different things would serve a world better:
+
+| Machine | What only it can do |
+| --- | --- |
+| Tank | Go into mazes, push, tow, take a hit |
+| Helicopter | Hover, cross walls, land anywhere, pick someone up |
+| Biplane | Cover distance, and see a whole region |
+
+The jet could belong to the rival.
+
+### The strange craft
+
+Michael's idea: a spacecraft in the missing field, hinting at another game. It should come after the ending and not explain the bell, or it spoils the story. A shape of our own.
+
 ## Not a grind
 
 - The main story needs about seven of the twenty-seven fields.
