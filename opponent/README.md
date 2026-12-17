@@ -87,9 +87,9 @@ Cartographer's check against a second emulator (Gopher2600) says the two disagre
 - In the 4K cartridge, pressing SELECT past game 27 makes the picture jump once. The joystick does not.
 - Going between the title and a game in the 8K cartridge makes one or two frames a few lines too long.
 
-## Before this is published
+## The word on the title
 
-*Combat* is Atari's name. The name on the title is drawn by our tool, so it can be changed with one word. Decide which word the public version draws.
+*Combat* is Atari's name, so the title says TANKS unless you ask for another word. Whether the patch gets a repo and a name of its own is still to be decided.
 
 ## Thanks
 

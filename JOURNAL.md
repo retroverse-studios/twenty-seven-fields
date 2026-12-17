@@ -105,7 +105,9 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 2. The page's own safety rules stopped the emulator from starting, since it writes some of its code as it runs.
 3. The check for Atari's bytes in our parts failed on the usual lines for starting a TV frame, which many 2600 programs share. Ours were rewritten, so that the check can stay strict.
 
-**Open.** Whether the patcher keeps its own name and repo, as first planned, or lives on this site. Which word its title draws by default. How the levels feel to a person.
+**Open.** Whether the patcher keeps its own name and repo, as first planned, or lives on this site. How the levels feel to a person.
+
+**Decided by Michael.** The title says TANKS, "to reduce potential issues". People can type another word. The open world is next.
 
 ## Commits, for the making-of
 
@@ -115,4 +117,4 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 | `0048be2` | 4 | One bell, the field in the centre, no need to play them all |
 | `aa383e1` | 5 | First build of the opponent |
 | `5925272` | 6 | Titles, menus, names and levels |
-| the next one | 7 | The patcher, the landing page, and the free point fixed |
+| `9369017` | 7 | The patcher, the landing page, and the free point fixed |

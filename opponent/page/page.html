@@ -82,7 +82,7 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <label><input type="radio" name="title" value="small"><span>Small<small>Over the field, 4K</small></span></label>
 <label><input type="radio" name="title" value="none"><span>None<small>As it was, 4K</small></span></label></div></fieldset>
 <div id="look">
-<fieldset><legend><label for="word">Word on the title</label></legend><div class="word"><input type="text" id="word" maxlength="6" value="COMBAT" autocomplete="off" spellcheck="false"><span id="wordnote">Up to six letters</span></div></fieldset>
+<fieldset><legend><label for="word">Word on the title</label></legend><div class="word"><input type="text" id="word" maxlength="6" value="TANKS" autocomplete="off" spellcheck="false"><span id="wordnote">Up to six letters</span></div></fieldset>
 <fieldset><legend>Colours</legend><div class="sw" id="hues"></div></fieldset>
 <label class="tick" id="kindrow"><input type="checkbox" id="kinds" checked>Name the kind of game: TANK, PONG, GHOST, PLANE, JET</label>
 </div>
@@ -185,7 +185,7 @@ function refresh() {
   else if (word) say(`Ready: ${w.title === 'full' ? 'an 8K' : 'a 4K'} cartridge.`);
   else say('Change the word on the title.', true);
   draw();
-  try { localStorage.setItem('combat-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue') })); } catch { /* not kept */ }
+  try { localStorage.setItem('tanks-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue') })); } catch { /* not kept */ }
 }
 async function take(file) {
   if (!file) return;
@@ -231,7 +231,7 @@ for (const [id, way] of [['kreset', 'reset'], ['kselect', 'select']]) {         
 $('tube').addEventListener('keydown', (e) => { if (playing && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
 addEventListener('resize', () => { if (playing) player.resize(); });
 
-try { const o = JSON.parse(localStorage.getItem('combat-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } } } catch { /* start fresh */ }
+try { const o = JSON.parse(localStorage.getItem('tanks-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } } } catch { /* start fresh */ }
 refresh(); requestAnimationFrame(roll);
 }
 </script>

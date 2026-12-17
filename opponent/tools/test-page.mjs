@@ -8,10 +8,10 @@ const must = (ok, what) => { console.log(ok ? 'ok   ' : 'WRONG', what); if (!ok)
 must(rom && known, 'knows the ROM');
 must(Patcher.read(new Uint8Array([...file, ...file])).rom?.length === 2048, 'takes a doubled 4K file');
 must(Patcher.read(new Uint8Array(2048)).error && Patcher.read(new Uint8Array(4096)).error && Patcher.read(new Uint8Array([0x50, 0x4b, 3, 4])).error, 'refuses other files');
-const ramp = [0x42, 0x44, 0x46, 0x36, 0x38, 0x28, 0x2a, 0x1a, 0x1c, 0x1e], base = { opponent: true, level: 2, word: 'COMBAT', kinds: true, hue: 0x10, ramp };
+const ramp = [0x42, 0x44, 0x46, 0x36, 0x38, 0x28, 0x2a, 0x1a, 0x1c, 0x1e], base = { opponent: true, level: 2, word: 'TANKS', kinds: true, hue: 0x10, ramp };
 const same = (a, f) => Buffer.compare(Buffer.from(a), fs.readFileSync(f)) === 0;
-for (const [level, word] of [[2, 'COMBAT'], [1, 'TANKS'], [3, 'DUEL']]) {
-  if (word !== 'COMBAT') execFileSync('make', ['-B', `LEVEL=${level}`, `NAME=${word}`, 'all', 'plain'], { stdio: 'ignore' });
+for (const [level, word] of [[2, 'TANKS'], [1, 'COMBAT'], [3, 'DUEL']]) {
+  if (word !== 'TANKS') execFileSync('make', ['-B', `LEVEL=${level}`, `NAME=${word}`, 'all', 'plain'], { stdio: 'ignore' });
   for (const [title, f] of [['none', 'plain'], ['small', '4k'], ['full', '8k']]) must(same(Patcher.build(rom, { ...base, level, word, title }, parts), `build/combat-${f}.bin`), `${word}, level ${level}, ${title}: the same as make`);
 }
 execFileSync('make', ['-B', 'all', 'plain'], { stdio: 'ignore' });

@@ -9,7 +9,7 @@
 #           NAME=WORD, up to six letters, for the name on the title
 
 ROM = rom/combat.a26
-NAME = COMBAT
+NAME = TANKS
 LEVEL = 2
 HUES = -DNAMEHUE=16 -DKINDHUE=14
 DASM = dasm src/opponent.asm -Isrc -Ibuild -f3 -DDEFLEVEL=$(LEVEL) $(HUES)
