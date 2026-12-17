@@ -184,6 +184,14 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **What went wrong.** Choosing a game from the list changed game 1 instead. The page redrew the list before it read the choice. Trying it in a browser found it.
 
+### 13. A place on the shelf
+
+**Asked.** A card on the studio's 2600 page and a line on the main site. Should there be a row for open worlds, or one for patched cartridges, or do the patchers belong with the tools? Then a coming-soon card for the open world. Later: does the open world say that it is inspired by *Combat* and carries on from it?
+
+**Came back.** No row for open worlds yet, as only two could be played, but a button that finds them. A row called "Bring your own cartridge" for the patches, since somebody who wants to play *Combat* against the computer is there to play. The open world's card has a frame from the test cartridge. On the last question, the game's page named *Combat* but the card only said "the tank duel", so the card, the page and the open world's README now say it outright.
+
+**Grown from this.** The note about titles for any old cartridge became [Title Cart](https://title-cart.retroverse.studio/), a project of its own.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -200,4 +208,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `eb64973` | 10 | The repo and the site go public |
 | `c931f1b` | 10 | Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit |
 | `8adb026` | 11 | Drawn fields, plain title colours and the licences |
-| the next one | 12 | Mixed games, and the box about other people's patches |
+| `acc5614` | 12 | Mixed games, and the box about other people's patches |
+| the next one | 13 | The open world says what it is inspired by |

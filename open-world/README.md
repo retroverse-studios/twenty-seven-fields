@@ -1,5 +1,7 @@
 # The open world, so far
 
+A game of our own, inspired by *Combat* (Atari, 1977) and carrying on from it. It has none of *Combat*'s code or pictures in it, and needs no ROM.
+
 The first drive ([`../first-drive/`](../first-drive/README.md)) grown into the cartridge the game will be built on, with the first errand in it. Not a finished game: nine places out of many, one errand, no title and no ending.
 
 ![The mender in the town, the mender aboard, the bridge open at the ford, and Cross Field with its new way in](../docs/img/open-world.png)
