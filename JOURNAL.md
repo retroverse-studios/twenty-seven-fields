@@ -109,6 +109,27 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 
 **Decided by Michael.** The title says TANKS, "to reduce potential issues". People can type another word. The open world is next.
 
+### 8. The first drive
+
+**Asked.** TANKS on the title, then on to the open world.
+
+**Came back.** A test cartridge before a spec, the way *Dot & Dash* began. Nine places, five of them fought over, the bell, three shields, the wreck, and two people with a line or two to say.
+
+**Choices made by the model, to be judged by playing.**
+
+- Twice the speed where nobody is fighting, so that a quiet field is worth something at once.
+- A tank slides along a hedge and does not stick to it.
+- Losing all three shields makes the bell come quickly, so nobody waits two minutes.
+- Each place can have its own ways out on the left and on the right, though the machine mirrors the rest.
+
+**What went wrong.**
+
+1. It was meant to be 4K and came out 428 bytes over. It is 8K, and the second half is nearly empty.
+2. The rival could turn one way only, so it stood still in most fields.
+3. Then it was too good: 109 hits to 1 against a player who wanders. Now it looks for you only now and then, and waits a moment after it hits you.
+
+**Open.** The four questions in `first-drive/README.md`.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -118,3 +139,5 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 | `aa383e1` | 5 | First build of the opponent |
 | `5925272` | 6 | Titles, menus, names and levels |
 | `9369017` | 7 | The patcher, the landing page, and the free point fixed |
+| `784d15b` | 8 | TANKS on the title |
+| the next one | 8 | The first drive |

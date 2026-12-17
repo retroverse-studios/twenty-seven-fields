@@ -1,6 +1,6 @@
 # Twenty-Seven Fields: the concept so far
 
-Written 2026-12-17, and changed the same day after Michael's questions. **Everything here is a proposal unless it is listed under "What Michael has said".** Nothing has been built or tested.
+Written 2026-12-17, and changed the same day after Michael's questions. **Everything here is a proposal unless it is listed under "What Michael has said".** The first test cartridge is in [`../first-drive/`](../first-drive/README.md).
 
 **Spoilers.** This file gives away the story.
 
