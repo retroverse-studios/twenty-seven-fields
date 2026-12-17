@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twenty-Seven Fields: an open world for the Atari 2600</title>
+<meta name="description" content="Twenty-Seven Fields grows the 1977 tank duel into a country you can cross by tank, helicopter and plane. The arcade half plays now, with your own copy of Combat.">
+<meta property="og:title" content="Twenty-Seven Fields">
+<meta property="og:description" content="A war where nothing is ever destroyed, and then you find a wreck. An open world for the Atari 2600, at the ideas stage.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+/* the colours of an old walking map: paper, hedge, road, river, roof */
+:root{--paper:#f6f1db;--sheet:#fffdf1;--ink:#1d2b1f;--soft:#4d5b49;--hedge:#24442a;--rule:#cfc79f;--roof:#a83a22;--river:#2f6a9c;--corn:#e3bd5c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 Cabin,"Gill Sans","Gill Sans MT",Calibri,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto;image-rendering:pixelated}
+a{color:var(--river);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--roof);outline-offset:3px}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,3vw)}
+.bar{background:var(--hedge)}
+.bar .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;justify-content:space-between;padding-block:4px}
+.bar a{color:#f6f1db;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.bar a:hover{text-decoration:underline}.bar b{font-size:19px}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.land{background:var(--hedge) url(assets/country.png) 46% 30%/cover no-repeat;image-rendering:pixelated;min-height:clamp(460px,64vh,620px);display:flex;align-items:flex-end}
+.land .in{width:100%;padding-block:40px 36px}
+.sign{background:var(--sheet);border:3px solid var(--hedge);border-radius:4px;padding:clamp(18px,3vw,32px);max-width:640px}
+h1{font-size:clamp(38px,6.2vw,66px);line-height:1;margin:0 0 14px;font-weight:700;letter-spacing:-.015em}
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.12;margin:0 0 14px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:22px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:20px;line-height:1.5}
+.go{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border:2px solid var(--hedge);border-radius:4px;background:transparent;color:var(--ink);font-weight:700;text-decoration:none}
+.btn.main{background:var(--roof);border-color:var(--roof);color:#fff}.btn:hover{text-decoration:underline}
+section{padding-block:clamp(44px,6vw,76px) 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card>div{padding:20px clamp(18px,2.4vw,28px) 24px}
+.card img{width:100%;aspect-ratio:640/424;object-fit:cover}
+.state{display:inline-block;font-weight:700;font-size:15px;padding:2px 10px;border-radius:3px;margin:0 0 10px;background:#dcebcb;color:#1f4a1c}
+.state.soon{background:var(--corn);color:#3a2a05}
+.world{position:relative}
+.aside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.rule{font-size:clamp(24px,3vw,32px);line-height:1.25;font-style:italic;color:var(--hedge);margin:0 0 18px;max-width:22em}
+.kit{list-style:none;margin:0;padding:0}
+.kit li{display:grid;grid-template-columns:84px minmax(0,1fr);gap:18px;align-items:center;padding:14px 0;border-top:1px solid var(--rule)}
+.kit li:last-child{border-bottom:1px solid var(--rule)}
+.kit span{background:var(--hedge);border-radius:4px;padding:12px 10px}
+.kit p{margin:0}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+figure{margin:0}figure img{width:100%;border:3px solid var(--ink);border-radius:4px}
+figcaption{font-size:16px;line-height:1.45;color:var(--soft);margin-top:8px}
+.steps{padding-left:24px;margin:0 0 18px}.steps li{margin-bottom:8px;max-width:60ch}
+.note{background:#e8e2c0;border-radius:4px;padding:22px clamp(18px,2.4vw,28px)}.note p:last-child{margin:0}
+footer{margin-top:clamp(52px,7vw,88px);background:var(--hedge);color:#e9ecd6;font-size:16px;padding-block:28px}
+footer a{color:var(--corn)}footer p{margin:0 0 8px}
+@media(max-width:800px){.two,.aside,.shots{grid-template-columns:minmax(0,1fr)}.land{align-items:flex-end;background-position:40% 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="#top"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="On this page"><a href="#world">The open world</a><a href="#arcade">The arcade game</a><a href="#patch">Patch your copy</a><a href="#made">How it is made</a></nav>
+</div></div>
+
+<header class="land" id="top"><div class="in"><div class="sign">
+  <h1>Twenty-Seven Fields</h1>
+  <p class="lede">The tank duel that came in the box with the Atari 2600, grown into a country you can cross. The duel plays now. The country is still being dreamed up.</p>
+  <div class="go"><a class="btn main" href="#patch">Patch and play the arcade game</a><a class="btn" href="#world">See the open world</a></div>
+</div></div></header>
+
+<main>
+<section><div class="in">
+  <h2>One small game, and the world round it</h2>
+  <p><em>Combat</em> came out in 1977 with 27 games for two people: tanks, planes, mazes, shells that bounce. We start there and build outwards, as we did with <a href="https://dot-and-dash.retroverse.studio/"><em>Dot &amp; Dash</em></a>, which has an arcade game and an open-world one.</p>
+  <div class="two">
+    <article class="card">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/duel.png"><img src="assets/arcade.gif" width="640" height="424" alt="The patched game: the title screen, a choice of game 3 against a normal rival, then two tanks trading hits in a maze"></picture>
+      <div><p class="state">Plays now</p><h3>The arcade game</h3>
+      <p>The original <em>Combat</em>, with a computer driving the other tank, a title screen and a menu. You bring your own copy, and our page adds the rest.</p>
+      <a class="btn" href="#arcade">What it adds</a></div>
+    </article>
+    <article class="card world">
+      <img src="assets/country.png" width="1600" height="528" alt="A drawing of farmland from the air: fields of green and gold behind hedges, a river, a road, a small town, and two tanks">
+      <div><p class="state soon">Coming soon</p><h3>The open world</h3>
+      <p>Our own game, with our own fields, machines and story. It is at the ideas stage: nothing of it plays yet, and the picture above is a drawing.</p>
+      <a class="btn" href="#world">The idea</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="world"><div class="in aside">
+  <div>
+    <h2>A country at war, where nothing is ever destroyed</h2>
+    <p>In <em>Combat</em>, a tank that is hit does not blow up. It spins, and the fight goes on. We took that as the truth about a place.</p>
+    <p class="rule">When the bell rings, everyone gets up and it starts again.</p>
+    <p>It has gone on so long that people farm round it. They know which fields are fought over, and at what hour, and they cross between bells. Win a field and it goes quiet for a while. That is your chance to look around, carry something, or bring someone over.</p>
+    <p>Then, by the side of the road, you find a burnt-out tank with grass growing through it. In this war, that cannot be.</p>
+    <p>Finding out why is the game. You won't have to win all 27 fields, and you won't have to fight everyone you meet.</p>
+  </div>
+  <div>
+    <h3>Three ways to cross it</h3>
+    <ul class="kit">
+      <li><span><img src="assets/tank.png" width="256" height="108" alt=""></span><p><b>Tank.</b> Goes into the mazes, pushes, tows, and can take a hit.</p></li>
+      <li><span><img src="assets/helicopter.png" width="256" height="108" alt=""></span><p><b>Helicopter.</b> Hovers over the walls, lands anywhere, and picks people up.</p></li>
+      <li><span><img src="assets/plane.png" width="256" height="108" alt=""></span><p><b>Plane.</b> Covers the distance, and shows you a whole region at once.</p></li>
+    </ul>
+    <p style="margin-top:18px">The fields join up. Drive out through a gap in the hedge and you are in the next place.</p>
+  </div>
+</div></section>
+
+<section id="arcade"><div class="in">
+  <h2>The arcade game: someone to play against</h2>
+  <p><em>Combat</em> has always needed two people. The patch gives the second tank to the computer in all fourteen tank games. It finds its way through the mazes, and in the invisible games it only knows what it has seen. Easy, normal and hard differ in how quickly it notices that you have moved.</p>
+  <div class="shots">
+    <figure><img src="assets/title-8k.png" width="640" height="424" alt="The word COMBAT in yellow to red, two tanks on a sunset strip, and the menu: tank, game 1, normal rival, open field, steer shots"><figcaption>The full title, on an 8K cartridge. The options are in words.</figcaption></figure>
+    <figure><img src="assets/title-4k.png" width="640" height="424" alt="The word COMBAT over the field, with TANK under it, the number of the game on the left and the level on the right"><figcaption>The small title, on a 4K one. It sits over the field you are about to play.</figcaption></figure>
+    <figure><img src="assets/duel.png" width="640" height="424" alt="Two tanks close together in a maze with the score at 6 to the computer"><figcaption>Game 3 against the normal rival. The other driver here is one of our test scripts.</figcaption></figure>
+  </div>
+  <p style="margin-top:18px">The thirteen plane games are as they were, for two people.</p>
+</div></section>
+
+<section id="patch"><div class="in aside">
+  <div>
+    <h2>Patch your own copy</h2>
+    <ol class="steps">
+      <li>Open the patcher, or download it. It is one web page, and it works with the internet off.</li>
+      <li>Give it your own <em>Combat</em> ROM, the original 2K file.</li>
+      <li>Choose what to add: the opponent and its level, the full or small title, the word on it and its colours.</li>
+      <li>Play it there, or save it for Stella or a Harmony cartridge.</li>
+    </ol>
+    <div class="go"><a class="btn main" href="combat-patcher.html">Open the patcher</a><a class="btn" href="combat-patcher.html" download>Download it</a></div>
+  </div>
+  <div class="note">
+    <h3>Why isn't it ready to play?</h3>
+    <p><em>Combat</em> still belongs to Atari. A patched copy is still a copy, so we don't share one, on this page or as a download.</p>
+    <p>The patcher holds only the parts we made. Your file stays on your computer.</p>
+  </div>
+</div></section>
+
+<section id="made"><div class="in">
+  <h2>How it is made</h2>
+  <p>Twenty-Seven Fields is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the design documents, the 6507 assembly, the tools, the tests and this page, and drew the pictures as code. Michael chose what the game is, and checks the work by playing it. He does not review the code line by line; automated checks do that job. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/AI-USE.md">AI-USE.md</a> says which parts the models made and how the work is checked. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/JOURNAL.md">The journal</a> records what was asked, turned down and decided. It gives away some of the story.</p>
+  <p>Joe Decuir and Larry Wagner made <em>Combat</em> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and wrote down how it works, and the patch could not have been made without them. Zach Matley and Nick Bild made computer opponents for it first. The patcher's emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. See also <a href="https://worlds.retroverse.studio/">Cartridge Worlds</a> and the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

@@ -7,14 +7,15 @@
 ; --- at power on, in place of setting up the first game ---
 LOCK	= DEFLEVEL+1
 
-Boot	lda #DEFLEVEL
+Boot
+P_LEVEL	lda #DEFLEVEL
 	sta LEVEL
 	sta GameTimer		; (a second to settle: see LOCK)
 	jmp ClrGam
 
 Menu	lda SHOWSCR		; a game has just been chosen: show the level too
 	bne Shown		; (after a game, leave the score there)
-	lda #$0F
+P_SHOW	lda #$0F
 	sta SHOWSCR
 	lda LEVEL
 	sta SCORE+1
@@ -26,7 +27,7 @@ Shown	lda INPT4
 	ldx PREV
 	sta PREV
 	ldy GameTimer		; nothing for three seconds after a game, or the
-	cpy #LOCK		; last shots would start another
+P_LOCK	cpy #LOCK		; last shots would start another
 	bcc MenuOut
 	cpx PREV
 	beq Same
@@ -57,7 +58,7 @@ Push	lda PREV
 	bcs MenuOut
 	ldx LEVEL
 	inx
-	cpx #4
+P_TOP	cpx #4
 	bcs MenuOut
 	bcc NewLev
 Easier	ldx LEVEL
@@ -115,7 +116,7 @@ N_Row	ldx #5
 N_Line	sta WSYNC
 	lda LINE
 	lsr
-	ora #NAMEHUE
+P_HUE	ora #NAMEHUE
 	sta COLUPF
 	lda NameG,y
 	sta PF0
@@ -162,7 +163,7 @@ K_Line	sta WSYNC
 	sta PF1
 	lda KindA,x
 	sta PF2
-	lda #KINDHUE
+P_KIND	lda #KINDHUE
 	sta COLUPF
 	jsr K_Wait		; (twelve cycles)
 	lda KindB,x

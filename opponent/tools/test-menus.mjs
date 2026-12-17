@@ -30,3 +30,13 @@ const tapper = (s) => (k, n = 5) => { s.stick(0, k); s.run(n); s.stick(0, ''); s
   }
   must(true, '8K: all 27 games start, and SELECT comes back with the choices kept');
 }
+// nobody scores in the first second, whatever the title was drawing when the game began
+for (const size of ['4k', '8k']) {
+  const s = await load(`build/combat-${size}.bin`), tap = tapper(s); let bad = [];
+  s.run(200); if (size === '8k') { tap('D'); tap('D'); while (s.peek(0xf6)) tap('R'); } else for (let i = 0; i < 3; i++) tap('D');
+  for (let k = 0; k < 40; k++) {
+    s.run(37); tap('F'); s.run(60); if (s.peek(0xa1) || s.peek(0xa2)) bad.push(k);
+    s.reset(true); s.run(5); s.reset(false); s.select(true); s.run(6); s.select(false); s.run(250);
+  }
+  must(!bad.length, `${size}: forty games from different moments of the title all begin 0-0` + (bad.length ? ` (not ${bad.length} of them)` : ''));
+}

@@ -1,0 +1,15 @@
+{
+  "name": "combat-patcher-page",
+  "private": true,
+  "description": "Builds combat-patcher.html: one page that patches and plays the visitor's own ROM. The player is 6502.ts (Stellerator, MIT)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "6502.ts": "1.1.4",
+    "worker-rpc": "0.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2"
+  }
+}

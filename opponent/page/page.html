@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; style-src 'unsafe-inline'; worker-src blob:; img-src data: blob:; media-src blob:; connect-src 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Combat patcher</title>
+<meta name="description" content="Add a computer opponent, a title screen and a menu to your own copy of Combat for the Atari 2600, then play it here or save it.">
+<style>
+:root{color-scheme:light;--ink:#2a0f24;--paper:#fff6ea;--plum:#3b1140;--rust:#b93a12;--sun:#ffcf3f;--line:#d9bfa6;--soft:#6d4a58}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#4a2208;color:#ffeeda;font:16px/1.55 "Avenir Next",Avenir,"Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.in{max-width:1180px;margin:auto}
+.dusk{background:linear-gradient(#2b1a66 0 9%,#4b2384 0 18%,#6f2a92 0 28%,#93307f 0 38%,#b53a66 0 49%,#cf4b4a 0 60%,#e0653a 0 71%,#ec8536 0 82%,#f3a548 0)}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 8px;font-weight:800;color:#fff}
+.lede{max-width:62ch;margin:0 0 clamp(20px,3vw,34px);font-size:18px;color:#fff}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}
+@media(min-width:861px){.set{position:sticky;top:16px}}
+.set{background:linear-gradient(#5d3a22,#3c2312);border-radius:22px;padding:18px 18px 14px;box-shadow:inset 0 2px 0 #8a5b39,0 14px 0 -4px #2a0f2455}
+.tube{position:relative;aspect-ratio:4/3;background:#000;border-radius:26px/22px;overflow:hidden;border:10px solid #17100c;outline:0}
+.tube:focus-visible{border-color:var(--sun)}
+.tube canvas{position:absolute;inset:0;width:100%!important;height:100%!important;image-rendering:pixelated}
+.knobs{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:12px}
+.knobs p{margin:0;flex:1 1 180px;font-size:14px;color:#f3dcc4}
+.panel{background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(16px,2.4vw,26px)}
+.panel h2{font-size:19px;margin:22px 0 8px;line-height:1.2}.panel h2:first-child{margin-top:0}
+button,.file{font-family:inherit;font-size:16px;font-weight:700;line-height:1;min-height:44px;padding:0 18px;border-radius:9px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:disabled{opacity:.42;cursor:default}
+.knobs button{border-color:#c9a27f;color:#ffeeda;font-size:14px;padding:0 14px}
+.go{background:var(--rust);border-color:var(--rust);color:#fff}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}.panel :focus-visible{outline-color:var(--rust)}
+.drop{border:2px dashed #b08a74;border-radius:12px;padding:16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.drop.over{background:#ffe3b8;border-color:var(--rust)}.drop.ok{border-style:solid;border-color:#2f7d3b}
+.drop p{margin:0;flex:1 1 180px}
+input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+input[type=file]:focus-visible+.file{outline:3px solid var(--rust);outline-offset:2px}
+fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;font-weight:700;margin-bottom:6px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 90px;cursor:pointer}.seg input{position:absolute;opacity:0}
+.seg span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:9px;text-align:center;font-weight:700;line-height:1.2}
+.seg small{font-weight:400;font-size:13px;color:var(--soft)}
+.seg input:checked+span{border-color:var(--rust);background:#ffe3b8}.seg input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
+.seg input:disabled+span{opacity:.45;cursor:default}
+.tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--rust);flex:none}
+.word{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
+input[type=text]{width:100%;min-height:44px;font-family:inherit;font-size:18px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:0 12px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{cursor:pointer}.sw input{position:absolute;opacity:0}
+.sw i{display:block;width:44px;height:44px;border-radius:9px;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}
+.sw input:checked+i{box-shadow:0 0 0 3px var(--rust)}.sw input:focus-visible+i{outline:3px solid var(--rust);outline-offset:4px}
+.do{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.do button{flex:1 1 150px}
+#msg{margin:10px 0 0;min-height:1.6em;color:var(--soft)}.bad{color:#a3160b!important;font-weight:700}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.low h2{font-size:24px;line-height:1.15;margin:0 0 10px;color:var(--sun)}.low p,.low li{max-width:62ch}.low ul{padding-left:20px}.low a,.foot a{color:var(--sun)}
+table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1px solid #7d4a22;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
+.foot{background:#331704;font-size:15px}.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.foot pre{white-space:pre-wrap;font-size:13px;max-height:300px;overflow:auto}.foot p{max-width:80ch;margin:0 0 10px}
+[hidden]{display:none!important}
+@media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band dusk"><div class="in">
+<h1>Combat patcher</h1>
+<p class="lede">Give your own copy of the Atari 2600's <i>Combat</i> a computer opponent, a title screen and a menu. Then play it here, or save it for Stella or a Harmony cartridge.</p>
+<div class="two">
+<div class="set">
+<div class="tube" id="tube" tabindex="0" aria-label="The television. While a game is on, it takes the arrow keys and Space."><canvas id="preview" width="640" height="400" role="img" aria-label="How the title screen will look"></canvas><canvas id="tv" hidden></canvas></div>
+<div class="knobs"><p id="tvnote">A drawing of your title. Choose your file to play the real thing.</p>
+<button id="kselect" hidden>SELECT</button><button id="kreset" hidden>RESET</button><button id="ksound" hidden>Sound on</button><button id="koff" hidden>Switch off</button></div>
+</div>
+<main class="panel">
+<h2>1. Your cartridge file</h2>
+<div class="drop" id="drop"><p id="which">Drop your 2K <i>Combat</i> file here. It stays on your computer.</p><input type="file" id="file" accept=".a26,.bin,.rom,.26,application/octet-stream"><label class="file" for="file">Choose file</label></div>
+<h2>2. What to add</h2>
+<label class="tick"><input type="checkbox" id="opponent" checked>A computer opponent for the tank games</label>
+<fieldset id="levels"><legend>It starts at</legend><div class="seg">
+<label><input type="radio" name="level" value="1"><span>Easy</span></label>
+<label><input type="radio" name="level" value="2" checked><span>Normal</span></label>
+<label><input type="radio" name="level" value="3"><span>Hard</span></label></div></fieldset>
+<fieldset><legend>Title and menu</legend><div class="seg">
+<label><input type="radio" name="title" value="full" checked><span>Full<small>Title screen, 8K</small></span></label>
+<label><input type="radio" name="title" value="small"><span>Small<small>Over the field, 4K</small></span></label>
+<label><input type="radio" name="title" value="none"><span>None<small>As it was, 4K</small></span></label></div></fieldset>
+<div id="look">
+<fieldset><legend><label for="word">Word on the title</label></legend><div class="word"><input type="text" id="word" maxlength="6" value="COMBAT" autocomplete="off" spellcheck="false"><span id="wordnote">Up to six letters</span></div></fieldset>
+<fieldset><legend>Colours</legend><div class="sw" id="hues"></div></fieldset>
+<label class="tick" id="kindrow"><input type="checkbox" id="kinds" checked>Name the kind of game: TANK, PONG, GHOST, PLANE, JET</label>
+</div>
+<h2>3. Play it or keep it</h2>
+<div class="do"><button class="go" id="play" disabled>Play here</button><button id="save" disabled>Save the file</button></div>
+<p id="msg" role="status">Choose your file first.</p>
+</main>
+</div></div></header>
+
+<section class="band low"><div class="in cols">
+<div><h2>Why you need your own file</h2>
+<p><i>Combat</i> belongs to Atari. We can't give you a copy, changed or not, and that includes a game to play online. So this page holds only the parts we made, and you bring the original.</p>
+<p>The work is done on your computer. The page is set so that it can't fetch or send anything. Save it and turn off your internet: it still works.</p>
+<p>It wants the original 2K cartridge as a file, usually ending in .a26 or .bin.</p></div>
+<div><h2>Playing here</h2>
+<table><tr><td>Arrows</td><td>Menu, then drive</td></tr><tr><td>Space</td><td>Start, then fire</td></tr><tr><td>SELECT</td><td>Next game. From a game, back to the full title</td></tr><tr><td>RESET</td><td>Start again</td></tr><tr><td>I J K L, B</td><td>A second person. The computer lets go of its tank when they touch a key</td></tr></table>
+<p>In the small menu, the left number is the game and the right one the level: 0 is two people, then easy, normal and hard.</p></div>
+<div><h2>Playing your saved file</h2>
+<p><b>Stella:</b> open the file. F2 is RESET and F1 is SELECT. On a Mac laptop, hold Fn as well.</p>
+<p><b>Harmony cartridge:</b> copy the file to its SD card and choose it from the menu.</p>
+<p>The fourteen tank games have a computer opponent. The thirteen plane games still need two people. Your original file is not changed.</p></div>
+</div></section>
+
+<footer class="band foot"><div class="in">
+<p>The computer opponent, the title screens, this page and its words were made by generative AI models under the direction of Michael Borck of RetroVerse Studios. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/AI-USE.md">AI-USE.md</a> says which parts, and how they are checked.</p>
+<p>Joe Decuir and Larry Wagner made <i>Combat</i> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and explained it. Zach Matley and Nick Bild made computer opponents for it first. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+<p>This page is not made or approved by Atari. <i>Combat</i> and Atari are their owners' trademarks. Part of <a href="https://2600.retroverse.studio/">RetroVerse Studios</a>.</p>
+<details><summary>Licences of the emulator and the parts it uses</summary><pre>/*NOTICES*/</pre></details>
+</div></footer>
+
+<script type="text/plain" id="worker">/*WORKER*/</script>
+<script>/*PLAYER*/</script>
+<script>/*PATCHER*/</script>
+<script>
+{
+const PARTS = /*PARTS*/null, PAL = '/*PALETTE*/', KNOWN = /*CRC*/0;
+const $ = (id) => document.getElementById(id), pick = (n) => document.querySelector(`input[name=${n}]:checked`).value;
+const colour = (c) => '#' + PAL.substr((c >> 1) * 6, 6);
+// each: the small menu's hue, and the full title's ten steps from the bottom up
+const LOOKS = {
+  Sunset: [0x10, [0x42, 0x44, 0x46, 0x36, 0x38, 0x28, 0x2a, 0x1a, 0x1c, 0x1e]],
+  Orange: [0x20, [0x22, 0x24, 0x26, 0x26, 0x28, 0x28, 0x2a, 0x2a, 0x2c, 0x2e]],
+  Red: [0x40, [0x40, 0x42, 0x42, 0x44, 0x44, 0x46, 0x48, 0x4a, 0x4c, 0x4e]],
+  Violet: [0x50, [0x62, 0x64, 0x66, 0x56, 0x58, 0x58, 0x5a, 0x4a, 0x4c, 0x4e]],
+  Blue: [0x90, [0x82, 0x84, 0x86, 0x86, 0x88, 0x98, 0x9a, 0x9a, 0x9c, 0x9e]],
+  Green: [0xc0, [0xb2, 0xb4, 0xb6, 0xc6, 0xc8, 0xc8, 0xca, 0xda, 0xdc, 0xde]],
+  Silver: [0x00, [0x04, 0x04, 0x06, 0x06, 0x08, 0x08, 0x0a, 0x0a, 0x0c, 0x0e]],
+};
+$('hues').innerHTML = Object.entries(LOOKS).map(([n, [, r]], i) => `<label title="${n}"><input type="radio" name="hue" value="${n}" aria-label="${n}"${i ? '' : ' checked'}><i style="background:linear-gradient(${[...r].reverse().map((c, k) => `${colour(c)} ${k * 10}% ${k * 10 + 10}%`).join(',')})"></i></label>`).join('');
+
+let mine = null, player = null, playing = false, busy = false;
+const want = () => ({ opponent: $('opponent').checked, level: +pick('level'), title: pick('title'), word: $('word').value, kinds: $('kinds').checked, hue: LOOKS[pick('hue')][0], ramp: LOOKS[pick('hue')][1] });
+const say = (t, bad) => { $('msg').textContent = t; $('msg').classList.toggle('bad', !!bad); };
+
+// --- the drawing of the title, from the same bytes the cartridge gets ---
+const g = $('preview').getContext('2d'), box = (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x * 4, y * 2, w * 4, h * 2); };
+const T = PARTS.title.sym, top8 = Patcher.bytes(PARTS.title.code), S = PARTS.small.sym, code4 = Patcher.bytes(PARTS.small.code);
+const t8 = (n, i = 0) => top8[T[n] - 0xf000 + i], t4 = (n, i) => code4[S[n] - 0xf800 + i];
+const dots = (bits, n, x, y, w, h, c) => { for (let i = 0; i < n; i++) if (bits >> (n - 1 - i) & 1) box(x + i * w, y, w, h, c); };
+function name(rows, y, h, shade) { rows.forEach((r, k) => { for (let l = 0; l < h; l++) { const c = shade(k * h + l); [...r].forEach((b, i) => b === '#' && box(i * 4, y + k * h + l, 4, 1, c)); } }); }
+function letters(i, y, c) { const at = (t8('WordLo', i) | t8('WordHi', i) << 8) - 0xf000; for (let col = 0; col < 6; col++) for (let r = 0; r < 5; r++) dots(top8[at + col * 5 + 4 - r], 8, 56 + col * 8, y + r * 2, 1, 2, c); }
+function machine(n, x, y, c) { for (let l = 0; l < 32; l++) dots(t8(n, 31 - l), 8, x, y + l, 2, 1, c); }
+let tick = 150;
+function draw() {
+  const w = want(), rows = Patcher.blocks(w.word, PARTS.font) || Patcher.blocks('X', PARTS.font);
+  box(0, 0, 160, 200, '#000');
+  if (w.title === 'full') {
+    const glint = 60 - ((tick >> 1) & 127);
+    name(rows, 17, 8, (l) => 39 - l === glint ? colour(14) : colour(w.ramp[(39 - l) >> 2]));
+    for (let l = 0; l < 32; l++) box(0, 63 + l, 160, 1, colour(t8('Dusk', 31 - l)));
+    const road = (tick >> 1) % 200, f = (tick >> 2) & 1;
+    if (road < 144) machine('Tank' + f, road, 63, colour(0x1c));
+    if (road > 55) machine('Tank' + f, road - 56, 63, colour(0x9c));
+    const lines = [[t8('KindWord'), 14], [t8('GameWord'), 0x98], [t8('RivalWord', w.opponent ? w.level : 0), 0x98], [t8('FieldWord'), 0x26], [t8('ShotWord'), 0x26], [T.HINT, 0x46]];
+    lines.forEach(([i, c], k) => letters(i, 102 + k * 14, colour(c)));
+  } else {
+    const field = colour(0xda), wall = colour(0x2c), small = w.title === 'small', y = small ? 78 : 16;
+    box(0, 0, 160, 200, field); box(0, y, 160, 200 - y, wall); box(4, small ? y : y + 8, 152, 200 - 12 - (small ? y : y + 8), field);
+    if (small) {
+      box(40, 3, 4, 10, colour(0x42)); if (w.opponent) for (let r = 0; r < 5; r++) dots([[2, 2, 2, 2, 2], [7, 1, 7, 4, 7], [7, 1, 3, 1, 7]][w.level - 1][r], 3, 112, 3 + r * 2, 4, 2, colour(0x84));
+      box(0, 14, 160, 64, '#000'); name(rows, 24, 6, (l) => colour(w.hue | ((31 - l) >> 1)));
+      if (w.kinds) for (let r = 0; r < 5; r++) { const i = 4 - r, a = t4('KindA', i), b = t4('KindB', i), c = t4('KindC', i); for (let k = 0; k < 20; k++) if (k < 8 ? a >> k & 1 : k < 12 ? b >> (k - 4) & 1 : c >> (19 - k) & 1) box(48 + k * 4, 60 + r * 3, 4, 3, colour(14)); }
+    } else { g.fillStyle = '#2a0f24'; g.font = '700 24px "Avenir Next",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('No title: it opens as it always did', 320, 210); }
+  }
+}
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let lastT = 0;
+function roll(t) { if (!playing && !still.matches && t - lastT > 32) { tick += Math.min(6, Math.round((t - lastT) / 16)); lastT = t; if (pick('title') === 'full') draw(); } requestAnimationFrame(roll); }
+
+// --- what is chosen ---
+function refresh() {
+  const w = want(), word = w.title === 'none' || !!Patcher.blocks(w.word, PARTS.font), some = w.opponent || w.title !== 'none';
+  $('levels').hidden = !w.opponent; $('look').hidden = w.title === 'none'; $('kindrow').hidden = w.title !== 'small';
+  $('wordnote').textContent = word ? 'Up to six letters' : w.word ? 'Letters A to Z only, and short enough to fit' : 'Type a word';
+  $('wordnote').classList.toggle('bad', !word);
+  const ready = mine && word && some && !busy;
+  $('play').disabled = $('save').disabled = !ready; $('play').textContent = playing ? 'Play with these choices' : 'Play here';
+  if (!some) say('Choose an opponent or a title: there is nothing to add yet.', true);
+  else if (!mine) say('Choose your file first.');
+  else if (word) say(`Ready: ${w.title === 'full' ? 'an 8K' : 'a 4K'} cartridge.`);
+  else say('Change the word on the title.', true);
+  draw();
+  try { localStorage.setItem('combat-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue') })); } catch { /* not kept */ }
+}
+async function take(file) {
+  if (!file) return;
+  const r = file.size > 65536 ? { error: 'That file is too big to be the 2K cartridge.' } : Patcher.read(new Uint8Array(await file.arrayBuffer()), KNOWN);
+  mine = r.rom || null;
+  $('drop').classList.toggle('ok', !!mine); $('which').classList.toggle('bad', !mine);
+  $('which').textContent = r.error || (r.known ? `${file.name}: this is the original Combat.` : `${file.name}: close to the original, but not the copy this was tested with. It may misbehave.`);
+  refresh();
+}
+$('file').addEventListener('change', (e) => { take(e.target.files[0]); e.target.value = ''; });
+for (const n of ['dragover', 'dragleave', 'drop']) document.addEventListener(n, (e) => { e.preventDefault(); $('drop').classList.toggle('over', n === 'dragover'); if (n === 'drop') take(e.dataTransfer.files[0]); });
+document.querySelector('main').addEventListener('input', (e) => { if (e.target.id !== 'file') refresh(); });
+
+$('save').addEventListener('click', () => {
+  const w = want(), a = document.createElement('a'), rom = Patcher.build(mine, w, PARTS);
+  a.href = URL.createObjectURL(new Blob([rom], { type: 'application/octet-stream' })); a.download = `combat-patched-${rom.length / 1024}k.bin`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  say(`Saved ${a.download}. It is for you: please don't pass it on.`);
+});
+
+// --- the television ---
+function show(on) { playing = on; $('preview').hidden = on; $('tv').hidden = !on; for (const b of ['kselect', 'kreset', 'ksound', 'koff']) $(b).hidden = !on; $('tvnote').textContent = on ? 'Click the screen, then use the arrow keys and Space.' : 'A drawing of your title. Choose Play here for the real thing.'; }
+$('play').addEventListener('click', async () => {
+  busy = true; refresh(); say('Switching on...');
+  try {
+    const rom = Patcher.build(mine, want(), PARTS);
+    show(true);
+    player ||= Player.mount({ canvas: $('tv'), keys: $('tube'), worker: URL.createObjectURL(new Blob([$('worker').textContent], { type: 'text/javascript' })) });
+    await player.start(rom);
+    busy = false; refresh(); say('Playing your patched cartridge.'); $('tube').focus(); $('tube').scrollIntoView({ block: 'nearest' });
+  } catch (e) { busy = false; show(false); refresh(); say('The emulator could not start: ' + e.message, true); }
+});
+$('koff').addEventListener('click', async () => { await player.stop(); show(false); refresh(); });
+let loud = true;
+$('ksound').addEventListener('click', () => { loud = !loud; player.sound(loud); $('ksound').textContent = loud ? 'Sound on' : 'Sound off'; $('tube').focus(); });
+for (const [id, way] of [['kreset', 'reset'], ['kselect', 'select']]) {          // held for a tenth of a second at least
+  let since = 0, down = false; const b = $(id);
+  const press = (e) => { e.preventDefault(); if (!down) { down = true; since = Date.now(); player[way](true); } };
+  const lift = () => { if (down) { down = false; setTimeout(() => player[way](false), Math.max(0, 100 - (Date.now() - since))); $('tube').focus(); } };
+  b.addEventListener('pointerdown', press); for (const n of ['pointerup', 'pointerleave', 'keyup']) b.addEventListener(n, lift);
+  b.addEventListener('keydown', (e) => { if (e.key === ' ' || e.key === 'Enter') press(e); });
+}
+$('tube').addEventListener('keydown', (e) => { if (playing && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
+addEventListener('resize', () => { if (playing) player.resize(); });
+
+try { const o = JSON.parse(localStorage.getItem('combat-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } } } catch { /* start fresh */ }
+refresh(); requestAnimationFrame(roll);
+}
+</script>
+</body>
+</html>

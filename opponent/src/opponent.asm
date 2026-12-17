@@ -418,7 +418,7 @@ Ready	lda #15
 	sta KY
 	sta TY
 	IF MENU == 0
-	lda #DEFLEVEL
+P_LEVEL	lda #DEFLEVEL
 	sta LEVEL
 	ENDIF
 	lda #$80

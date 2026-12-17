@@ -90,3 +90,29 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 **His reaction to the 4K one.** "keeping it in 4K is awesome". It gave him the idea of a tool that adds a title screen to any old cartridge, noted in `../ideas/title-screens-for-old-cartridges.md`.
 
 **Open.** How the levels feel to a person. Which word the public version shows as its name. A page that does the patching without any tools.
+
+### 7. The patcher and the landing page
+
+**Asked.** For the page that patches the ROM, where people choose the opponent, the title and the names, save the result, and play it in Stella or on a Harmony cartridge. Michael hoped the patched game could also be played online, "assume we can hide the rom", and if that is not allowed, an animated picture would do, since the open-world game with a tank, a chopper and a plane "will feel more like a homage and not a direct copy". Then a landing page: the vision, *Combat* as the arcade game, pictures of the patched version, and a coming-soon card for the open world.
+
+**Came back.** One web page that patches and plays the visitor's own file, with nothing sent anywhere. A landing page in the manner of *Dot & Dash*, dressed as a walking map.
+
+**Turned down or changed.** Playing a hidden ROM online. A browser has to download a game to run it, so it cannot be hidden, and a patched copy is still a copy. The animated picture took its place.
+
+**What went wrong.**
+
+1. Recording the animated picture showed the player 1-0 up as soon as an 8K game began. The title's little chase fires a shell across a tank, and the console remembers that they touched. The game read it as a hit. The tests had missed it because they never looked at the score in the first second. One instruction, and a new test that fails on the old build.
+2. The page's own safety rules stopped the emulator from starting, since it writes some of its code as it runs.
+3. The check for Atari's bytes in our parts failed on the usual lines for starting a TV frame, which many 2600 programs share. Ours were rewritten, so that the check can stay strict.
+
+**Open.** Whether the patcher keeps its own name and repo, as first planned, or lives on this site. Which word its title draws by default. How the levels feel to a person.
+
+## Commits, for the making-of
+
+| Commit | Sessions | What |
+| --- | --- | --- |
+| `c8c4463` | 1 to 3 | The concept, the journal and the AI statement |
+| `0048be2` | 4 | One bell, the field in the centre, no need to play them all |
+| `aa383e1` | 5 | First build of the opponent |
+| `5925272` | 6 | Titles, menus, names and levels |
+| the next one | 7 | The patcher, the landing page, and the free point fixed |

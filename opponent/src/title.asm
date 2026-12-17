@@ -39,6 +39,7 @@ VDELP0	= $25
 VDELP1	= $26
 HMOVE	= $2A
 HMCLR	= $2B
+CXCLR	= $2C
 INPT4	= $3C
 SWCHA	= $0280
 SWCHB	= $0282
@@ -79,7 +80,8 @@ WIDE	= 144		; a machine is sixteen dots wide
 	org $F000
 	rorg $F000
 
-Fresh	lda #DEFLEVEL
+Fresh
+P_LEVEL	lda #DEFLEVEL
 	sta LEVEL
 	lda #0
 	sta GAME
@@ -99,15 +101,15 @@ Clear	sta $00,x
 	jsr Skip
 
 Frame	lda #2
+	ldx #3
 	sta WSYNC
 	sta VBLANK
 	sta WSYNC
 	sta VSYNC
-	sta WSYNC
-	sta WSYNC
-	lda #0
-	sta WSYNC
-	sta VSYNC
+Sync	sta WSYNC
+	dex
+	bne Sync
+	stx VSYNC
 	lda #43
 	sta TIM64T
 
@@ -128,10 +130,10 @@ Frame	lda #2
 	sta WSYNC
 	sta HMOVE
 
-Wait	lda INTIM
+Wait	ldx INTIM
 	bne Wait
 	sta WSYNC
-	sta VBLANK		; (A is 0)
+	stx VBLANK
 
 ; --- the picture, 192 lines ---
 	ldx #17
@@ -404,7 +406,7 @@ C_Change
 	cpy #4
 	bcs C_Out
 	adc LEVEL		; (carry clear)
-	and #3
+P_RIVAL	and #3
 	sta LEVEL
 	lda #12
 	bne C_Beep
@@ -442,6 +444,7 @@ S_Ram	sta $80,x
 S_Tia	sta $00,x
 	dex
 	bne S_Tia
+	sta CXCLR		; or the title's shell counts as a hit
 	ldx GAME
 	stx $80			; its number from 0,
 	lda InTens,x

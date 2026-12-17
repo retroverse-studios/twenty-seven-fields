@@ -2,6 +2,7 @@
 #
 #   make          both cartridges: 4K with the small menu, 8K with the title screen
 #   make plain    4K with no name and no menu, as the original
+#   make page     the web page that patches and plays a visitor's own ROM
 #   make run      play the 8K one in Stella      make run4    play the 4K one
 #
 # Options:  LEVEL=1 easy, 2 normal, 3 hard: the level at power on
@@ -42,12 +43,21 @@ build/combat-8k.bin: $(SRC) src/title.asm build/title.inc
 	dasm src/title.asm -Isrc -Ibuild -f3 -DDEFLEVEL=$(LEVEL) -obuild/title.bin -lbuild/title.lst -sbuild/title.sym
 	python3 tools/patch.py $(ROM) build/full.bin build/full.sym $@ build/title.bin
 
+page/node_modules:
+	cd page && npm ci
+
+page: all plain page/node_modules
+	cd page && node build.mjs
+
+.PHONY: all plain page run run4 test
+
 run: build/combat-8k.bin
 	stella build/combat-8k.bin
 
 run4: build/combat-4k.bin
 	stella build/combat-4k.bin
 
-test: all
+test: all page
 	node tools/test-menus.mjs
+	node tools/test-page.mjs
 	for g in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do node tools/test.mjs $$g 130 wander; done

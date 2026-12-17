@@ -16,6 +16,10 @@ It will move to its own repo, under its own name, before anything is published.
 | Start | Press and let go of the button, or RESET | The same |
 | After a game | The score stays. The menu works again after three seconds | The button or SELECT goes back to the title |
 
+## The easy way: the page
+
+Open [`../site/combat-patcher.html`](../site/combat-patcher.html). Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, then play it there or save it. It is one file, works with the network off, and holds none of *Combat*. `make page` builds it from [`page/`](page/).
+
 ## Build and play
 
 Put your own 2K ROM at `rom/combat.a26`. You need `dasm`, Python 3 and Stella.
@@ -25,7 +29,8 @@ make          build both
 make run      play the 8K one in Stella
 make run4     play the 4K one
 make plain    a 4K one with no name and no menu
-make test     work the menus and play all fourteen games in an emulator with no window
+make page     build the patching page
+make test     work the menus, test the page, and play all fourteen games in an emulator with no window
 ```
 
 Add `LEVEL=1`, `2` or `3` for the level at power on, and `NAME=WORD` for another name on the title. After changing either, use `make -B`.
@@ -68,6 +73,8 @@ In the 6502.ts emulator, by `tools/test.mjs`, with a scripted player in place of
   | Wanders, fires a lot | 10-21 | 33-11 | 43-5 |
 
 - Both menus, with `tools/test-menus.mjs`: every choice, every game started from the 8K title, and the way back.
+- Forty games on each cartridge, begun at different moments of the title, all start at 0-0.
+- The page, with `tools/test-page.mjs`: nine mixes of level, word and title match `make` byte for byte. Opened from disk in Chrome, it took the ROM, saved the right file and played it.
 - Stella reads the two files as 4K and as F8.
 - The tracked position matched the picture in all 77 places it was compared.
 - The second joystick takes over, and RESET gives it back.
