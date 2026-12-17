@@ -2,7 +2,7 @@
 
 An idea for an open-world game for the **Atari 2600** that grows out of *Combat* (Atari, 1977), the two-player tank and plane game that came in the box with the console. The name is a working title.
 
-**Status, 2026-12-17:** the open-world game has a first test cartridge of nine places. The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it.
+**Status, 2026-12-17:** the open-world game has nine places, a rival, a bell, a map and one errand. The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it.
 
 ![The patched arcade game: the title and menu, then a duel against the computer](site/assets/arcade.gif)
 
@@ -11,6 +11,7 @@ An idea for an open-world game for the **Atari 2600** that grows out of *Combat*
 | File | What |
 | --- | --- |
 | [`docs/ideas.md`](docs/ideas.md) | The concept as it stands: the world, the rule, the story, the goals, and what is open |
+| [`open-world/README.md`](open-world/README.md) | The open-world game, as far as it goes |
 | [`first-drive/README.md`](first-drive/README.md) | The open world's first test cartridge: driving from place to place, the rival and the bell |
 | [`opponent/README.md`](opponent/README.md) | The computer opponent: how to build it, how it works, what has been checked |
 | [`site/`](site/) | The landing page, and the patcher, which is built from [`opponent/page/`](opponent/page/) |

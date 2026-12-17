@@ -138,6 +138,21 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Open.** The four questions in `first-drive/README.md`.
 
+### 9. Something to do with the quiet
+
+**Asked.** To continue. Michael had updated the book in another session from the four gaps noted on the first day.
+
+**Came back.** The first errand. A mender in the town needs a lift to the ford, across a field that is fought over. He gets out if you are hit. The bridge he mends opens a way that was not there, and the bell does not close it. The question of whether a fight is worth having could not be answered before, because there was nothing to do with the quiet it bought.
+
+**Changed.** The cartridge is now 32K with extra memory, like *Dot & Dash*. The first drive had 51 bytes left where it mattered. There is now room for every field, and places can change while you play.
+
+**What went wrong.**
+
+1. The bridge never opened. The check for it was skipped whenever somebody else was in the place, and the ferryman always is.
+2. Holding RESET made the picture a few lines too long.
+
+**Open.** Is winning a field worth it, now that there is a reason to? The helicopter is next if so.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -149,4 +164,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `9369017` | 7 | The patcher, the landing page, and the free point fixed |
 | `784d15b` | 8 | TANKS on the title |
 | `d3db049` | 8 | The first drive |
-| the next one | 8 | Hedges that keep their colour, and the map |
+| `6756b0d` | 8 | Hedges that keep their colour, and the map |
+| the next one | 9 | The 32K cartridge, the mender and the bridge |

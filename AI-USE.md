@@ -6,7 +6,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 
 - **Design documents.** Wrote every document in this folder, and proposed many of the ideas in them. One model wrote the concept in [`docs/input-other-model.md`](docs/input-other-model.md); another criticised it and wrote [`docs/ideas.md`](docs/ideas.md).
 - **Research.** Read the published disassembly of *Combat* and looked for earlier versions with a computer opponent.
-- **Code.** Wrote all of the computer opponent in [`opponent/`](opponent/): the 6507 assembly, the title screens and menus, the Python that works out routes, draws the titles and joins the parts, and the test scripts. Wrote all of the open world's first test cartridge in [`first-drive/`](first-drive/), with its nine places.
+- **Code.** Wrote all of the computer opponent in [`opponent/`](opponent/): the 6507 assembly, the title screens and menus, the Python that works out routes, draws the titles and joins the parts, and the test scripts. Wrote all of the open world's first test cartridge in [`first-drive/`](first-drive/), with its nine places, and the game that is growing from it in [`open-world/`](open-world/).
 - **Tests.** Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.
 - **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.
 - **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/).
