@@ -6,7 +6,7 @@ An idea for an open-world game for the **Atari 2600** that grows out of *Combat*
 
 ![The patched arcade game: the title and menu, then a duel against the computer](site/assets/arcade.gif)
 
-**To try it:** open [`site/combat-patcher.html`](site/combat-patcher.html), give it your ROM, choose what to add, and play it there or save it. The landing page is [`site/index.html`](site/index.html). Neither is online yet.
+**To try it:** open [the patcher](https://twenty-seven-fields.retroverse.studio/combat-patcher.html), give it your ROM, choose what to add, and play it there or save it. The game's page is [twenty-seven-fields.retroverse.studio](https://twenty-seven-fields.retroverse.studio/). Both are in [`site/`](site/) and work from disk.
 
 | File | What |
 | --- | --- |
@@ -15,6 +15,7 @@ An idea for an open-world game for the **Atari 2600** that grows out of *Combat*
 | [`first-drive/README.md`](first-drive/README.md) | The open world's first test cartridge: driving from place to place, the rival and the bell |
 | [`opponent/README.md`](opponent/README.md) | The computer opponent: how to build it, how it works, what has been checked |
 | [`site/`](site/) | The landing page, and the patcher, which is built from [`opponent/page/`](opponent/page/) |
+| [`docs/patcher-ideas.md`](docs/patcher-ideas.md) | What other people have done to *Combat*, and what the patcher could offer next |
 | [`docs/input-other-model.md`](docs/input-other-model.md) | A concept another generative AI model wrote, and what was kept and dropped from it |
 | [`JOURNAL.md`](JOURNAL.md) | What was asked, suggested, turned down and decided, session by session |
 | [`AI-USE.md`](AI-USE.md) | Which parts generative AI models made, and what Michael did |

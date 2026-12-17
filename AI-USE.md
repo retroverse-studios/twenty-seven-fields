@@ -11,7 +11,9 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.
 - **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/).
 
-There is no manual yet. The only sound is a click in the menu.
+- **Sound.** Wrote the click in the patch's menu and the sound effects in the open world, as code.
+
+There is no manual yet.
 
 ## What I did
 
@@ -29,7 +31,7 @@ The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella]
 
 ## How the work is checked
 
-I check the work by playing it. I do not review the code line by line; the automated checks do that job. The first build of the opponent is new today, and what I find when I play it will go in [`JOURNAL.md`](JOURNAL.md).
+I check the work by playing it. I do not review the code line by line; the automated checks do that job. What I find when I play goes in [`JOURNAL.md`](JOURNAL.md).
 
 The automated checks play all fourteen tank games with a scripted player, work both menus, and count the TV lines of every frame. They also check that the patcher makes the same cartridges as the command-line build, byte for byte, and that no eight bytes in a row of *Combat* are in the parts it holds. [`opponent/README.md`](opponent/README.md) lists them, and the one that could not settle anything.
 

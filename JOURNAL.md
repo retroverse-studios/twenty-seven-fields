@@ -153,6 +153,16 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Open.** Is winning a field worth it, now that there is a reason to? The helicopter is next if so.
 
+### 10. Running for it, other people's hacks, and going public
+
+**Asked.** Michael's answer on the errand was to run for it. Then: do not go too hard, running needs to be a valid strategy in some places. He also asked whether the patcher could offer other people's *Combat* hacks, with acknowledgement. Then, worried about losing the history, he asked for the project to go on GitHub with the landing page and the patcher live.
+
+**Came back.** A measurement, `open-world/tools/runs.mjs`: a scripted driver crosses each field with the mender, running or winning first. In the version he had played, running through North Field by the left gap worked every time, in about two seconds. The first attempt at a fix went too far and running never worked anywhere, which is what his second message warned about. The tuning is not finished.
+
+**The hacks.** [`docs/patcher-ideas.md`](docs/patcher-ideas.md) lists them. The pages read give no permission to reuse the work, so nothing goes in without asking its author. The suggestion is to let people draw their own fields first.
+
+**Published.** The repo and [the site](https://twenty-seven-fields.retroverse.studio/), on 2026-12-17. No ROM is in the history.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -165,4 +175,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `784d15b` | 8 | TANKS on the title |
 | `d3db049` | 8 | The first drive |
 | `6756b0d` | 8 | Hedges that keep their colour, and the map |
-| the next one | 9 | The 32K cartridge, the mender and the bridge |
+| `1a9af9e` | 9 | The 32K cartridge, the mender and the bridge |
+| the next one | 10 | The repo and the site go public |
