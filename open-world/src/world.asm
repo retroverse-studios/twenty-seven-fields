@@ -64,7 +64,6 @@ HITS	= 3			; to make the rival pull back
 TOLL	= 420			; frames to one step of the bell's bar; 17 steps
 RELOAD	= 50
 MERCY	= 150			; frames before it fires again after a hit
-NOTICE	= 45			; frames before the rival looks for you again
 
 ; the place you are in, in the extra memory: written at RW, read at RR
 RW	= $F000
@@ -95,6 +94,7 @@ load	ds 2			; frames until the next shot
 turn	ds 2			; frames until it can turn again
 room	ds 1
 need	ds 1			; the place has to be copied
+grip	ds 1			; 1 the mender will hang on through a hit
 mend	ds 1			; the mender: 0 in the town, 1 with you, 2 the bridge is open
 quiet	ds 1			; a bit for each field that has gone quiet
 foe	ds 1			; $80 the rival is here; $40 someone or something else is
@@ -986,7 +986,8 @@ Probe	lda lxl
 L_No	lda #0
 	sta look
 L_Set	sta sees
-	lda #NOTICE
+	ldx room
+	lda Wary,x
 	sta idle
 L_Done	rts
 
@@ -1060,10 +1061,13 @@ Sh_Fly	ldx who
 	lda mend
 	cmp #1
 	bne Sh_Alone
-	lda #0			; the mender does not stay to be shot at
+	lda #W_HOLD_ON		; the mender hangs on once, and no more
+	dec grip
+	bpl Sh_Told
+	lda #0
 	sta mend
 	lda #W_HE_GOT_OUT
-	jsr Tell
+Sh_Told	jsr Tell
 Sh_Alone
 	dec shield
 	bpl Sh_Hit
@@ -1164,19 +1168,26 @@ En_Field lda Bits,y
 	bne En_Done
 	lda Spot,y		; the rival comes in on the far side
 	sta yh+1
+	lda yh
+	cmp #70
+	bcc En_Side
+	ldx Guard,y
+	beq En_Side
+	lda #8
+	bne En_1
+En_Side	ldx #136
+	lda #12
+	ldy xh
+	cpy #80
+	bcc En_1
 	ldx #16
 	lda #4
-	bit xh
-	bmi En_1
-	lda xh
-	cmp #80
-	lda #4
-	bcs En_1
-	ldx #136
-	lda #12
 En_1	stx xh+1
 	sta dir+1
 	sta aim
+	ldy room
+	lda Wary,y		; and takes a moment to see you
+	sta idle
 	lda #60
 	sta load+1
 	lda #$80
@@ -1217,6 +1228,7 @@ C_12	lda #2
 	sta foe
 	lda #1
 	sta mend
+	sta grip
 	lda #W_WITH_MENDER
 	jsr Tell
 C_Ride	lda mend

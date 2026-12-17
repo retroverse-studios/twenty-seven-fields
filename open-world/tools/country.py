@@ -25,10 +25,10 @@ PLACES = [
     ("THE MARSH", 0xB8, 0xB4, 2, [(5, 6, 6, 7), (12, 11, 13, 12), (6, 15, 7, 16)]),
 ]
 # the ways through: between a place and the one to its right (rows), and the one below ("C" centre, "P" a pair)
-ACROSS = {0: (4, 8), 1: (14, 18), 3: (9, 13), 4: (2, 6), 6: (14, 18)}
-DOWN = {0: "C", 3: "P", 4: "C", 2: "P", 5: "C"}
+ACROSS = {0: (4, 8), 1: (2, 6), 3: (9, 13), 4: (2, 6), 6: (14, 18)}
+DOWN = {0: "C", 3: "P", 4: "C", 2: "C", 5: "C"}
 GAP = {"C": range(16, 20), "P": range(6, 10)}
-WORDS = ["FIELD QUIET", "THE BELL", "WAIT FOR IT", "BURNT OUT", "GRASS IN IT", "NOBODY DIES", "IT GOES ON", "NO BRIDGE", "FETCH MENDER", "LIFT PLEASE", "TO THE FORD", "WITH MENDER", "HE GOT OUT", "BRIDGE OPEN"]
+WORDS = ["FIELD QUIET", "THE BELL", "WAIT FOR IT", "BURNT OUT", "GRASS IN IT", "NOBODY DIES", "IT GOES ON", "NO BRIDGE", "FETCH MENDER", "LIFT PLEASE", "TO THE FORD", "WITH MENDER", "HE GOT OUT", "BRIDGE OPEN", "HOLD ON"]
 ROWS = 22
 FONT = {
     "A": ".#. #.# ### #.# #.#",
@@ -112,7 +112,7 @@ def check(grids):
                 assert all(not grids[i][(SPOT[i] + dy) // 4][(x + dx) // 4] for dx in (0, 7) for dy in (0, 7)), f"{p[0]}: no room at {x}"
 
 
-SPOT = [44, 0, 72, 0, 44, 0, 0, 64, 40]                  # how far down each field a rival comes in
+SPOT = [24, 0, 24, 0, 44, 0, 0, 64, 40]                  # how far down each field a rival comes in
 
 
 # our own tank, pointing up and then in four steps of a sixteenth of a circle to the right

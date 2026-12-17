@@ -23,7 +23,7 @@ The fields, the bell, the shields and the map work as in the first drive.
 
 There is no bridge at the ford. The person there says to fetch the mender, who is in the town and wants a lift. Drive up close and he climbs in. Your tank turns a lighter red while he is aboard.
 
-He gets out if you are hit, and goes home. Every way from the town to the ford crosses at least one field that is fought over, so you can run for it, or win the field first and cross while it is quiet. That is the test: **is winning a field worth it when you have something to do with the quiet?**
+He hangs on through one hit. At the second he gets out and goes home. Every way from the town to the ford crosses at least one field that is fought over, so you can run for it, or win the field first and cross while it is quiet. That is the test: **is winning a field worth it when you have something to do with the quiet?**
 
 Take him to the bottom of the ford, across the river. The bridge opens a way into Cross Field, and it stays open when the bell rings.
 
@@ -40,7 +40,7 @@ Going into a place copies it to the extra memory, and the picture and the hedges
 
 ## What has been checked
 
-By `tools/check.mjs`, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, gets out at a hit, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET puts it all back. Every frame is 262 lines.
+By `tools/check.mjs`, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, hangs on through one hit, gets out at the second, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET puts it all back. Every frame is 262 lines.
 
 ## Not in it yet
 

@@ -11,8 +11,8 @@ const watch = (s) => { const rd = s.bus.read.bind(s.bus); let last = 0; s.bus.re
 
 { // every way out leads to the place next door, and back
   const s = await open(), seen = new Set(); let bad = 0, n = 0;
-  const gaps = { 0: [0, 1, 'R', 24], 1: [1, 2, 'R', 64], 3: [3, 4, 'R', 44], 4: [4, 5, 'R', 16], 6: [6, 7, 'R', 64] };
-  const down = { '0D': [0, 3, 74], '3D': [3, 6, 28], '4D': [4, 7, 74], '2D': [2, 5, 28], '5D': [5, 8, 74] };
+  const gaps = { 0: [0, 1, 'R', 24], 1: [1, 2, 'R', 16], 3: [3, 4, 'R', 44], 4: [4, 5, 'R', 16], 6: [6, 7, 'R', 64] };
+  const down = { '0D': [0, 3, 74], '3D': [3, 6, 28], '4D': [4, 7, 74], '2D': [2, 5, 74], '5D': [5, 8, 74] };
   const go = (room, x, y, dir) => { s.poke('room', room); s.poke('quiet', 255); s.poke('xh', x); s.poke('yh', y); s.poke('dir', dir); s.poke('need', 1); s.poke('foe', 0); s.poke('spin', 0); s.stick(0, 'U'); for (let f = 0; f < 80 && s.p('room') === room; f++) s.step(); s.run(30); return s.p('room'); };
   for (const [a, b, , y] of Object.values(gaps)) { n += 2; if (go(a, 140, y, 4) !== b || s.p('xh') > 60) bad++; if (go(b, 12, y, 12) !== a || s.p('xh') < 90) bad++; }
   for (const [a, b, x] of Object.values(down)) { n += 2; if (go(a, x, 70, 8) !== b || s.p('yh') > 40) bad++; if (go(b, x, 10, 0) !== a || s.p('yh') < 40) bad++; }
@@ -31,7 +31,7 @@ const watch = (s) => { const rd = s.bus.read.bind(s.bus); let last = 0; s.bus.re
   let n = 0; while (s.p('out') && n++ < 1200) s.step(); must(n < 1000 && s.p('room') === 6 && s.p('shield') === 3, `and wake at the depot ${(n / 60).toFixed(1)}s later`);
   must(only(s), 'every frame 262 lines ' + JSON.stringify(s.counts)); console.log('time left, in 64ths:', s.lows.join(' and '));
 }
-const SPOT = [44, 0, 72, 0, 44, 0, 0, 64, 40];
+const SPOT = [24, 0, 24, 0, 44, 0, 0, 64, 40];
 // a minute and a half in each field. One player wanders; the other turns to the rival, a little late, and fires
 for (const kind of ['wanders', 'fights']) {
   const total = [0, 0];
@@ -59,7 +59,7 @@ for (const kind of ['wanders', 'fights']) {
   let deep = 0; for (let r = 0; r < 9; r++) for (const d of [0, 4, 8, 12]) { s.poke('room', r); s.poke('quiet', 255); s.poke('need', 1); s.poke('foe', 0); s.poke('xh', 30); s.poke('yh', 12); s.poke('dir', d); s.stick(0, 'U'); s.run(200); if (s.p('room') !== r) continue; if (d === 12) deep = Math.max(deep, 4 - s.p('xh')); if (d === 4 && s.p('xh') > 140) deep = Math.max(deep, s.p('xh') + 8 - 156); } must(deep <= 1, `a tank goes no more than a dot into the outer hedge (${deep})`);
 }
 { // the wreck and the two people
-  const s = await open(), said = {}; const names = ['MILL FIELD', 'THE FORD', 'NORTH FIELD', 'THE FARM', 'CROSS FIELD', 'THE TOWN', 'THE DEPOT', 'SOUTH FIELD', 'THE MARSH', 'FIELD QUIET', 'THE BELL', 'WAIT FOR IT', 'BURNT OUT', 'GRASS IN IT', 'NOBODY DIES', 'IT GOES ON', 'NO BRIDGE', 'FETCH MENDER', 'LIFT PLEASE', 'TO THE FORD', 'WITH MENDER', 'HE GOT OUT', 'BRIDGE OPEN'];
+  const s = await open(), said = {}; const names = ['MILL FIELD', 'THE FORD', 'NORTH FIELD', 'THE FARM', 'CROSS FIELD', 'THE TOWN', 'THE DEPOT', 'SOUTH FIELD', 'THE MARSH', 'FIELD QUIET', 'THE BELL', 'WAIT FOR IT', 'BURNT OUT', 'GRASS IN IT', 'NOBODY DIES', 'IT GOES ON', 'NO BRIDGE', 'FETCH MENDER', 'LIFT PLEASE', 'TO THE FORD', 'WITH MENDER', 'HE GOT OUT', 'BRIDGE OPEN', 'HOLD ON'];
   for (const [r, x, y] of [[1, 100, 34], [3, 76, 54], [5, 76, 58]]) { s.poke('room', r); s.poke('need', 1); s.poke('foe', 64); s.poke('xh', { 1: 100, 3: 76, 5: 76 }[r], 1); s.poke('yh', { 1: 24, 3: 44, 5: 48 }[r], 1); s.poke('hedge', [196, 134, 196, 178, 196, 6][r]); s.poke('xh', x); s.poke('yh', y); said[r] = new Set(); for (let f = 0; f < 300; f++) { s.step(); if (s.p('sayt')) said[r].add(names[s.p('say')]); } s.png(`build/meet${r}.png`); }
   must(Object.values(said).every((v) => v.size === 2), 'each has two things to say: ' + Object.values(said).map((v) => [...v].join(', ')).join('; '));
 }
@@ -67,10 +67,11 @@ for (const kind of ['wanders', 'fights']) {
   const s = await open(); watch(s); s.counts = {};
   const at = (n) => process.env.SAY && console.log('   frame', s.frame, n);
   const be = (r, x, y, d = 0) => { s.poke('room', r); s.poke('need', 1); s.poke('xh', x); s.poke('yh', y); s.poke('dir', d); s.poke('foe', 0); s.poke('spin', 0); }, drive = (r, f = 120) => { s.stick(0, 'U'); for (let i = 0; i < f && s.p('room') !== r; i++) s.step(); s.stick(0, ''); s.run(3); return s.p('room') === r; };
-  const town = () => { s.poke('quiet', 255); be(2, 28, 72, 8); return drive(5); };
+  const town = () => { s.poke('quiet', 255); be(2, 76, 72, 8); return drive(5); };
   must(town() && s.p('foe') === 64, 'the mender waits in the town'); be(1, 76, 70, 8); s.stick(0, 'U'); s.run(90); s.stick(0, ''); must(s.p('room') === 1 && s.p('yh') < 80, 'there is no way south from the ford');
   town(); s.poke('xh', 76); s.poke('yh', 52); s.run(5); must(s.p('mend') === 1 && s.p('foe') === 0, 'drive up to him and he climbs in'); at('in'); s.run(10); s.png('build/aboard.png');
-  s.poke('quiet', 0); s.poke('foe', 128); s.poke('xh', 20, 1); s.poke('yh', 70, 1); s.poke('sxh', s.p('xh'), 1); s.poke('syh', s.p('yh'), 1); s.poke('slife', 9, 1); s.poke('sdir', 4, 1); s.step(); s.step(); must(s.p('mend') === 0 && s.p('shield') === 2, 'a hit, and he gets out'); at('hit'); s.run(60);
+  const hit = () => { s.poke('spin', 0); s.poke('sxh', s.p('xh'), 1); s.poke('syh', s.p('yh'), 1); s.poke('slife', 9, 1); s.poke('sdir', 4, 1); s.step(); s.step(); }; s.poke('quiet', 0); s.poke('foe', 128); s.poke('xh', 20, 1); s.poke('yh', 70, 1);
+  hit(); must(s.p('mend') === 1 && s.p('shield') === 2, 'a hit, and he holds on'); hit(); must(s.p('mend') === 0 && s.p('shield') === 1, 'a second, and he gets out'); at('hit'); s.run(60);
   town(); must(s.p('foe') === 64, 'and is back in the town'); s.poke('xh', 76); s.poke('yh', 52); s.run(5);
   be(0, 140, 24, 4); must(drive(1) && s.p('mend') === 1, 'he stays aboard from place to place'); s.poke('xh', 76); s.poke('yh', 50); s.poke('dir', 8); s.stick(0, 'U'); for (let i = 0; i < 60 && s.p('mend') !== 2; i++) s.step(); must(s.p('mend') === 2, 'at the far end of the ford he opens the bridge'); at('open'); s.run(3); if (s.p('room') === 1) s.png('build/bridge.png');
   s.poke('bell', 0); s.poke('bellf', 3); s.poke('bellf', 0, 1); for (let i = 0; i < 200 && s.p('room') === 1; i++) s.step(); s.stick(0, ''); s.run(5); must(s.p('room') === 4 && s.p('bell') === 16 && s.p('mend') === 2, 'the bell rings, the bridge stays, and it leads to CROSS FIELD'); at('over'); s.png('build/over.png');
