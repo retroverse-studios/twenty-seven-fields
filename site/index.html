@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Twenty-Seven Fields: an open world for the Atari 2600</title>
-<meta name="description" content="Twenty-Seven Fields grows the 1977 tank duel into a country you can cross by tank, helicopter and plane. The arcade half plays now, with your own copy of Combat.">
+<meta name="description" content="Twenty-Seven Fields is an open world for the Atari 2600, inspired by Combat: a country you can cross by tank, helicopter and plane, where the war starts again every time the bell rings. Coming soon.">
 <meta property="og:title" content="Twenty-Seven Fields">
-<meta property="og:description" content="A war where nothing is ever destroyed, and then you find a wreck. An open world for the Atari 2600, at the ideas stage.">
+<meta property="og:description" content="A war where nothing is ever destroyed, and then you find a wreck. An open world for the Atari 2600, inspired by Combat. Coming soon.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#24442a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,6 +44,7 @@ section{padding-block:clamp(44px,6vw,76px) 0}
 .card>div{padding:20px clamp(18px,2.4vw,28px) 24px}
 .card img{width:100%;aspect-ratio:640/424;object-fit:cover}
 .state{display:inline-block;font-weight:700;font-size:15px;padding:2px 10px;border-radius:3px;margin:0 0 10px;background:#dcebcb;color:#1f4a1c}
+section span[id]{display:block}.sign .state{margin-bottom:14px}.card .btn{align-self:start}
 .state.soon{background:var(--corn);color:#3a2a05}
 .world{position:relative}
 .aside{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
@@ -67,35 +68,17 @@ footer a{color:var(--corn)}footer p{margin:0 0 8px}
 <body>
 <div class="bar"><div class="in">
   <a href="#top"><b>Twenty-Seven Fields</b></a>
-  <nav aria-label="On this page"><a href="#world">The open world</a><a href="#arcade">The arcade game</a><a href="#patch">Patch your copy</a><a href="#made">How it is made</a></nav>
+  <nav aria-label="On this page"><a href="#world">The country</a><a href="#sofar">So far</a><a href="#start">Where it started</a><a href="#made">How it is made</a></nav>
 </div></div>
 
 <header class="land" id="top"><div class="in"><div class="sign">
+  <p class="state soon">Coming soon</p>
   <h1>Twenty-Seven Fields</h1>
-  <p class="lede">The tank duel that came in the box with the Atari 2600, grown into a country you can cross. The duel plays now. The country is still being dreamed up.</p>
-  <div class="go"><a class="btn main" href="#patch">Patch and play the arcade game</a><a class="btn" href="#world">See the open world</a></div>
+  <p class="lede">An open world for the Atari 2600, inspired by <em>Combat</em>. A country you can cross by tank, helicopter and plane, where the war starts again every time the bell rings.</p>
+  <div class="go"><a class="btn main" href="#world">See the country</a><a class="btn" href="#start">Where it started</a></div>
 </div></div></header>
 
 <main>
-<section><div class="in">
-  <h2>One small game, and the world round it</h2>
-  <p><em>Combat</em> came out in 1977 with 27 games for two people: tanks, planes, mazes, shells that bounce. We start there and build outwards, as we did with <a href="https://dot-and-dash.retroverse.studio/"><em>Dot &amp; Dash</em></a>, which has an arcade game and an open-world one.</p>
-  <div class="two">
-    <article class="card">
-      <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/duel.png"><img src="assets/arcade.gif" width="640" height="424" alt="The patched game: the title screen, a choice of game 3 against a normal rival, then two tanks trading hits in a maze"></picture>
-      <div><p class="state">Plays now</p><h3>The arcade game</h3>
-      <p>The original <em>Combat</em>, with a computer driving the other tank, a title screen and a menu. You bring your own copy, and our page adds the rest.</p>
-      <a class="btn" href="#arcade">What it adds</a></div>
-    </article>
-    <article class="card world">
-      <img src="assets/country.png" width="1600" height="528" alt="A drawing of farmland from the air: fields of green and gold behind hedges, a river, a road, a small town, and two tanks">
-      <div><p class="state soon">Coming soon</p><h3>The open world</h3>
-      <p>Inspired by <em>Combat</em>, and carrying on from it, but our own game, with our own fields, machines and story. You won't need a ROM for this one. It is early: we have a small test cartridge to drive about in, and a lot of ideas. The picture above is a drawing.</p>
-      <a class="btn" href="#world">The idea</a></div>
-    </article>
-  </div>
-</div></section>
-
 <section id="world"><div class="in aside">
   <div>
     <h2>A country at war, where nothing is ever destroyed</h2>
@@ -116,41 +99,36 @@ footer a{color:var(--corn)}footer p{margin:0 0 8px}
   </div>
 </div></section>
 
-<section id="arcade"><div class="in">
-  <h2>The arcade game: someone to play against</h2>
-  <p><em>Combat</em> has always needed two people. The patch gives the second tank to the computer in all fourteen tank games. It finds its way through the mazes, and in the invisible games it only knows what it has seen. Easy, normal and hard differ in how quickly it notices that you have moved.</p>
+<section id="sofar"><div class="in">
+  <h2>So far</h2>
+  <p>The picture at the top is a drawing. These are from a small test cartridge, with nine places, a tank, a rival, the bell and one errand. The helicopter, the plane and most of the story are still to come, and there is nothing to play on this page yet.</p>
   <div class="shots">
-    <figure><img src="assets/title-8k.png" width="640" height="424" alt="The word TANKS in yellow to red, two tanks on a sunset strip, and the menu: tank, game 1, normal rival, open field, steer shots"><figcaption>The full title, on an 8K cartridge. The options are in words.</figcaption></figure>
-    <figure><img src="assets/title-4k.png" width="640" height="424" alt="The word TANKS over the field, with TANK under it, the number of the game on the left and the level on the right"><figcaption>The small title, on a 4K one. It sits over the field you are about to play.</figcaption></figure>
-    <figure><img src="assets/duel.png" width="640" height="424" alt="Two tanks close together in a maze with the score at 6 to the computer"><figcaption>Game 3 against the normal rival. The other driver here is one of our test scripts.</figcaption></figure>
+    <figure><img src="assets/south-field.png" width="640" height="424" alt="A green field with a few hedges. A red tank has come in at the left and a blue one at the right. The name South Field is underneath."><figcaption>South Field. Somebody is already here. The yellow bar is the time until the bell.</figcaption></figure>
+    <figure><img src="assets/town.png" width="640" height="424" alt="A grey town of orange roofs. A person stands in the street in front of the red tank, and the words under the picture say To the ford."><figcaption>The mender, in the town, wants a lift to the ford.</figcaption></figure>
+    <figure><img src="assets/bridge.png" width="640" height="424" alt="Two green banks with a blue river between them and a gap in the middle of it. The words say Bridge open."><figcaption>Get him across and the bridge opens. It stays open when the bell rings.</figcaption></figure>
   </div>
-  <p style="margin-top:18px">The thirteen plane games are as they were, for two people.</p>
 </div></section>
 
-<section id="patch"><div class="in aside">
+<section id="start"><span id="arcade"></span><span id="patch"></span><div class="in aside">
   <div>
-    <h2>Patch your own copy</h2>
-    <ol class="steps">
-      <li>Open the patcher, or download it. It is one web page, and it works with the internet off.</li>
-      <li>Give it your own <em>Combat</em> ROM, the original 2K file.</li>
-      <li>Choose what to add: the opponent and its level, the full or small title, the word on it and its colour.</li>
-      <li>Change the rules of any of the 27 games: steered shells that bounce, jets in a tank slot, or shuffle the lot.</li>
-      <li>Draw your own mazes and clouds if you like. The computer works out its way round them.</li>
-      <li>Play it there, or save it for Stella or a Harmony cartridge.</li>
-    </ol>
-    <div class="go"><a class="btn main" href="combat-patcher.html">Open the patcher</a><a class="btn" href="combat-patcher.html" download>Download it</a></div>
+    <h2>Where it started</h2>
+    <p><a href="https://dot-and-dash.retroverse.studio/"><em>Dot &amp; Dash</em></a> came first. Its prototype became the arcade game, and an open world grew out of that. Which raised a question: were there popular old cartridges that could seed an open world too?</p>
+    <p><em>Combat</em> was an easy pick. It came out in 1977, and for years it was in the box with almost every console. The other pick, <em>Berzerk</em>, led to <a href="https://mind-the-walls.retroverse.studio/"><em>Mind the Walls</em></a>.</p>
+    <p>We began with the old game itself. <em>Combat</em> has always needed two people, so we made a hack that gives the second tank to the computer. It finds its way through the mazes, and in the invisible games it only knows what it has seen. You can draw your own mazes and change the rules of all 27 games, too.</p>
+    <p>The hack and the open world are separate. The hack needs your own <em>Combat</em> ROM, because the game still belongs to Atari. The open world is a new game, with none of <em>Combat</em>'s code or pictures in it, and no ROM to bring.</p>
   </div>
-  <div class="note">
-    <h3>Why isn't it ready to play?</h3>
-    <p><em>Combat</em> still belongs to Atari. A patched copy is still a copy, so we don't share one, on this page or as a download.</p>
-    <p>The patcher holds only the parts we made. Your file stays on your computer.</p>
-  </div>
+  <article class="card">
+    <picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/title-8k.png"><img src="assets/arcade.gif" width="640" height="424" alt="The hack: a title screen that says Tanks, a choice of game 3 against a normal rival, then two tanks trading hits in a maze"></picture>
+    <div><p class="state">Plays now</p><h3>Tanks: a Combat hack</h3>
+    <p>Give the page your own ROM, choose what to add, and play it there or save it for Stella or a Harmony cartridge. Your file stays on your computer.</p>
+    <a class="btn main" href="combat-patcher.html">Open the hack's page</a></div>
+  </article>
 </div></section>
 
 <section id="made"><div class="in">
   <h2>How it is made</h2>
   <p>Twenty-Seven Fields is made with the help of generative AI models, under the direction of Michael Borck. The models wrote the design documents, the 6507 assembly, the tools, the tests and this page, and drew the pictures as code. Michael chose what the game is, and checks the work by playing it. He does not review the code line by line; automated checks do that job. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/AI-USE.md">AI-USE.md</a> says which parts the models made and how the work is checked. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/JOURNAL.md">The journal</a> records what was asked, turned down and decided. It gives away some of the story.</p>
-  <p>Joe Decuir and Larry Wagner made <em>Combat</em> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and wrote down how it works, and the patch could not have been made without them. Zach Matley and Nick Bild made computer opponents for it first, and others had new mazes and mixed rules long before us. <a href="combat-patcher.html#others">The patcher</a> says who did what, and what we left out. The patcher's emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+  <p>Joe Decuir and Larry Wagner made <em>Combat</em> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and wrote down how it works, and the hack could not have been made without them. Zach Matley and Nick Bild made computer opponents for it first, and others had new mazes and mixed rules long before us. <a href="combat-patcher.html#others">The hack's page</a> says who did what, and what we left out. Its emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
 </div></section>
 </main>
 

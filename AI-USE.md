@@ -21,7 +21,7 @@ There is no manual yet.
 
 I asked which old cartridges were popular and why, and then whether one of them could be extended into an open world, as *Dot & Dash* was. I chose *Combat*. I asked for the base game to be extended, with a computer opponent, and for a story and a world that are the reason to play and not a picture of the console's buttons. [`JOURNAL.md`](JOURNAL.md) records it as it happened.
 
-I also asked for the title and menu, the three levels, names for the games, a page that lets people patch their own copy with the parts they want, and a landing page that shows both halves.
+I also asked for the title and menu, the three levels, names for the games, a page that lets people patch their own copy with the parts they want, and a landing page. I later asked for the hack and the open world to be named and shown apart.
 
 ## What AI did not make
 

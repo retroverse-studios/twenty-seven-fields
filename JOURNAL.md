@@ -192,6 +192,12 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Grown from this.** The note about titles for any old cartridge became [Title Cart](https://title-cart.retroverse.studio/), a project of its own.
 
+### 14. Two names for two things
+
+**Asked.** The hack and the open world shared one name, and that was confusing. Michael's suggestion was to call the hack what its title screen says. He also told the story of where all this came from, in his words: "I wrote Dot and Dash, and the prototype became the arcade version, and I then thought, umm... are there any popular old 4K carts that could seed an open world game, so I chose *Combat* (came with almost every console) and *Berzerk* (cause it was actually an arcade game)."
+
+**Came back.** The hack is now **Tanks: a Combat hack** everywhere it is listed, and the links go straight to its page. **Twenty-Seven Fields** means the open world and nothing else. The landing page used to show the two as halves of one thing. It now starts with the open world, shows frames from the test cartridge, and tells the story above under "Where it started", with the hack beside it. The long description of the hack came off the landing page, since its own page already says it.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -209,4 +215,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `c931f1b` | 10 | Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit |
 | `8adb026` | 11 | Drawn fields, plain title colours and the licences |
 | `acc5614` | 12 | Mixed games, and the box about other people's patches |
-| the next one | 13 | The open world says what it is inspired by |
+| `08e471a` | 13 | The open world says what it is inspired by |
+| the next one | 14 | Two names for two things, and a landing page about the open world |
