@@ -5,8 +5,8 @@
 ; In a quiet place the tank changes up a gear. The bell rings every two
 ; minutes, and then every field is fought over again.
 ;
-; Stick: left and right turn, up drives, down backs. Button: fire. RESET:
-; start again.
+; Stick: left and right turn, up drives, down backs. Button: fire, or the map
+; where nobody is fighting. RESET: start again.
 ;
 ; One half of the cartridge holds the places, the picture and the rules. The
 ; other holds the words, and has room to grow.
@@ -124,7 +124,10 @@ c0	ds 1
 c1	ds 1
 m0	ds 1
 m1	ds 1
-sub	ds 1
+hedge	ds 1			; the colour of this place's edges
+map	ds 1			; bit 7: the map is up
+was	ds 1			; the button last frame
+seen	ds 9			; a place you have been to
 rows	ds 1
 txt	ds 12
 	echo "RAM: ", [$FA - *]d, "bytes free, with 6 for the stack"
@@ -132,6 +135,10 @@ txt	ds 12
 	seg code
 ; the way between the halves, the same bytes in both
 	MAC BRIDGE
+	sta $FFF8
+	jsr Map
+	sta $FFF9
+	rts
 	sta $FFF8
 	jsr Words
 	sta $FFF9
@@ -227,9 +234,136 @@ W_Row	LETTERS
 	sta NUSIZ1
 	rts
 
-	echo "Words' half: ", [$FFE0 - *]d, "bytes free"
-	org $1FE0
-	rorg $FFE0
+; ---------------------------------------------------------------------- the map
+; Nine places, three to a row: dark where you have not been, red where the
+; field is fought over, green where it is quiet. A white block is you.
+Map	lda #0
+	sta COLUBK
+	sta GRP0
+	sta GRP1
+	sta GRP0
+	sta VDELP0
+	sta HMCLR
+	sta t3			; the place being drawn
+	lda #$0E
+	sta COLUP0
+	ldx #$FF		; which row and column you are in
+	lda room
+Mp_1	inx
+	sec
+	sbc #3
+	bcs Mp_1
+	adc #3
+	stx c0
+	tay
+	ldx MapDelay,y
+	lda MapFine,y
+	sta HMP0
+	sta WSYNC
+Mp_2	dex
+	bne Mp_2
+	sta RESP0
+	sta WSYNC
+	sta HMOVE
+	ldx #0			; the row
+Mp_Row	stx c1
+	ldx #0
+Mp_Cell	ldy t3
+	lda seen,y
+	beq Mp_Dark
+	lda MKind,y
+	beq Mp_Calm
+	lda MBits,y
+	and quiet
+	bne Mp_Calm
+	lda #$44
+	bne Mp_Set
+Mp_Calm	lda #$C6
+	bne Mp_Set
+Mp_Dark	lda #$04
+Mp_Set	sta qx,x		; qx, qy and near: free while the map is up
+	inc t3
+	inx
+	cpx #3
+	bne Mp_Cell
+	ldy #4			; a gap
+Mp_Gap	sta WSYNC
+	dey
+	bne Mp_Gap
+	lda #0			; you are in this row, and it is blinking on
+	ldx c1
+	cpx c0
+	bne Mp_3
+	lda frame
+	and #$10
+	beq Mp_3
+	lda #<Dot - <NoDot
+Mp_3	clc
+	adc #<NoDot
+	sta p1
+	lda #>NoDot
+	sta p1+1
+	lda #0
+	sta t0
+	ldy #48
+	sta WSYNC
+	lda qx
+	sta COLUPF
+	lda #$FF
+	sta PF1
+	lda #$F0
+	sta PF2
+	ldx #3
+	bne Mp_4
+Mp_Line	sta WSYNC
+	lda qx
+	sta COLUPF		; 6: the left place
+	lda t0
+	sta GRP0		; 12
+	ldx #5
+Mp_4	dex
+	bne Mp_4		; 38
+	lda qy
+	sta COLUPF		; 44: the middle one
+	nop
+	nop
+	nop
+	nop
+	lda near
+	sta COLUPF		; 58: the right one
+	lda (p1),y
+	sta t0			; 66
+	dey
+	bne Mp_Line		; 71
+	sta WSYNC
+	sty PF1
+	sty PF2
+	sty GRP0
+	ldx c1
+	inx
+	cpx #3
+	beq Mp_Foot
+	jmp Mp_Row
+Mp_Foot
+	ldy #MAPEND
+Mp_End	sta WSYNC
+	dey
+	bne Mp_End
+	rts
+MAPEND	= 12
+MKind	.byte 1,0,1,0,1,0,0,1,1
+MBits	.byte 1,0,2,0,4,0,0,8,16
+MapDelay .byte 6,9,12
+MapFine	.byte $50,$20,$F0
+	align 256
+NoDot	ds 49,0
+Dot	ds 20,0
+	ds 9,$FF
+	ds 20,0
+
+	echo "Words' half: ", [$FFD6 - *]d, "bytes free"
+	org $1FD6
+	rorg $FFD6
 	BRIDGE
 	org $1FFC
 	rorg $FFFC
@@ -251,25 +385,19 @@ Wreck	.byte $C9,$7E,$FD,$BE,$7C,$5A,$21,$48
 	lda PF0L,x
 	sta PF0
 	ENDM
-	MAC PLAYER		; 22 cycles
-	lda #7
-	dcp c0
-	ldy c0
-	lda (p0),y
-	bcs .on
-	lda #0
-.on	sta GRP0
-	lda PF0R,x		; and the right edge, 7 more
-	sta PF0
+	MAC HEDGE		; the edges keep the hedge's colour: it goes back on
+	sty COLUPF		; after the last block, and lasts into the next line
 	ENDM
-	MAC RIVAL		; 46 cycles; leaves the rival's dots in A
+	MAC RIVAL		; leaves the rival's dots in A
 	sta WSYNC
-	LEFT
+	LEFT			; 7
 	ldy #0
 	dec {1}
 	bne .off
 	ldy #2
-.off	sty {2}
+.off	sty {2}			; 20
+	ldy HUE,x
+	sty COLUPF		; 27: the blocks' own colour
 	lda #7
 	dcp c1
 	ldy c1
@@ -277,40 +405,90 @@ Wreck	.byte $C9,$7E,$FD,$BE,$7C,$5A,$21,$48
 	bcs .on
 	lda #0
 .on	ldy PF0R,x
-	sty PF0
+	sty PF0			; 53
+	ldy hedge		; 56
+	ENDM
+	MAC TURN		; the second, third and fourth turns of a row
+	sta WSYNC
+	sta GRP1		; 3
+	LEFT			; 10
+	lda #7
+	dcp c0
+	ldy c0
+	lda (p0),y		; 25
+	ldy HUE,x
+	sty COLUPF		; 32
+	bcs .on
+	lda #0
+.on	sta GRP0		; 39
+	lda PF0R,x
+	sta PF0			; 46
+	ldy #3
+.w	dey
+	bne .w			; 62
+	ldy hedge
+	nop
+	HEDGE			; 70
 	ENDM
 
 Kernel	ldx base
 	lda #22
 	sta rows
-	lda #2
-	sta sub
+	ldy hedge
+	sty COLUPF
 	lda #0
 K_Row	sta WSYNC
 	sta GRP1		; 3
 	LEFT			; 10
-	lda HUE,x
-	sta COLUPF		; 17
 	lda PF1T,x
-	sta PF1			; 24
+	sta PF1			; 17
 	lda PF2T,x
-	sta PF2			; 31
-	PLAYER			; 60
+	sta PF2			; 24
+	lda HUE,x
+	sta COLUPF		; 31
+	lda #7
+	dcp c0
+	ldy c0
+	lda (p0),y
+	bcs K_1
+	lda #0
+K_1	sta GRP0		; 53
+	lda PF0R,x
+	sta PF0			; 60
+	ldy hedge
+	nop
+	nop
+	HEDGE			; 70
 	RIVAL m0,ENAM0
-	sta WSYNC
-	sta GRP1
-	LEFT
-	PLAYER
+	nop
+	nop
+	nop
+	nop
+	nop
+	HEDGE			; 69
+	TURN
 	RIVAL m1,ENAM1
-	dec sub			; 51: each row goes round twice
-	beq K_Next
-	jmp K_Row
-K_Next	ldy #2			; 56
-	sty sub
-	inx
-	dec rows		; 66
+	nop
+	nop
+	nop
+	nop
+	nop
+	HEDGE
+	TURN
+	RIVAL m0,ENAM0
+	nop
+	nop
+	nop
+	nop
+	nop
+	HEDGE
+	TURN
+	RIVAL m1,ENAM1
+	inx			; 58
+	dec rows		; 63
+	HEDGE			; 66
 	beq K_End
-	jmp K_Row		; 71
+	jmp K_Row		; 71, and up to 2 more
 K_End	sta WSYNC
 	lda #0
 	sta PF0
@@ -420,12 +598,20 @@ B_Row	sta WSYNC
 	stx VDELP0
 	sta WSYNC
 	ldy room
+	lda #0
+	bit map
+	bmi B_2
 	lda Ground,y
 	bit out
 	bpl B_2
 	and #$F2
 B_2	sta COLUBK
+	bit map
+	bmi B_Map
 	jsr Kernel
+	jmp B_Done
+B_Map	jsr FarMap
+B_Done
 	sta WSYNC
 	jsr FarWords
 
@@ -492,7 +678,7 @@ M_1	adc xh,x
 	sta t1
 	cmp xh,x
 	beq M_XOk		; still over the same dot
-	ldy #2			; which edge leads
+	ldy #1			; which edge leads
 	sec
 	sbc xh,x
 	bmi M_2
@@ -541,7 +727,7 @@ M_3	adc yh,x
 	sta t1
 	cmp yh,x
 	beq M_YOk
-	ldy #2
+	ldy #1
 	sec
 	sbc yh,x
 	bmi M_4
@@ -628,14 +814,35 @@ P_2	lda spin
 	beq P_Free
 	jsr Spin
 	lda spin
-	bne P_Edge
+	bne P_Far
 	lda shield		; the last one gone: wait for the bell
-	bne P_Edge
+	beq P_Out
+P_Far	jmp P_Edge
+P_Out
 	lda #$80
 	sta out
 	lda #W_WAIT_FOR_IT
 	jmp Tell
-P_Free	lda SWCHA
+P_Free	lda foe			; with nobody to fight, the button is for the map
+	bmi P_Drive
+	lda INPT4
+	tax
+	eor #$80
+	and was			; down now and up before
+	stx was
+	bpl P_Map
+	lda say			; (not while the last shot is still warm)
+	eor #W_FIELD_QUIET
+	beq P_Map
+	lda map
+	eor #$80
+	sta map
+P_Map	bit map
+	bpl P_Drive
+	lda #$FF
+	sta joy
+	rts
+P_Drive	lda SWCHA
 	sta joy
 	ldx turn
 	beq P_3
@@ -676,7 +883,9 @@ P_Back	lda joy
 	eor #8
 	sta t3
 	jsr Move
-P_Fire	lda load
+P_Fire	lda foe
+	bpl P_Edge
+	lda load
 	ora slife
 	bne P_Edge
 	bit INPT4
@@ -1066,6 +1275,10 @@ E_1	sta t1
 
 ; ------------------------------------------------------- places and the bell
 NewGame	lda #0
+	ldx #8
+NG_1	sta seen,x
+	dex
+	bpl NG_1
 	sta quiet
 	sta ring
 	sta boom
@@ -1092,7 +1305,13 @@ Wake	lda #START		; at the depot, with all three shields
 Enter	ldy room
 	lda Base,y
 	sta base
+	lda Edge,y
+	sta hedge
+	lda #1
+	sta.wy seen,y
 	lda #0
+	sta map
+	sta was
 	sta sayt
 	sta slife
 	sta slife+1
@@ -1139,6 +1358,9 @@ En_1	stx xh+1
 Clock	lda sayt
 	beq C_1
 	dec sayt
+	lda sayt		; a message is over: forget it
+	bne C_1
+	sta say
 C_1	bit foe			; somebody to talk to, or something to look at
 	bvc C_2
 	lda xh
@@ -1329,10 +1551,11 @@ T_1	asl
 	lda t0
 	rts
 
-	echo "Main half: ", [$FFE0 - *]d, "bytes free"
-	org $2FE0
-	rorg $FFE0
-FarWords
+	echo "Main half: ", [$FFD6 - *]d, "bytes free"
+	org $2FD6
+	rorg $FFD6
+FarMap
+FarWords = FarMap+10
 	BRIDGE
 	org $2FFC
 	rorg $FFFC

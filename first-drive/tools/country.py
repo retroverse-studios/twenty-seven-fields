@@ -15,12 +15,12 @@ GREEN, GOLD, RED, BLUE, GREY, DARK = 0xC4, 0x18, 0x36, 0x86, 0x06, 0xB2
 # name, ground, hedge, kind (1 a field that is fought over, 2 the same but misty), blocks: (left, top, right, bottom, colour)
 PLACES = [
     ("MILL FIELD", 0x2C, GREEN, 1, [(6, 4, 9, 5), (6, 6, 6, 9), (13, 9, 15, 12), (6, 15, 9, 16)]),
-    ("THE FORD", 0xCA, DARK, 0, [(1, 10, 15, 12, BLUE)]),
+    ("THE FORD", 0xCA, BLUE, 0, [(1, 10, 15, 12)]),
     ("NORTH FIELD", 0xEA, GREEN, 1, [(4, 5, 12, 5), (12, 6, 12, 9), (8, 12, 8, 17), (14, 14, 19, 14)]),
-    ("THE FARM", 0xDA, DARK, 0, [(4, 4, 8, 7, RED), (13, 13, 13, 17)]),
+    ("THE FARM", 0xDA, DARK, 0, [(8, 4, 12, 7, RED), (13, 13, 13, 17)]),
     ("CROSS FIELD", 0x18, GREEN, 1, [(7, 6, 11, 6), (17, 9, 19, 12), (7, 15, 11, 15)]),
-    ("THE TOWN", 0x0C, GREY, 0, [(4, 9, 7, 11, RED), (10, 9, 13, 11, RED), (4, 14, 7, 16, RED), (10, 14, 13, 16, RED), (12, 3, 14, 5, RED)]),
-    ("THE DEPOT", 0x28, DARK, 0, [(13, 4, 19, 7, GREY), (4, 9, 4, 13, GREY)]),
+    ("THE TOWN", 0x0C, GREY, 0, [(8, 9, 10, 11, RED), (12, 9, 14, 11, RED), (8, 14, 10, 16, RED), (12, 14, 14, 16, RED), (12, 3, 14, 5, RED)]),
+    ("THE DEPOT", 0x28, DARK, 0, [(13, 4, 19, 7, GREY), (6, 10, 6, 13)]),
     ("SOUTH FIELD", 0xDC, GREEN, 1, [(7, 7, 7, 13), (12, 5, 15, 5), (12, 16, 19, 16)]),
     ("THE MARSH", 0xB8, 0xB4, 2, [(5, 6, 6, 7), (12, 11, 13, 12), (6, 15, 7, 16)]),
 ]
@@ -76,6 +76,7 @@ def place(i):
             for c in range(x0, x1 + 1):
                 g[r][c] = g[r][39 - c] = 1
             if len(b) == 5:
+                assert x0 >= 8, f"{name}: a coloured block too near the edge"
                 col[r] = b[4]
     if i in ACROSS:
         for r in range(ACROSS[i][0], ACROSS[i][1] + 1):
@@ -153,7 +154,7 @@ def main():
     sin = [math.sin(d * math.pi / 8) for d in range(16)]
     out.append(table("DirX", [round(76 * s) for s in sin]) + table("DirY", [round(-61 * math.sin(d * math.pi / 8 + math.pi / 2)) for d in range(16)]))
     out.append("\talign 256\n" + table("PF2T", [bit(r, [(c, c - 12) for c in range(12, 20)]) for r in flat]))
-    out.append(table("Ground", [p[1] for p in PLACES]) + table("Kind", [p[3] for p in PLACES]) + table("Spot", SPOT))
+    out.append(table("Ground", [p[1] for p in PLACES]) + table("Kind", [p[3] for p in PLACES]) + table("Spot", SPOT) + table("Edge", [p[2] for p in PLACES]))
     out.append("\talign 256\n" + table("PF0R", [bit(r, [(39 - c, 4 + c) for c in range(4)]) for r in flat]))
     out.append('\t.include "small1.inc"\n')
     out.append("\talign 256\n" + table("HUE", [c for cs in cols for c in cs]))

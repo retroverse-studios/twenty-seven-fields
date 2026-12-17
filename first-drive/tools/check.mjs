@@ -17,7 +17,7 @@ const watch = (s) => { const rd = s.bus.read.bind(s.bus); let last = 0; s.bus.re
   for (const [a, b, , y] of Object.values(gaps)) { n += 2; if (go(a, 140, y, 4) !== b || s.p('xh') > 60) bad++; if (go(b, 12, y, 12) !== a || s.p('xh') < 90) bad++; }
   for (const [a, b, x] of Object.values(down)) { n += 2; if (go(a, x, 70, 8) !== b || s.p('yh') > 40) bad++; if (go(b, x, 10, 0) !== a || s.p('yh') < 40) bad++; }
   must(!bad, `${n} ways between places, each driven both ways` + (bad ? `: ${bad} failed` : ''));
-  s.stick(0, ''); for (let r = 0; r < 9; r++) { s.poke('quiet', 0); s.poke('room', r); s.poke('base', r * 22); s.poke('xh', 76); s.poke('yh', r === 4 ? 24 : 40); s.poke('foe', 0); s.poke('sayt', 0); s.run(3); s.png(`build/place${r}.png`); }
+  s.stick(0, ''); for (let r = 0; r < 9; r++) { s.poke('quiet', 0); s.poke('room', r); s.poke('base', r * 22); s.poke('hedge', [196, 134, 196, 178, 196, 6, 178, 196, 180][r]); s.poke('xh', 76); s.poke('yh', r === 4 ? 24 : 40); s.poke('foe', 0); s.poke('sayt', 0); s.run(3); s.png(`build/place${r}.png`); }
 }
 { // winning a field, and the bell
   const s = await open(); watch(s); s.counts = {}; s.png('build/start.png'); must(s.p('shield') === 3 && s.p('room') === 6, 'starts at the depot with three shields');
@@ -49,6 +49,14 @@ for (const kind of ['wanders', 'fights']) {
     total[0] += you; total[1] += it; console.log(`  field ${r}, player ${kind}: rival ${it}, player ${you}; rival stood still ${stuck} of 23; time left ${s.lows.join('/')}`); if (!only(s)) must(false, 'lines ' + JSON.stringify(s.counts)); s.png(`build/duel${r}.png`);
   }
   must(total[0] + total[1] > 5, `a player who ${kind}: rival ${total[1]}, player ${total[0]}, over seven and a half minutes`);
+}
+{ // the map, and the walls
+  const s = await open(); s.counts = {}; const tap = () => { s.stick(0, 'F'); s.run(4); s.stick(0, ''); s.run(4); };
+  tap(); must(s.p('map') === 128, 'the button opens the map at the depot'); const x = s.p('yh'); s.stick(0, 'U'); s.run(60); must(s.p('yh') === x, 'the tank stays put while it is up'); s.stick(0, '');
+  for (const r of [3, 0, 1, 4]) s.poke('seen', 1, r); s.poke('quiet', 4); s.run(8); while (!(s.p('frame') & 16)) s.step(); s.step(); s.png('build/map.png'); for (const r of [4, 8]) { s.poke('room', r); s.run(2); while (!(s.p('frame') & 16)) s.step(); s.step(); s.png(`build/map${r}.png`); } s.poke('room', 6); tap(); must(s.p('map') === 0, 'and closes it');
+  s.poke('room', 7); s.poke('base', 154); s.poke('foe', 128); s.poke('xh', 136, 1); s.poke('yh', 64, 1); tap(); must(s.p('map') === 0 && s.p('slife') > 0, 'but with a rival there it fires');
+  must(only(s), 'every frame 262 lines, map or not ' + JSON.stringify(s.counts));
+  let deep = 0; for (let r = 0; r < 9; r++) for (const d of [0, 4, 8, 12]) { s.poke('room', r); s.poke('quiet', 255); s.poke('base', r * 22); s.poke('foe', 0); s.poke('xh', 30); s.poke('yh', 12); s.poke('dir', d); s.stick(0, 'U'); s.run(200); if (s.p('room') !== r) continue; if (d === 12) deep = Math.max(deep, 4 - s.p('xh')); if (d === 4 && s.p('xh') > 140) deep = Math.max(deep, s.p('xh') + 8 - 156); } must(deep <= 1, `a tank goes no more than a dot into the outer hedge (${deep})`);
 }
 { // the wreck and the two people
   const s = await open(), said = {}; const names = ['MILL FIELD', 'THE FORD', 'NORTH FIELD', 'THE FARM', 'CROSS FIELD', 'THE TOWN', 'THE DEPOT', 'SOUTH FIELD', 'THE MARSH', 'FIELD QUIET', 'THE BELL', 'WAIT FOR IT', 'BURNT OUT', 'GRASS IN IT', 'NOBODY DIES', 'IT GOES ON', 'SHALLOW HERE', 'GO ACROSS'];

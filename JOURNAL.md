@@ -128,6 +128,14 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 2. The rival could turn one way only, so it stood still in most fields.
 3. Then it was too good: 109 hits to 1 against a player who wanders. Now it looks for you only now and then, and waits a moment after it hits you.
 
+**After the first play.** Michael: "looking good so far". He had not seen every place yet. He found blocks in the wall at the top left and right in a different shade, drove the tank into one, and wondered if that was the way to the map.
+
+- It was a fault. The machine holds one colour for walls on a line, so the hedge beside a red barn turned red too. The colour now changes twice on every line and the hedge keeps its own. The barns moved in a little to leave time for it.
+- A tank could go two dots into a wall. Now one.
+- The map he was looking for did not exist. It does now, on the button, in quiet places only.
+
+He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berzerk-open-world.md`, for another session.
+
 **Open.** The four questions in `first-drive/README.md`.
 
 ## Commits, for the making-of
@@ -140,4 +148,5 @@ Each entry has: **asked**, **came back**, **turned down or changed**, **decided*
 | `5925272` | 6 | Titles, menus, names and levels |
 | `9369017` | 7 | The patcher, the landing page, and the free point fixed |
 | `784d15b` | 8 | TANKS on the title |
-| the next one | 8 | The first drive |
+| `d3db049` | 8 | The first drive |
+| the next one | 8 | Hedges that keep their colour, and the map |
