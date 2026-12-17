@@ -8,6 +8,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Research.** Read the published disassembly of *Combat* and looked for earlier versions with a computer opponent.
 - **Code.** Wrote all of the computer opponent in [`opponent/`](opponent/): the 6507 assembly, the title screens and menus, the Python that works out routes, draws the titles and joins the parts, and the test scripts. Wrote all of the open world's first test cartridge in [`first-drive/`](first-drive/), with its nine places, and the game that is growing from it in [`open-world/`](open-world/).
 - **Drawn fields.** Wrote the patcher's field editor, the part that works out the computer's routes round a drawn field, and the three fields offered as a start: Pillars, Rooms and Corners. The idea of drawing on a grid follows [Cartwright](https://github.com/retroverse-studios/cartwright), another project here. None of its code is used.
+- **Mixed games.** Wrote the part of the patcher that changes the rules of any of the 27 games, and the box there about other people's patches.
 - **Tests.** Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.
 - **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.
 - **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/).
@@ -26,7 +27,7 @@ I also asked for the title and menu, the three levels, names for the games, a pa
 
 *Combat* itself, by Joe Decuir and Larry Wagner at Atari. The commented disassembly by Harry Dodgson, Nick Bensema and Roger Williams. The earlier versions with a computer opponent: *Tank AI* by Zach Matley (2003) and Nick Bild's *Combat AI* (2022). No code, art or text from any of them is in this repo. The opponent's program names places in *Combat*'s memory that the disassembly describes.
 
-New fields for *Combat* were done first in hacks listed at AtariAge, above all *Combat Redux* (Zach Matley, 2004, with fields by the people who entered its contest). The models read AtariAge's descriptions of those hacks. They did not open the hacks' files, and no field from them is here. [`docs/patcher-ideas.md`](docs/patcher-ideas.md) lists them.
+New fields for *Combat* were done first in hacks listed at AtariAge, above all *Combat Redux* (Zach Matley, 2004, with fields by the people who entered its contest). Mixing the rules was done first in *Combat Plus* (Pixellated Ghost, 2003). The models read AtariAge's descriptions of those hacks. They did not open the hacks' files, and no field from them is here. [`docs/patcher-ideas.md`](docs/patcher-ideas.md) lists them.
 
 The emulator inside the patcher is 6502.ts, with the packages it uses. Their licences are at the foot of that page.
 

@@ -176,6 +176,14 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 1. The computer got lost on fields with gaps three squares wide, the width the page tells people to leave. It only considered turning points with room to spare. It now looks again at the tight ones.
 2. Two of the faults found by the tests were in the tests: one measured the field a row too low, and one drew in the wrong place after the page had scrolled.
 
+### 12. Mix your own games, and saying who was first
+
+**Asked.** Yes to mixing your own games. Also a box that shows the ideas we considered and left out, and why, so people can see some research was done. Then a correction: the credits were at the foot of the page, "too far away" from the buttons. They should be where the patching happens.
+
+**Came back.** Any of the 27 games can have its rules changed, or the whole list shuffled. The original keeps each game in one byte, with room for mixes it never used. The box is now straight under Play and Save, in three parts: in the patcher, left out, not yet.
+
+**What went wrong.** Choosing a game from the list changed game 1 instead. The page redrew the list before it read the choice. Trying it in a browser found it.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -191,4 +199,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `1a9af9e` | 9 | The 32K cartridge, the mender and the bridge |
 | `eb64973` | 10 | The repo and the site go public |
 | `c931f1b` | 10 | Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit |
-| the next one | 11 | Drawn fields, plain title colours and the licences |
+| `8adb026` | 11 | Drawn fields, plain title colours and the licences |
+| the next one | 12 | Mixed games, and the box about other people's patches |

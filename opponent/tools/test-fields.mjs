@@ -3,9 +3,10 @@
 //    node tools/test-fields.mjs [seconds of each game]
 import fs from 'node:fs';
 import '../page/fields.js';
+import '../page/games.js';
 import '../page/patcher.js';
 import { load } from './sim.mjs';
-const parts = JSON.parse(fs.readFileSync('build/parts.json', 'utf8')), rom = new Uint8Array(fs.readFileSync('rom/combat.a26')), secs = Number(process.argv[2] ?? 90); let bad = 0;
+const parts = JSON.parse(fs.readFileSync('build/parts.json', 'utf8')), rom = new Uint8Array(fs.readFileSync('rom/combat.a26')), secs = Number(process.argv[2] ?? 110); let bad = 0;
 const must = (ok, what) => { console.log(ok ? 'ok   ' : 'WRONG', what); if (!ok) bad++; };
 const base = { opponent: true, level: 2, title: 'small', word: 'TANKS', kinds: true, hue: 0x10, ramp: [0x42, 0x44, 0x46, 0x36, 0x38, 0x28, 0x2a, 0x1a, 0x1c, 0x1e] };
 const make = (want) => Patcher.build(rom, { ...base, ...want }, parts);

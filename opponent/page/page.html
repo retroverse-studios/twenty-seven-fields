@@ -37,8 +37,8 @@ input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
 input[type=file]:focus-visible+.file{outline:3px solid var(--rust);outline-offset:2px}
 fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;font-weight:700;margin-bottom:6px}
 .seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg label{flex:1 1 90px;cursor:pointer}.seg input{position:absolute;opacity:0}
-.seg span{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:9px;text-align:center;font-weight:700;line-height:1.2}
+.seg label{flex:1 1 90px;cursor:pointer;display:flex}.seg input{position:absolute;opacity:0}
+.seg span{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:6px 10px;border:2px solid var(--line);border-radius:9px;text-align:center;font-weight:700;line-height:1.2}
 .seg small{font-weight:400;font-size:13px;color:var(--soft)}
 .seg input:checked+span{border-color:var(--rust);background:#ffe3b8}.seg input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
 .seg input:disabled+span{opacity:.45;cursor:default}
@@ -50,6 +50,11 @@ input[type=text]{width:100%;min-height:44px;font-family:inherit;font-size:18px;f
 .sw i{display:block;width:44px;height:44px;border-radius:9px;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}
 .sw input:checked+i{box-shadow:0 0 0 3px var(--rust)}.sw input:focus-visible+i{outline:3px solid var(--rust);outline-offset:4px}
 .tools,#ours{display:flex;flex-wrap:wrap;gap:6px}.tools button{font-size:14px;padding:0 12px;border-color:var(--line)}#verdict{margin:8px 0 0;min-height:3.1em;font-size:15px}
+.more{margin:10px 0 0;font-size:15px}.panel a{color:#8a2a0c}
+.others{margin-top:clamp(18px,3vw,36px)}.others>p{max-width:72ch;margin:0 0 14px}.others .fine{font-size:15px;margin:16px 0 0;padding-top:14px;border-top:2px solid var(--line)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,36px)}.others h3{margin:0 0 4px;font-size:17px;color:var(--rust)}
+.others dl{margin:0}.others dt{font-weight:700;margin-top:10px}.others dd{margin:2px 0 0;font-size:15px;line-height:1.5}
+select{width:100%;min-height:44px;font:inherit;font-weight:700;padding:0 10px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}#gnote{margin:8px 0 14px;font-size:15px}
 .tube.draw canvas{cursor:crosshair;touch-action:none}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.do button{flex:1 1 150px}
 #msg{margin:10px 0 0;min-height:1.6em;color:var(--soft)}.bad{color:#a3160b!important;font-weight:700}
@@ -58,13 +63,13 @@ input[type=text]{width:100%;min-height:44px;font-family:inherit;font-size:18px;f
 table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1px solid #7d4a22;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
 .foot{background:#331704;font-size:15px}.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.foot pre{white-space:pre-wrap;font-size:13px;max-height:300px;overflow:auto}.foot p{max-width:80ch;margin:0 0 10px}
 [hidden]{display:none!important}
-@media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}.set:has(.draw){position:sticky;top:4px;z-index:2;padding:8px 8px 6px}}
+@media(max-width:860px){.two,.cols,.three{grid-template-columns:minmax(0,1fr)}.set:has(.draw){position:sticky;top:4px;z-index:2;padding:8px 8px 6px}}
 </style>
 </head>
 <body>
 <header class="band dusk"><div class="in">
 <h1>Combat patcher</h1>
-<p class="lede">Give your own copy of the Atari 2600's <i>Combat</i> a computer opponent, a title screen and a menu, or draw your own fields for it. Then play it here, or save it for Stella or a Harmony cartridge.</p>
+<p class="lede">Give your own copy of the Atari 2600's <i>Combat</i> a computer opponent, a title screen and a menu, mix your own games, and draw your own fields. Then play it here, or save it for Stella or a Harmony cartridge.</p>
 <div class="two">
 <div class="set">
 <div class="tube" id="tube" tabindex="0" aria-label="The television. While a game is on, it takes the arrow keys and Space."><canvas id="preview" width="640" height="400" role="img" aria-label="How the title screen will look"></canvas><canvas id="tv" hidden></canvas></div>
@@ -89,22 +94,56 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <fieldset><legend>Colour of the word</legend><p class="sub">Shaded</p><div class="sw" id="hues"></div><p class="sub">Plain</p><div class="sw" id="plains"></div></fieldset>
 <label class="tick" id="kindrow"><input type="checkbox" id="kinds" checked>Name the kind of game: TANK, PONG, GHOST, PLANE, JET</label>
 </div>
+<fieldset><legend>The 27 games</legend><div class="seg">
+<label><input type="radio" name="games" value="old" checked><span>As they were</span></label>
+<label><input type="radio" name="games" value="mix"><span>Mix my own</span></label></div></fieldset>
+<div id="mixing" hidden>
+<fieldset><legend><label for="gno">Change this one</label></legend><select id="gno"></select></fieldset>
+<div id="rules"></div>
+<div class="tools"><button type="button" id="gback">Put this one back</button><button type="button" id="gall">Put all back</button><button type="button" id="gmix">Shuffle all 27</button></div>
+<p id="gnote" role="status"></p>
+</div>
 <fieldset><legend>Fields</legend><div class="seg">
 <label><input type="radio" name="fields" value="old" checked><span>As they were</span></label>
 <label><input type="radio" name="fields" value="mine"><span>Draw my own</span></label></div></fieldset>
 <div id="drawing" hidden>
 <fieldset><legend>Draw this one, on the television</legend><div class="seg">
-<label><input type="radio" name="slot" value="one" checked><span>Maze 1<small>Tank games 4, 5, 7</small></span></label>
-<label><input type="radio" name="slot" value="two"><span>Maze 2<small>Games 2, 3, 6, 9, 11, 12, 14</small></span></label>
-<label><input type="radio" name="slot" value="sky"><span>Clouds<small>Games 15, 16, 17, 21, 22, 25</small></span></label></div></fieldset>
+<label><input type="radio" name="slot" value="one" checked><span>Maze 1<small id="in-one"></small></span></label>
+<label><input type="radio" name="slot" value="two"><span>Maze 2<small id="in-two"></small></span></label>
+<label><input type="radio" name="slot" value="sky"><span>Clouds<small id="in-sky"></small></span></label></div></fieldset>
 <div class="tools"><button type="button" id="undo" disabled>Undo</button><button type="button" id="clear">Clear</button><button type="button" id="orig">The original</button><span id="ours"></span></div>
 <p id="verdict" role="status"></p>
 </div>
 <h2>3. Play it or keep it</h2>
 <div class="do"><button class="go" id="play" disabled>Play here</button><button id="save" disabled>Save the file</button></div>
 <p id="msg" role="status">Choose your file first.</p>
+<p class="more"><a href="#others">Other people's patches, and what we did with the ideas</a></p>
 </main>
-</div></div></header>
+</div>
+<section class="panel others" id="others" aria-labelledby="othersh">
+<h2 id="othersh">Other people's patches, and what we did with the ideas</h2>
+<p>People have been changing <i>Combat</i> for more than twenty years. We looked at what they had done before choosing what to offer here.</p>
+<div class="three">
+<div><h3>In the patcher</h3><dl>
+<dt>Someone to play against</dt><dd>Zach Matley's <a href="https://forums.atariage.com/topic/32845-tank-ai-demo-released"><i>Tank AI</i></a> (2003) and Nick Bild's <a href="https://github.com/nickbild/combat"><i>Combat AI</i></a> (2022) came first. Ours is written from scratch.</dd>
+<dt>New mazes</dt><dd>Zach Matley's <a href="https://atariage.com/hack_page.php?SoftwareHackID=173"><i>Combat Redux</i></a> (2004) has 28 fields from a public contest. Here you draw your own. Theirs are their designs, and we haven't asked to use them.</dd>
+<dt>Mixed rules</dt><dd>Pixellated Ghost's <a href="https://atariage.com/hack_page.php?SystemID=2600&amp;SoftwareHackID=115"><i>Combat Plus</i></a> (2003) grew the list to 35 and gave some games shells that steer and bounce. Here you change any of the 27.</dd>
+</dl></div>
+<div><h3>Left out</h3><dl>
+<dt>Music</dt><dd>Paul Slocum's <a href="https://atariage.com/hack_page.php?SystemID=2600&amp;SoftwareHackID=54"><i>Combat Rock</i></a> (2002) plays "Rock the Casbah". The song belongs to the people who wrote it.</dd>
+<dt>Finer mazes, smaller tanks</dt><dd>mojofltr's <a href="https://atariage.com/hack_page.php?SystemID=2600&amp;SoftwareHackID=197"><i>Red vs. Blue 2600 Wars</i></a> (2004). Our computer opponent only knows the original's squares and the original's tank.</dd>
+<dt>Planes with driving controllers</dt><dd>Manuel Rotschkar's <a href="https://atariage.com/hack_page.php?SystemID=2600&amp;SoftwareHackID=102"><i>Ace</i></a> (2003) is a game of its own.</dd>
+<dt>A patched game, ready to play</dt><dd>It would be a copy of Atari's game, so you bring yours.</dd>
+</dl></div>
+<div><h3>Not yet</h3><dl>
+<dt>A whole sky to draw</dt><dd>Zach Matley's <a href="https://atariage.com/hack_page.php?SystemID=2600&amp;SoftwareHackID=185"><i>Holiday Combat</i></a> (2003) put a tree, a snowman and a menorah in it. We can only change one small cloud: the original keeps no more than that.</dd>
+<dt>A computer pilot</dt><dd>Ours can drive a tank but can't fly. The plane games still need two people.</dd>
+<dt>Two we know only by name</dt><dd><i>Crazy Combat</i>, by Krytol, and <i>All Terrain Combat</i>.</dd>
+</dl></div>
+</div>
+<p class="fine">We read AtariAge's descriptions of the hacks it lists. We didn't open their files, and nothing here is copied from them. None of these people had a part in this page. If one of these is yours and we have it wrong, please <a href="https://github.com/retroverse-studios/twenty-seven-fields/issues">tell us</a>.</p>
+</section>
+</div></header>
 
 <section class="band low"><div class="in cols">
 <div><h2>Why you need your own file</h2>
@@ -117,12 +156,12 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <div><h2>Playing your saved file</h2>
 <p><b>Stella:</b> open the file. F2 is RESET and F1 is SELECT. On a Mac laptop, hold Fn as well.</p>
 <p><b>Harmony cartridge:</b> copy the file to its SD card and choose it from the menu.</p>
-<p>The fourteen tank games have a computer opponent. The thirteen plane games still need two people. Your original file is not changed.</p></div>
+<p>The tank games have a computer opponent. The plane games still need two people. Your original file is not changed.</p></div>
 </div></section>
 
 <footer class="band foot"><div class="in">
 <p>The computer opponent, the title screens, this page and its words were made by generative AI models under the direction of Michael Borck of RetroVerse Studios. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/AI-USE.md">AI-USE.md</a> says which parts, and how they are checked.</p>
-<p>Joe Decuir and Larry Wagner made <i>Combat</i> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and explained it. Zach Matley and Nick Bild made computer opponents for it first. New fields for <i>Combat</i> are not our idea either: Zach Matley's <a href="https://atariage.com/hack_page.php?SoftwareHackID=173"><i>Combat Redux</i></a> (2004) has 28, designed by people who entered a contest at AtariAge. None of them are in this page. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+<p>Joe Decuir and Larry Wagner made <i>Combat</i> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and explained it. The people who patched it before us are <a href="#others">listed above</a>. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
 <p>This page is not made or approved by Atari. <i>Combat</i> and Atari are their owners' trademarks. Part of <a href="https://2600.retroverse.studio/">RetroVerse Studios</a>.</p>
 <details><summary>Licences of the emulator and the parts it uses</summary><pre>/*NOTICES*/</pre></details>
 </div></footer>
@@ -130,6 +169,7 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <script type="text/plain" id="worker">/*WORKER*/</script>
 <script>/*PLAYER*/</script>
 <script>/*FIELDS*/</script>
+<script>/*GAMES*/</script>
 <script>/*PATCHER*/</script>
 <script>
 {
@@ -152,7 +192,9 @@ const swatches = (some) => Object.entries(LOOKS).filter(([n]) => n.startsWith('P
 $('hues').innerHTML = swatches(false); $('plains').innerHTML = swatches(true);
 
 let mine = null, player = null, playing = false, busy = false;
-const want = () => ({ opponent: $('opponent').checked, level: +pick('level'), title: pick('title'), word: $('word').value, kinds: $('kinds').checked, hue: LOOKS[pick('hue')][0], ramp: LOOKS[pick('hue')][1], solid: LOOKS[pick('hue')][2], fields: drawing() ? drawn : {} });
+const want = () => ({ opponent: $('opponent').checked, level: +pick('level'), title: pick('title'), word: $('word').value, kinds: $('kinds').checked, hue: LOOKS[pick('hue')][0], ramp: LOOKS[pick('hue')][1], solid: LOOKS[pick('hue')][2], fields: drawing() ? drawn : {}, games: mixed() ? games : null });
+const mixing = () => pick('games') === 'mix', list = () => mixing() ? games : OLD, mixed = () => mixing() && games.some((g, i) => Games.byte(g) !== Games.byte(OLD[i]));
+let games = null, gi = 0;                                  // the mixed list, and the one being changed
 const drawing = () => pick('fields') === 'mine', SLOT = ['one', 'two', 'sky'];
 let drawn = { one: null, two: null, sky: null }, undo = [], cursor = null, stroke = null, meets = true;      // null: as the original
 const now = (s) => drawn[s] || (mine ? Fields.read(mine, s) : Fields.EMPTY[s === 'sky' ? 'sky' : 'maze']);
@@ -166,6 +208,7 @@ const dots = (bits, n, x, y, w, h, c) => { for (let i = 0; i < n; i++) if (bits 
 function name(rows, y, h, shade) { rows.forEach((r, k) => { for (let l = 0; l < h; l++) { const c = shade(k * h + l); [...r].forEach((b, i) => b === '#' && box(i * 4, y + k * h + l, 4, 1, c)); } }); }
 function letters(i, y, c) { const at = (t8('WordLo', i) | t8('WordHi', i) << 8) - 0xf000; for (let col = 0; col < 6; col++) for (let r = 0; r < 5; r++) dots(top8[at + col * 5 + 4 - r], 8, 56 + col * 8, y + r * 2, 1, 2, c); }
 function machine(n, x, y, c) { for (let l = 0; l < 32; l++) dots(t8(n, 31 - l), 8, x, y + l, 2, 1, c); }
+const OLD = Games.fromTitle(top8, T, PARTS.title.words); games = [...OLD];
 let tick = 150;
 function drawField() {
   const s = pick('slot'), grid = now(s), sky = s === 'sky', back = colour(sky ? 0x9c : 0xda), wall = colour(sky ? 0x0e : 0x2c), off = sky ? colour(0x98) : colour(0xd8);
@@ -185,7 +228,7 @@ function draw() {
     const road = (tick >> 1) % 200, f = (tick >> 2) & 1;
     if (road < 144) machine('Tank' + f, road, 63, colour(0x1c));
     if (road > 55) machine('Tank' + f, road - 56, 63, colour(0x9c));
-    const lines = [[t8('KindWord'), 14], [t8('GameWord'), 0x98], [t8('RivalWord', w.opponent ? w.level : 0), 0x98], [t8('FieldWord'), 0x26], [t8('ShotWord'), 0x26], [T.HINT, 0x46]];
+    const n = mixing() ? gi : 0, m = list()[n], W = PARTS.title.words, tank = m.who === 'tanks', lines = [[t8('KindWord', Games.kind(m)), 14], [t8('GameWord', n), 0x98], [tank ? t8('RivalWord', w.opponent ? w.level : 0) : W[Games.SIDES[m.sides]], 0x98], [W[Games.FIELD[m.field][1]], 0x26], [W[Games[tank ? 'TANK' : 'PLANE'][m.shells][1]], 0x26], [T.HINT, 0x46]];
     lines.forEach(([i, c], k) => letters(i, 102 + k * 14, colour(c)));
   } else {
     const field = colour(0xda), wall = colour(0x2c), small = w.title === 'small', y = small ? 78 : 16;
@@ -193,13 +236,36 @@ function draw() {
     if (small) {
       box(40, 3, 4, 10, colour(0x42)); if (w.opponent) for (let r = 0; r < 5; r++) dots([[2, 2, 2, 2, 2], [7, 1, 7, 4, 7], [7, 1, 3, 1, 7]][w.level - 1][r], 3, 112, 3 + r * 2, 4, 2, colour(0x84));
       box(0, 14, 160, 64, '#000'); name(rows, 24, 6, (l) => colour(w.solid ?? (w.hue | ((31 - l) >> 1))));
-      if (w.kinds) for (let r = 0; r < 5; r++) { const i = 4 - r, a = t4('KindA', i), b = t4('KindB', i), c = t4('KindC', i); for (let k = 0; k < 20; k++) if (k < 8 ? a >> k & 1 : k < 12 ? b >> (k - 4) & 1 : c >> (19 - k) & 1) box(48 + k * 4, 60 + r * 3, 4, 3, colour(14)); }
+      if (w.kinds) for (let r = 0; r < 5; r++) { const m = list()[0], i = 4 - r + 5 * (m.who === 'biplanes' ? 1 : m.who === 'jets' ? 2 : m.hidden ? 4 : Games.kind(m) ? 3 : 0), a = t4('KindA', i), b = t4('KindB', i), c = t4('KindC', i); for (let k = 0; k < 20; k++) if (k < 8 ? a >> k & 1 : k < 12 ? b >> (k - 4) & 1 : c >> (19 - k) & 1) box(48 + k * 4, 60 + r * 3, 4, 3, colour(14)); }
     } else { g.fillStyle = '#2a0f24'; g.font = '700 24px "Avenir Next",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('No title: it opens as it always did', 320, 210); }
   }
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let lastT = 0;
 function roll(t) { if (!playing && !still.matches && t - lastT > 32) { tick += Math.min(6, Math.round((t - lastT) / 16)); lastT = t; if (pick('title') === 'full' && !drawing()) draw(); } requestAnimationFrame(roll); }
+
+// --- mixing the games ---
+const RULES = {
+  who: ['Machines', { tanks: 'Tanks', biplanes: 'Biplanes', jets: 'Jets' }],
+  field: ['Where', { open: 'Open field', hard: 'Maze 1, hard', easy: 'Maze 2, easy' }, { clear: 'Clear sky', clouds: 'Clouds' }],
+  shells: ['Shells', { plain: 'Straight', steer: 'Steered', bounce: 'Bounce', bank: 'Must bounce first', both: 'Steer and bounce', bankboth: 'Steer, must bounce first' }, { plain: 'Straight', steer: 'Steered', guns: 'Machine guns', steerguns: 'Steered machine guns' }],
+  hidden: ['Tanks can be seen', { false: 'Always', true: 'Only when they fire or bump' }, null],
+  sides: ['Planes', null, { 0: 'One each', 1: 'Two each', 2: 'One against three', 3: 'Bomber against three' }],
+};
+function rules() {                                           // the choices that go with this machine
+  const g = games[gi], t = g.who === 'tanks', had = document.activeElement?.name;
+  $('rules').innerHTML = Object.entries(RULES).map(([k, [name, a, b]]) => { const o = k === 'who' || t ? a : b; return o ? `<fieldset><legend>${name}</legend><div class="seg">${Object.entries(o).map(([v, s]) => `<label><input type="radio" name="g-${k}" value="${v}"${String(g[k]) === v ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>` : ''; }).join('');
+  if (had?.startsWith('g-')) document.querySelector(`input[name=${had}]:checked`)?.focus();
+  const changed = (i) => Games.byte(games[i]) !== Games.byte(OLD[i]), n = games.filter((_, i) => changed(i)).length;
+  $('gno').innerHTML = games.map((m, i) => `<option value="${i}"${i === gi ? ' selected' : ''}>${i + 1}. ${Games.describe(m)}${changed(i) ? ' (changed)' : ''}</option>`).join('');
+  $('gback').disabled = !changed(gi); $('gall').disabled = !n;
+  $('gnote').textContent = (n ? `${n} of the 27 changed.` : 'Nothing changed yet.') + (!t ? ' Plane games need two people.' : g.shells.startsWith('bank') ? ' The computer is easier to beat when a shell must bounce first.' : '');
+}
+$('gno').addEventListener('input', (e) => { gi = +e.target.value; });                 // before the panel's listener, which redraws the list
+$('gback').addEventListener('click', () => { games[gi] = OLD[gi]; refresh(); });
+$('gall').addEventListener('click', () => { games = [...OLD]; refresh(); });
+$('gmix').addEventListener('click', () => { games = Games.shuffle(OLD); refresh(); });
+$('rules').addEventListener('input', (e) => { const k = e.target.name.slice(2), v = e.target.value; games[gi] = Games.tidy({ ...games[gi], [k]: k === 'hidden' ? v === 'true' : k === 'sides' ? +v : v }); });   // the panel's own listener redraws
 
 // --- drawing a field ---
 function judge() {
@@ -241,20 +307,22 @@ $('ours').addEventListener('click', (e) => { const n = e.target.dataset.ours; if
 
 // --- what is chosen ---
 function refresh() {
-  const w = want(), word = w.title === 'none' || !!Patcher.blocks(w.word, PARTS.font), mineToo = SLOT.some((s) => w.fields[s]), some = w.opponent || w.title !== 'none' || mineToo;
+  const w = want(), word = w.title === 'none' || !!Patcher.blocks(w.word, PARTS.font), mineToo = SLOT.some((s) => w.fields[s]), some = w.opponent || w.title !== 'none' || mineToo || !!w.games;
+  $('mixing').hidden = !mixing(); if (mixing()) rules();
+  for (const s of SLOT) { const n = Games.using(list(), s); $('in-' + s).textContent = n.length ? `Game${n.length > 1 ? 's' : ''} ${n.join(', ')}` : 'No game uses it'; }
   $('drawing').hidden = !drawing(); $('tube').classList.toggle('draw', drawing() && !playing); if (drawing()) judge(); else meets = true;
   $('levels').hidden = !w.opponent; $('look').hidden = w.title === 'none'; $('kindrow').hidden = w.title !== 'small';
   $('wordnote').textContent = word ? 'Up to six letters' : w.word ? 'Letters A to Z only, and short enough to fit' : 'Type a word';
   $('wordnote').classList.toggle('bad', !word);
   const ready = mine && word && some && meets && !busy;
   $('play').disabled = $('save').disabled = !ready; $('play').textContent = playing ? 'Play with these choices' : 'Play here';
-  if (!some) say('Choose an opponent or a title, or draw a field: there is nothing to add yet.', true);
+  if (!some) say('Choose something to add first.', true);
   else if (!meets) say('Make a way between the two tanks first.', true);
   else if (!mine) say('Choose your file first.');
   else if (word) say(`Ready: ${w.title === 'full' ? 'an 8K' : 'a 4K'} cartridge.`);
   else say('Change the word on the title.', true);
   draw();
-  try { localStorage.setItem('tanks-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue'), f: pick('fields'), d: drawn })); } catch { /* not kept */ }
+  try { localStorage.setItem('tanks-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue'), f: pick('fields'), d: drawn, m: pick('games'), g: games.map(Games.byte) })); } catch { /* not kept */ }
 }
 async function take(file) {
   if (!file) return;
@@ -301,7 +369,7 @@ for (const [id, way] of [['kreset', 'reset'], ['kselect', 'select']]) {         
 $('tube').addEventListener('keydown', (e) => { if (playing && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
 addEventListener('resize', () => { if (playing) player.resize(); });
 
-try { const o = JSON.parse(localStorage.getItem('tanks-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h], ['fields', o.f]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } for (const s of SLOT) { const d = o.d?.[s]; if (Array.isArray(d) && d.length === 12 && d.every((r) => /^[#.]{20}$/.test(r))) drawn[s] = d; } } } catch { /* start fresh */ }
+try { const o = JSON.parse(localStorage.getItem('tanks-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h], ['fields', o.f], ['games', o.m]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } const l = Array.isArray(o.g) && o.g.length === 27 ? o.g.map(Games.read) : []; if (l.length && l.every(Games.good)) games = l; for (const s of SLOT) { const d = o.d?.[s]; if (Array.isArray(d) && d.length === 12 && d.every((r) => /^[#.]{20}$/.test(r))) drawn[s] = d; } } } catch { /* start fresh */ }
 refresh(); if (drawing()) note(); requestAnimationFrame(roll);
 }
 </script>

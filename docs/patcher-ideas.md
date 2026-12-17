@@ -1,6 +1,6 @@
 # Ideas for the patcher
 
-Michael's question, 2026-12-17: other people have changed *Combat* over the years. Could the patch page offer their changes as options too, with acknowledgement? Drawing your own fields is done. The rest is not started.
+Michael's question, 2026-12-17: other people have changed *Combat* over the years. Could the patch page offer their changes as options too, with acknowledgement? Drawing your own fields and mixing your own games are done. The patcher has a box under its buttons that says what was looked at, what was used and what was left out.
 
 ## What exists
 
@@ -34,7 +34,7 @@ So we work only from the public descriptions and do not open the hacks' files. T
 ## What could be done
 
 1. **Draw your own fields. Done, 2026-12-17.** Two mazes and the clouds, drawn on the page's television. A drawing takes the place of the original's own bytes, so it fits the 4K cartridge as well as the 8K one. The computer's routes are worked out again in the page.
-2. **Mix your own game.** Choose the maze, the shells and whether the tanks are invisible. *Combat* keeps each game's rules in one byte. Combat Plus did this first, and would be credited for the idea.
+2. **Mix your own game. Done, 2026-12-17.** Choose the machines, the field, the shells, whether tanks can be seen, and how many planes a side. *Combat* keeps each game's rules in one byte, so this takes no room. It allows mixes the original never used, such as shells that steer and bounce. Combat Plus did this first, and is credited for the idea. The list stays at 27.
 3. **Combat Redux's fields, if Zach Matley and the designers agree.** They would be drawings with a name beside each. Ask first.
 4. **A list of the others**, with links to their own pages.
 

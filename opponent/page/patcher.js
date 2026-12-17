@@ -51,10 +51,11 @@
 
   // want: { opponent, level 1-3, title 'none'|'small'|'full', word, kinds, hue, ramp,
   //   solid: one colour for the small title in place of shades of the hue,
-  //   fields: { one, two, sky }, each a drawing for fields.js, or nothing to leave it alone }
+  //   fields: { one, two, sky }, each a drawing for fields.js, or nothing to leave it alone,
+  //   games: all 27 as games.js has them, or nothing to leave them alone }
   function build(rom, want, parts) {
     const drawn = Object.entries(want.fields || {}).filter(([, g]) => g);
-    if (want.title === 'none' && !want.opponent && !drawn.length) throw new Error('Nothing to add.');
+    if (want.title === 'none' && !want.opponent && !drawn.length && !want.games) throw new Error('Nothing to add.');
     const part = parts[{ none: 'plain', small: 'small', full: 'full' }[want.title]];
     const ours = bytes(part.code), low = rom.slice();
     const set = (code, sym, base, name, v) => { code[sym[name] + 1 - base] = v; };
@@ -63,6 +64,7 @@
       if (!fits(low, at, old) || now.length !== old.length) throw new Error('This ROM is not the one expected.');
       low.set(now, at - 0xf000);
     }
+    if (want.games) root.Games.writeAll(low, want.games);
     for (const [slot, grid] of drawn) {
       root.Fields.write(low, slot, grid);
       const n = root.Fields.SLOTS[slot].points; if (n && want.opponent) root.Fields.route(ours, part.sym, slot, root.Fields.solve(grid, n));
@@ -80,6 +82,7 @@
     if (want.title !== 'full') return join(low, ours);
     const top = bytes(parts.title.code), t = parts.title.sym;
     set(top, t, 0xf000, 'P_LEVEL', level); set(top, t, 0xf000, 'P_RIVAL', want.opponent ? 3 : 0);
+    if (want.games) root.Games.label(top, t, parts.title.words, want.games);
     columns(pic).forEach((col, i) => top.set(col.flatMap((v) => Array(8).fill(v)), t[['PF0L', 'PF1L', 'PF2L', 'PF0R', 'PF1R', 'PF2R'][i]] - 0xf000));
     top.set(want.ramp.flatMap((v) => Array(4).fill(v)), t.NameCol - 0xf000);
     return join(top, low, ours);

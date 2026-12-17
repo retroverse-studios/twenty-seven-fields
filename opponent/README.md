@@ -18,7 +18,7 @@ It will move to its own repo, under its own name, before anything is published.
 
 ## The easy way: the page
 
-Open [`../site/combat-patcher.html`](../site/combat-patcher.html). Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, draw your own mazes and clouds if you like, then play it there or save it. It is one file, works with the network off, and holds none of *Combat*. `make page` builds it from [`page/`](page/).
+Open [`../site/combat-patcher.html`](../site/combat-patcher.html). Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, mix the rules of any of the 27 games and draw your own mazes and clouds if you like, then play it there or save it. It is one file, works with the network off, and holds none of *Combat*. `make page` builds it from [`page/`](page/).
 
 ## Build and play
 
@@ -77,6 +77,7 @@ In the 6502.ts emulator, by `tools/test.mjs`, with a scripted player in place of
 - The page, with `tools/test-page.mjs`: nine mixes of level, word and title match `make` byte for byte. Opened from disk in Chrome, it took the ROM, saved the right file and played it.
 - Drawn fields, with `tools/test-fields.mjs`: six fields in two games each. The picture matched the drawing in every square, every frame kept its length, and the computer scored wherever the page says it can find its way. The original fields, read and written back, change nothing.
 - Plain and shaded words on both titles.
+- Mixed games, with `tools/test-games.mjs`: every mix the page offers, 36 for tanks and 64 for planes, played with a scripted player. No mix gave a frame length the original does not have, and somebody scored in every one. The computer beat the script with every kind of shell except the two that must bounce first, where it lost 10 to 28. This test takes about a quarter of an hour
 - Stella reads the two files as 4K and as F8.
 - The tracked position matched the picture in all 77 places it was compared.
 - The second joystick takes over, and RESET gives it back.

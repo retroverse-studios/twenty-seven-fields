@@ -410,8 +410,10 @@ P_RIVAL	and #3
 	sta LEVEL
 	lda #12
 	bne C_Beep
-C_Kind	clc
-	adc KIND
+C_Kind	sta TMP
+	lda KIND
+C_KNext	clc
+	adc TMP
 	bpl C_K1
 	lda #5
 C_K1	cmp #6
@@ -420,6 +422,8 @@ C_K1	cmp #6
 C_K2	tax
 	lda FirstOf,x
 	bpl C_Set
+	txa			; minus: no games of this kind, so on to the next
+	bpl C_KNext		; always
 C_Game	clc
 	adc GAME
 	bpl C_G1

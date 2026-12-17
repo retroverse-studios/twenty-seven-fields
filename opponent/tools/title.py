@@ -87,6 +87,7 @@ table('SideWord', [say(g[3]) if len(g) > 3 else 0 for g in GAMES])
 table('GameWord', [say(f'GAME {n}') for n in range(1, 28)])
 table('FirstOf', [min(i for i, g in enumerate(GAMES) if g[0] == k) for k in range(6)])
 table('InTens', [int(str(n), 16) for n in range(27)])
+for extra in ('STEER BOUNCE', 'STEER BANK', 'STEER GUNS'): say(extra)      # only a mixed game has these (see page/games.js)
 out.append(f'HINT\t= {say("FIRE STARTS")}')
 labels = [f'W{i}' for i in range(len(words))]
 for half, sign in (('WordLo', '<'), ('WordHi', '>')):
