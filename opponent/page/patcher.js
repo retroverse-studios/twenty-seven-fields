@@ -49,9 +49,12 @@
     return out;
   }
 
-  // want: { opponent, level 1-3, title 'none'|'small'|'full', word, kinds, hue, ramp }
+  // want: { opponent, level 1-3, title 'none'|'small'|'full', word, kinds, hue, ramp,
+  //   solid: one colour for the small title in place of shades of the hue,
+  //   fields: { one, two, sky }, each a drawing for fields.js, or nothing to leave it alone }
   function build(rom, want, parts) {
-    if (want.title === 'none' && !want.opponent) throw new Error('Nothing to add.');
+    const drawn = Object.entries(want.fields || {}).filter(([, g]) => g);
+    if (want.title === 'none' && !want.opponent && !drawn.length) throw new Error('Nothing to add.');
     const part = parts[{ none: 'plain', small: 'small', full: 'full' }[want.title]];
     const ours = bytes(part.code), low = rom.slice();
     const set = (code, sym, base, name, v) => { code[sym[name] + 1 - base] = v; };
@@ -60,13 +63,18 @@
       if (!fits(low, at, old) || now.length !== old.length) throw new Error('This ROM is not the one expected.');
       low.set(now, at - 0xf000);
     }
+    for (const [slot, grid] of drawn) {
+      root.Fields.write(low, slot, grid);
+      const n = root.Fields.SLOTS[slot].points; if (n && want.opponent) root.Fields.route(ours, part.sym, slot, root.Fields.solve(grid, n));
+    }
     const level = want.opponent ? want.level : 0, o = (n, v) => set(ours, part.sym, 0xf800, n, v);
     const pic = want.title === 'none' ? null : blocks(want.word, parts.font);
     if (want.title !== 'none' && !pic) throw new Error('That word does not fit the title.');
     if (want.title === 'none') o('P_LEVEL', level);
     if (want.title === 'small') {
       o('P_LEVEL', level); o('P_LOCK', want.opponent ? level + 1 : 2); o('P_TOP', want.opponent ? 4 : 1); o('P_SHOW', want.opponent ? 0x0f : 0x80);
-      o('P_HUE', want.hue); o('P_KIND', want.kinds ? 0x0e : 0);
+      o('P_HUE', want.solid ?? want.hue); if (want.solid != null) ours[part.sym.P_HUE - 0xf800] = 0xa9;   // set the colour, where it was mixed with a shade
+      o('P_KIND', want.kinds ? 0x0e : 0);
       ours.set(columns(pic).flat(), part.sym.NameG - 0xf800);
     }
     if (want.title !== 'full') return join(low, ours);

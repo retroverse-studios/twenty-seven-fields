@@ -4,10 +4,11 @@ import { build } from 'esbuild';
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
+import './fields.js';
 import './patcher.js';
 const require = createRequire(import.meta.url), out = '../build/';
 const symbols = (f, keep) => Object.fromEntries(fs.readFileSync(out + f + '.sym', 'utf8').split('\n').map((l) => l.match(/^(\w+)\s+([0-9a-f]{4})/)).filter((m) => m && keep(m[1])).map((m) => [m[1], parseInt(m[2], 16)]));
-const hooks = (n) => /^(Frame|MoveHook|PadHook|TrigHook|Boot|NameHook|NameG|Kind[ABC]|P_\w+)$/.test(n);
+const hooks = (n) => /^(Frame|MoveHook|PadHook|TrigHook|Boot|NameHook|NameG|Kind[ABC]|PointX|PointY|Enter|Hop|P_\w+)$/.test(n);
 const part = (f, keep) => ({ code: fs.readFileSync(out + f + '.bin').toString('base64'), sym: symbols(f, keep) });
 const font = JSON.parse(execFileSync('python3', ['-c', 'import json,name; print(json.dumps(name.FONT))'], { cwd: '../tools' }));
 const parts = { plain: part('plain', hooks), small: part('small', hooks), full: part('full', hooks), font,
@@ -27,7 +28,7 @@ const notices = () => [...used].sort().map((d) => {
   return `${p.name} ${p.version} (${typeof p.license === 'string' ? p.license : p.license?.type})\n\n${f ? fs.readFileSync(d + '/' + f, 'utf8').trim() : readme}`;
 }).join('\n\n----\n\n').replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const crc = Patcher.crc32(fs.readFileSync('../rom/combat.a26'));
-const inside = { WORKER: await bundle('worker.js'), PLAYER: await bundle('player.js'), PATCHER: fs.readFileSync('patcher.js', 'utf8'), PARTS: JSON.stringify(parts), PALETTE: pal, CRC: String(crc) };
+const inside = { WORKER: await bundle('worker.js'), PLAYER: await bundle('player.js'), FIELDS: fs.readFileSync('fields.js', 'utf8'), PATCHER: fs.readFileSync('patcher.js', 'utf8'), PARTS: JSON.stringify(parts), PALETTE: pal, CRC: String(crc) };
 inside.NOTICES = notices();
 let page = fs.readFileSync('page.html', 'utf8');
 for (const [k, v] of Object.entries(inside)) page = page.replace(new RegExp(`/\\*${k}\\*/(null|0)?`), () => k === 'CRC' ? v : v.replace(/<\/(script)/gi, '<\\/$1').replace(/<!--/g, '<\\!--'));

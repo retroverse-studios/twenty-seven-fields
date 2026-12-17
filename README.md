@@ -2,7 +2,7 @@
 
 An idea for an open-world game for the **Atari 2600** that grows out of *Combat* (Atari, 1977), the two-player tank and plane game that came in the box with the console. The name is a working title.
 
-**Status, 2026-12-17:** the open-world game has nine places, a rival, a bell, a map and one errand. The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it.
+**Status, 2026-12-17:** the open-world game has nine places, a rival, a bell, a map and one errand. The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it. You can draw your own mazes there too.
 
 ![The patched arcade game: the title and menu, then a duel against the computer](site/assets/arcade.gif)
 
@@ -27,3 +27,7 @@ There is no *Combat* ROM here, and no patched one. Atari still owns the game.
 I have followed the Atari 2600 scene for years and I am not an expert on this machine. The people who made *Combat*, took it apart and wrote down how it works are.
 
 The documents, code, pictures and web pages here were written by generative AI models under my direction. I brought the idea and I choose what the game is. [`AI-USE.md`](AI-USE.md) has the details.
+
+## Licence
+
+Code under the MIT licence ([`LICENSE`](LICENSE)). Documents and pictures under CC BY-NC-SA 4.0 ([`LICENSE-DOCS`](LICENSE-DOCS)). *Combat* belongs to Atari, and neither licence covers it.

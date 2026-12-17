@@ -45,9 +45,12 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{padding:0;font-weight:700;mar
 .tick{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--rust);flex:none}
 .word{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center}
 input[type=text]{width:100%;min-height:44px;font-family:inherit;font-size:18px;font-weight:700;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:0 12px;border:2px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.sub{margin:8px 0 6px;font-size:14px;color:var(--soft)}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw label{cursor:pointer}.sw input{position:absolute;opacity:0}
 .sw i{display:block;width:44px;height:44px;border-radius:9px;border:3px solid var(--paper);box-shadow:0 0 0 2px var(--line)}
 .sw input:checked+i{box-shadow:0 0 0 3px var(--rust)}.sw input:focus-visible+i{outline:3px solid var(--rust);outline-offset:4px}
+.tools,#ours{display:flex;flex-wrap:wrap;gap:6px}.tools button{font-size:14px;padding:0 12px;border-color:var(--line)}#verdict{margin:8px 0 0;min-height:3.1em;font-size:15px}
+.tube.draw canvas{cursor:crosshair;touch-action:none}
 .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.do button{flex:1 1 150px}
 #msg{margin:10px 0 0;min-height:1.6em;color:var(--soft)}.bad{color:#a3160b!important;font-weight:700}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
@@ -55,13 +58,13 @@ input[type=text]{width:100%;min-height:44px;font-family:inherit;font-size:18px;f
 table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1px solid #7d4a22;vertical-align:top}td:first-child{font-weight:700;white-space:nowrap}
 .foot{background:#331704;font-size:15px}.foot summary{cursor:pointer;min-height:44px;display:flex;align-items:center}.foot pre{white-space:pre-wrap;font-size:13px;max-height:300px;overflow:auto}.foot p{max-width:80ch;margin:0 0 10px}
 [hidden]{display:none!important}
-@media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.two,.cols{grid-template-columns:minmax(0,1fr)}.set:has(.draw){position:sticky;top:4px;z-index:2;padding:8px 8px 6px}}
 </style>
 </head>
 <body>
 <header class="band dusk"><div class="in">
 <h1>Combat patcher</h1>
-<p class="lede">Give your own copy of the Atari 2600's <i>Combat</i> a computer opponent, a title screen and a menu. Then play it here, or save it for Stella or a Harmony cartridge.</p>
+<p class="lede">Give your own copy of the Atari 2600's <i>Combat</i> a computer opponent, a title screen and a menu, or draw your own fields for it. Then play it here, or save it for Stella or a Harmony cartridge.</p>
 <div class="two">
 <div class="set">
 <div class="tube" id="tube" tabindex="0" aria-label="The television. While a game is on, it takes the arrow keys and Space."><canvas id="preview" width="640" height="400" role="img" aria-label="How the title screen will look"></canvas><canvas id="tv" hidden></canvas></div>
@@ -83,8 +86,19 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 <label><input type="radio" name="title" value="none"><span>None<small>As it was, 4K</small></span></label></div></fieldset>
 <div id="look">
 <fieldset><legend><label for="word">Word on the title</label></legend><div class="word"><input type="text" id="word" maxlength="6" value="TANKS" autocomplete="off" spellcheck="false"><span id="wordnote">Up to six letters</span></div></fieldset>
-<fieldset><legend>Colours</legend><div class="sw" id="hues"></div></fieldset>
+<fieldset><legend>Colour of the word</legend><p class="sub">Shaded</p><div class="sw" id="hues"></div><p class="sub">Plain</p><div class="sw" id="plains"></div></fieldset>
 <label class="tick" id="kindrow"><input type="checkbox" id="kinds" checked>Name the kind of game: TANK, PONG, GHOST, PLANE, JET</label>
+</div>
+<fieldset><legend>Fields</legend><div class="seg">
+<label><input type="radio" name="fields" value="old" checked><span>As they were</span></label>
+<label><input type="radio" name="fields" value="mine"><span>Draw my own</span></label></div></fieldset>
+<div id="drawing" hidden>
+<fieldset><legend>Draw this one, on the television</legend><div class="seg">
+<label><input type="radio" name="slot" value="one" checked><span>Maze 1<small>Tank games 4, 5, 7</small></span></label>
+<label><input type="radio" name="slot" value="two"><span>Maze 2<small>Games 2, 3, 6, 9, 11, 12, 14</small></span></label>
+<label><input type="radio" name="slot" value="sky"><span>Clouds<small>Games 15, 16, 17, 21, 22, 25</small></span></label></div></fieldset>
+<div class="tools"><button type="button" id="undo" disabled>Undo</button><button type="button" id="clear">Clear</button><button type="button" id="orig">The original</button><span id="ours"></span></div>
+<p id="verdict" role="status"></p>
 </div>
 <h2>3. Play it or keep it</h2>
 <div class="do"><button class="go" id="play" disabled>Play here</button><button id="save" disabled>Save the file</button></div>
@@ -108,13 +122,14 @@ table{border-collapse:collapse;width:100%}td{padding:7px 10px 7px 0;border-top:1
 
 <footer class="band foot"><div class="in">
 <p>The computer opponent, the title screens, this page and its words were made by generative AI models under the direction of Michael Borck of RetroVerse Studios. <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/AI-USE.md">AI-USE.md</a> says which parts, and how they are checked.</p>
-<p>Joe Decuir and Larry Wagner made <i>Combat</i> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and explained it. Zach Matley and Nick Bild made computer opponents for it first. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
+<p>Joe Decuir and Larry Wagner made <i>Combat</i> at Atari. Harry Dodgson, Nick Bensema and Roger Williams took it apart and explained it. Zach Matley and Nick Bild made computer opponents for it first. New fields for <i>Combat</i> are not our idea either: Zach Matley's <a href="https://atariage.com/hack_page.php?SoftwareHackID=173"><i>Combat Redux</i></a> (2004) has 28, designed by people who entered a contest at AtariAge. None of them are in this page. The emulator is <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, MIT licence.</p>
 <p>This page is not made or approved by Atari. <i>Combat</i> and Atari are their owners' trademarks. Part of <a href="https://2600.retroverse.studio/">RetroVerse Studios</a>.</p>
 <details><summary>Licences of the emulator and the parts it uses</summary><pre>/*NOTICES*/</pre></details>
 </div></footer>
 
 <script type="text/plain" id="worker">/*WORKER*/</script>
 <script>/*PLAYER*/</script>
+<script>/*FIELDS*/</script>
 <script>/*PATCHER*/</script>
 <script>
 {
@@ -131,10 +146,16 @@ const LOOKS = {
   Green: [0xc0, [0xb2, 0xb4, 0xb6, 0xc6, 0xc8, 0xc8, 0xca, 0xda, 0xdc, 0xde]],
   Silver: [0x00, [0x04, 0x04, 0x06, 0x06, 0x08, 0x08, 0x0a, 0x0a, 0x0c, 0x0e]],
 };
-$('hues').innerHTML = Object.entries(LOOKS).map(([n, [, r]], i) => `<label title="${n}"><input type="radio" name="hue" value="${n}" aria-label="${n}"${i ? '' : ' checked'}><i style="background:linear-gradient(${[...r].reverse().map((c, k) => `${colour(c)} ${k * 10}% ${k * 10 + 10}%`).join(',')})"></i></label>`).join('');
+const PLAIN = { White: 0x0e, Grey: 0x08, Yellow: 0x1c, Gold: 0x18, Orange: 0x28, Red: 0x44, Pink: 0x4c, Violet: 0x66, Blue: 0x86, Sky: 0x9c, Green: 0xc6, Lime: 0xca };
+for (const [n, c] of Object.entries(PLAIN)) LOOKS['Plain ' + n.toLowerCase()] = [c & 0xf0, Array(10).fill(c), c];
+const swatches = (some) => Object.entries(LOOKS).filter(([n]) => n.startsWith('Plain ') === some).map(([n, [, r]], i) => `<label title="${n}"><input type="radio" name="hue" value="${n}" aria-label="${n}"${i || some ? '' : ' checked'}><i style="background:linear-gradient(${[...r].reverse().map((c, k) => `${colour(c)} ${k * 10}% ${k * 10 + 10}%`).join(',')})"></i></label>`).join('');
+$('hues').innerHTML = swatches(false); $('plains').innerHTML = swatches(true);
 
 let mine = null, player = null, playing = false, busy = false;
-const want = () => ({ opponent: $('opponent').checked, level: +pick('level'), title: pick('title'), word: $('word').value, kinds: $('kinds').checked, hue: LOOKS[pick('hue')][0], ramp: LOOKS[pick('hue')][1] });
+const want = () => ({ opponent: $('opponent').checked, level: +pick('level'), title: pick('title'), word: $('word').value, kinds: $('kinds').checked, hue: LOOKS[pick('hue')][0], ramp: LOOKS[pick('hue')][1], solid: LOOKS[pick('hue')][2], fields: drawing() ? drawn : {} });
+const drawing = () => pick('fields') === 'mine', SLOT = ['one', 'two', 'sky'];
+let drawn = { one: null, two: null, sky: null }, undo = [], cursor = null, stroke = null, meets = true;      // null: as the original
+const now = (s) => drawn[s] || (mine ? Fields.read(mine, s) : Fields.EMPTY[s === 'sky' ? 'sky' : 'maze']);
 const say = (t, bad) => { $('msg').textContent = t; $('msg').classList.toggle('bad', !!bad); };
 
 // --- the drawing of the title, from the same bytes the cartridge gets ---
@@ -146,7 +167,15 @@ function name(rows, y, h, shade) { rows.forEach((r, k) => { for (let l = 0; l < 
 function letters(i, y, c) { const at = (t8('WordLo', i) | t8('WordHi', i) << 8) - 0xf000; for (let col = 0; col < 6; col++) for (let r = 0; r < 5; r++) dots(top8[at + col * 5 + 4 - r], 8, 56 + col * 8, y + r * 2, 1, 2, c); }
 function machine(n, x, y, c) { for (let l = 0; l < 32; l++) dots(t8(n, 31 - l), 8, x, y + l, 2, 1, c); }
 let tick = 150;
+function drawField() {
+  const s = pick('slot'), grid = now(s), sky = s === 'sky', back = colour(sky ? 0x9c : 0xda), wall = colour(sky ? 0x0e : 0x2c), off = sky ? colour(0x98) : colour(0xd8);
+  box(0, 0, 160, 200, '#000');
+  for (let r = 0; r < 24; r++) for (let c = 0; c < 40; c++) { const on = grid[r < 12 ? r : 23 - r][c < 20 ? c : 39 - c] === '#'; box(c * 4, 4 + r * 8, 4, 8, on ? wall : Fields.square(s, r, c).no ? off : back); if (!Fields.square(s, r, c).no) { g.fillStyle = '#0001'; g.fillRect(c * 16, 8 + r * 16, 16, 1); g.fillRect(c * 16, 8 + r * 16, 1, 16); } }
+  if (!sky) for (const [x, c] of [[11, 0x42], [141, 0x84]]) { box(x, 96, 8, 3, colour(c)); box(x, 101, 8, 3, colour(c)); box(x === 11 ? x : x + 2, 98, 6, 4, colour(c)); box(x === 11 ? x + 6 : x - 2, 99, 4, 2, colour(c)); }
+  if (cursor) { g.lineWidth = 3; g.strokeStyle = '#2a0f24'; g.strokeRect(cursor[1] * 16 + 1.5, 8 + cursor[0] * 16 + 1.5, 13, 13); }
+}
 function draw() {
+  if (drawing() && !playing) return drawField();
   const w = want(), rows = Patcher.blocks(w.word, PARTS.font) || Patcher.blocks('X', PARTS.font);
   box(0, 0, 160, 200, '#000');
   if (w.title === 'full') {
@@ -163,29 +192,69 @@ function draw() {
     box(0, 0, 160, 200, field); box(0, y, 160, 200 - y, wall); box(4, small ? y : y + 8, 152, 200 - 12 - (small ? y : y + 8), field);
     if (small) {
       box(40, 3, 4, 10, colour(0x42)); if (w.opponent) for (let r = 0; r < 5; r++) dots([[2, 2, 2, 2, 2], [7, 1, 7, 4, 7], [7, 1, 3, 1, 7]][w.level - 1][r], 3, 112, 3 + r * 2, 4, 2, colour(0x84));
-      box(0, 14, 160, 64, '#000'); name(rows, 24, 6, (l) => colour(w.hue | ((31 - l) >> 1)));
+      box(0, 14, 160, 64, '#000'); name(rows, 24, 6, (l) => colour(w.solid ?? (w.hue | ((31 - l) >> 1))));
       if (w.kinds) for (let r = 0; r < 5; r++) { const i = 4 - r, a = t4('KindA', i), b = t4('KindB', i), c = t4('KindC', i); for (let k = 0; k < 20; k++) if (k < 8 ? a >> k & 1 : k < 12 ? b >> (k - 4) & 1 : c >> (19 - k) & 1) box(48 + k * 4, 60 + r * 3, 4, 3, colour(14)); }
     } else { g.fillStyle = '#2a0f24'; g.font = '700 24px "Avenir Next",system-ui,sans-serif'; g.textAlign = 'center'; g.fillText('No title: it opens as it always did', 320, 210); }
   }
 }
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let lastT = 0;
-function roll(t) { if (!playing && !still.matches && t - lastT > 32) { tick += Math.min(6, Math.round((t - lastT) / 16)); lastT = t; if (pick('title') === 'full') draw(); } requestAnimationFrame(roll); }
+function roll(t) { if (!playing && !still.matches && t - lastT > 32) { tick += Math.min(6, Math.round((t - lastT) / 16)); lastT = t; if (pick('title') === 'full' && !drawing()) draw(); } requestAnimationFrame(roll); }
+
+// --- drawing a field ---
+function judge() {
+  const s = pick('slot'), bad = ['one', 'two'].filter((k) => drawn[k] && !Fields.check(drawn[k]).meet), v = $('verdict');
+  meets = !bad.length; $('undo').disabled = !undo.length; $('orig').disabled = !drawn[s]; let t = '';
+  if (bad.length) t = `Maze ${bad[0] === 'one' ? 1 : 2}: the two tanks can't reach each other. Leave gaps at least three squares wide.`;
+  else if (s === 'sky') t = drawn.sky ? 'Your clouds. They are small because the original keeps only one shape.' : 'The original clouds. Draw on them to change them.';
+  else if (!drawn[s]) t = mine ? 'This is the original. Draw on it to change it.' : 'Choose your file to start from the original, or start here.';
+  else { const reach = Fields.check(drawn[s]).reach, finds = stroke || !$('opponent').checked ? 0 : Fields.solve(drawn[s], Fields.SLOTS[s].points).finds; t = (finds ? finds > .97 ? 'The computer can find its way round this one. ' : `The computer finds its way ${Math.round(finds * 100)} times in 100 here. Fewer dead ends would help it. ` : '') + (reach < .97 ? 'Some corners are shut off.' : ''); }
+  v.textContent = t; v.classList.toggle('bad', !!bad.length);
+}
+const keep = () => { undo.push({ ...drawn }); if (undo.length > 100) undo.shift(); };
+function change(grid) { const s = pick('slot'); keep(); drawn = { ...drawn, [s]: grid }; refresh(); }
+function paint(a, b) {                                       // every square between two places, so a quick stroke has no holes
+  const s = pick('slot'), n = Math.max(Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1]), 1); let grid = now(s);
+  for (let i = 0; i <= n; i++) grid = Fields.put(grid, s, Math.round(a[0] + (b[0] - a[0]) * i / n), Math.round(a[1] + (b[1] - a[1]) * i / n), stroke.on);
+  if (grid.join() !== now(s).join()) drawn = { ...drawn, [s]: grid };
+}
+const spot = (e) => { const b = $('preview').getBoundingClientRect(); return [Math.max(0, Math.min(23, Math.floor(((e.clientY - b.top) / b.height * 400 - 8) / 16))), Math.max(0, Math.min(39, Math.floor((e.clientX - b.left) / b.width * 40)))]; };
+function begin(at) { const s = pick('slot'), q = Fields.square(s, ...at); note(q.no); if (q.no) return false; keep(); stroke = { at, on: now(s)[q.r][q.c] !== '#' }; paint(at, at); return true; }
+$('preview').addEventListener('pointerdown', (e) => { if (!drawing() || e.button) return; cursor = null; if (begin(spot(e))) $('preview').setPointerCapture(e.pointerId); refresh(); });
+$('preview').addEventListener('pointermove', (e) => { if (!stroke) return; const at = spot(e); paint(stroke.at, at); stroke.at = at; draw(); });
+for (const n of ['pointerup', 'pointercancel']) $('preview').addEventListener(n, () => { if (stroke) { stroke = null; refresh(); } });
+$('tube').addEventListener('keydown', (e) => {
+  if (playing || !drawing()) return; const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (!d && e.key !== ' ') return; e.preventDefault();
+  const first = !cursor; cursor ||= pick('slot') === 'sky' ? [10, 10] : [5, 10];
+  if (d && !first) cursor = [Math.max(0, Math.min(23, cursor[0] + d[0])), Math.max(0, Math.min(39, cursor[1] + d[1]))];
+  if (!d && !begin(cursor)) return draw();
+  stroke = null; const q = Fields.square(pick('slot'), ...cursor), wall = !q.no && now(pick('slot'))[q.r][q.c] === '#'; refresh();
+  note(q.no || `Row ${cursor[0] + 1}, column ${cursor[1] + 1}: ${wall ? 'wall' : 'clear'}.`);
+});
+$('tube').addEventListener('blur', () => { if (cursor) { cursor = null; draw(); } });
+$('undo').addEventListener('click', () => { if (undo.length) { drawn = undo.pop(); refresh(); } });
+$('clear').addEventListener('click', () => change(Fields.EMPTY[pick('slot') === 'sky' ? 'sky' : 'maze']));
+$('orig').addEventListener('click', () => change(null));
+$('ours').innerHTML = Object.keys(Fields.OURS).map((n) => `<button type="button" data-ours="${n}">${n}</button>`).join('');
+$('ours').addEventListener('click', (e) => { const n = e.target.dataset.ours; if (n) change(Fields.OURS[n]); });
 
 // --- what is chosen ---
 function refresh() {
-  const w = want(), word = w.title === 'none' || !!Patcher.blocks(w.word, PARTS.font), some = w.opponent || w.title !== 'none';
+  const w = want(), word = w.title === 'none' || !!Patcher.blocks(w.word, PARTS.font), mineToo = SLOT.some((s) => w.fields[s]), some = w.opponent || w.title !== 'none' || mineToo;
+  $('drawing').hidden = !drawing(); $('tube').classList.toggle('draw', drawing() && !playing); if (drawing()) judge(); else meets = true;
   $('levels').hidden = !w.opponent; $('look').hidden = w.title === 'none'; $('kindrow').hidden = w.title !== 'small';
   $('wordnote').textContent = word ? 'Up to six letters' : w.word ? 'Letters A to Z only, and short enough to fit' : 'Type a word';
   $('wordnote').classList.toggle('bad', !word);
-  const ready = mine && word && some && !busy;
+  const ready = mine && word && some && meets && !busy;
   $('play').disabled = $('save').disabled = !ready; $('play').textContent = playing ? 'Play with these choices' : 'Play here';
-  if (!some) say('Choose an opponent or a title: there is nothing to add yet.', true);
+  if (!some) say('Choose an opponent or a title, or draw a field: there is nothing to add yet.', true);
+  else if (!meets) say('Make a way between the two tanks first.', true);
   else if (!mine) say('Choose your file first.');
   else if (word) say(`Ready: ${w.title === 'full' ? 'an 8K' : 'a 4K'} cartridge.`);
   else say('Change the word on the title.', true);
   draw();
-  try { localStorage.setItem('tanks-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue') })); } catch { /* not kept */ }
+  try { localStorage.setItem('tanks-patcher', JSON.stringify({ o: w.opponent, l: w.level, t: w.title, w: w.word, k: w.kinds, h: pick('hue'), f: pick('fields'), d: drawn })); } catch { /* not kept */ }
 }
 async function take(file) {
   if (!file) return;
@@ -197,7 +266,7 @@ async function take(file) {
 }
 $('file').addEventListener('change', (e) => { take(e.target.files[0]); e.target.value = ''; });
 for (const n of ['dragover', 'dragleave', 'drop']) document.addEventListener(n, (e) => { e.preventDefault(); $('drop').classList.toggle('over', n === 'dragover'); if (n === 'drop') take(e.dataTransfer.files[0]); });
-document.querySelector('main').addEventListener('input', (e) => { if (e.target.id !== 'file') refresh(); });
+document.querySelector('main').addEventListener('input', (e) => { if (e.target.id !== 'file') { if (e.target.name === 'fields' || e.target.name === 'slot') { cursor = null; if (playing && player) { player.stop(); show(false); } } refresh(); if (!playing) note(); $('ours').hidden = pick('slot') === 'sky'; } });
 
 $('save').addEventListener('click', () => {
   const w = want(), a = document.createElement('a'), rom = Patcher.build(mine, w, PARTS);
@@ -207,7 +276,8 @@ $('save').addEventListener('click', () => {
 });
 
 // --- the television ---
-function show(on) { playing = on; $('preview').hidden = on; $('tv').hidden = !on; for (const b of ['kselect', 'kreset', 'ksound', 'koff']) $(b).hidden = !on; $('tvnote').textContent = on ? 'Click the screen, then use the arrow keys and Space.' : 'A drawing of your title. Choose Play here for the real thing.'; }
+function show(on) { playing = on; $('preview').hidden = on; $('tv').hidden = !on; for (const b of ['kselect', 'kreset', 'ksound', 'koff']) $(b).hidden = !on; note(); }
+function note(t) { $('tvnote').textContent = t || (playing ? 'Click the screen, then use the arrow keys and Space.' : drawing() ? 'Draw here. The other three quarters follow. With keys: arrows, then Space.' : 'A drawing of your title. Choose Play here for the real thing.'); $('tube').setAttribute('aria-label', drawing() && !playing ? 'The field, 24 rows by 40. Arrow keys move, Space draws or rubs out.' : 'The television. While a game is on, it takes the arrow keys and Space.'); $('preview').setAttribute('aria-label', drawing() ? 'The field you are drawing' : 'How the title screen will look'); }
 $('play').addEventListener('click', async () => {
   busy = true; refresh(); say('Switching on...');
   try {
@@ -231,8 +301,8 @@ for (const [id, way] of [['kreset', 'reset'], ['kselect', 'select']]) {         
 $('tube').addEventListener('keydown', (e) => { if (playing && ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].includes(e.key)) e.preventDefault(); });
 addEventListener('resize', () => { if (playing) player.resize(); });
 
-try { const o = JSON.parse(localStorage.getItem('tanks-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } } } catch { /* start fresh */ }
-refresh(); requestAnimationFrame(roll);
+try { const o = JSON.parse(localStorage.getItem('tanks-patcher')); if (o) { $('opponent').checked = o.o; $('kinds').checked = o.k; $('word').value = o.w; for (const [n, v] of [['level', o.l], ['title', o.t], ['hue', o.h], ['fields', o.f]]) { const r = document.querySelector(`input[name=${n}][value="${v}"]`); if (r) r.checked = true; } for (const s of SLOT) { const d = o.d?.[s]; if (Array.isArray(d) && d.length === 12 && d.every((r) => /^[#.]{20}$/.test(r))) drawn[s] = d; } } } catch { /* start fresh */ }
+refresh(); if (drawing()) note(); requestAnimationFrame(roll);
 }
 </script>
 </body>

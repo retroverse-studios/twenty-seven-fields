@@ -1,6 +1,6 @@
 # Ideas for the patcher
 
-Michael's question, 2026-12-17: other people have changed *Combat* over the years. Could the patch page offer their changes as options too, with acknowledgement? Nothing here is started.
+Michael's question, 2026-12-17: other people have changed *Combat* over the years. Could the patch page offer their changes as options too, with acknowledgement? Drawing your own fields is done. The rest is not started.
 
 ## What exists
 
@@ -23,14 +23,31 @@ There is also an *All Terrain Combat* thread on the forum, which could not be re
 - **Permission.** None of the pages read says others may reuse the work. Credit is not permission, so we ask first. Redux also has the playfield designers to ask.
 - **They are offered as whole ROMs.** Those files contain Atari's program, so the page cannot carry them. It would need only the author's own part.
 - **They may not combine.** Each changes the program in its own places, and ours has one byte left in the 4K cartridge. Two changes to the same spot cannot both go in. Most would need the 8K cartridge.
-- **New fields need new routes.** The computer opponent finds its way with tables worked out for *Combat*'s own mazes. They would have to be worked out again for any other field.
 - **Combat Rock** uses a published song, which needs the songwriters' permission as well. Leave it out.
+
+## The line we keep to
+
+An idea is free to use: new mazes, mixed rules, more games. We say who did it first. Someone's own work is not free to use: their code, their drawings of the fields, their sound. That holds even if their file has Atari's program in it and they had no permission for that either.
+
+So we work only from the public descriptions and do not open the hacks' files. Then there is no question of where ours came from, and this repo shows how each part was made.
 
 ## What could be done
 
-1. **Draw your own fields.** The page has a grid, you draw, and it works out the opponent's routes. Nobody's permission is needed. It would probably need the 8K cartridge. The route tool is written in Python and would be rewritten for the page.
-2. **Mix your own game.** Choose the maze, the shells and whether the tanks are invisible. *Combat* keeps each game's rules in one byte. Combat Plus did this first, and is credited for the idea.
-3. **Combat Redux's fields, if Zach Matley and the designers agree.** Number 1 does the technical work, so this becomes a set of drawings with a name beside each.
-4. **A list of the others**, with links to their own pages, whatever else is done.
+1. **Draw your own fields. Done, 2026-12-17.** Two mazes and the clouds, drawn on the page's television. A drawing takes the place of the original's own bytes, so it fits the 4K cartridge as well as the 8K one. The computer's routes are worked out again in the page.
+2. **Mix your own game.** Choose the maze, the shells and whether the tanks are invisible. *Combat* keeps each game's rules in one byte. Combat Plus did this first, and would be credited for the idea.
+3. **Combat Redux's fields, if Zach Matley and the designers agree.** They would be drawings with a name beside each. Ask first.
+4. **A list of the others**, with links to their own pages.
 
-The order above is the order to do them in. Ask Zach Matley before building 3. He also made a computer opponent years before ours, so he is the right person to hear from in any case.
+Leave out Combat Rock's song, and the hacks that are whole other games.
+
+## What can be drawn
+
+| | Games | How much |
+| --- | --- | --- |
+| Maze 1 | 4, 5, 7 | A quarter of the field, which the console mirrors. The edge, the strip beside it and the starting places are fixed |
+| Maze 2 | 2, 3, 6, 9, 11, 12, 14 | The same |
+| Open field | 1, 8, 10, 13 | Not offered. It shares its bytes with the clouds, and the computer drives straight at you there |
+| Clouds | 15, 16, 17, 21, 22, 25 | One shape, eight squares by three, used eight times over |
+| Clear sky | 18, 19, 20, 23, 24, 26, 27 | Nothing to draw |
+
+A whole sky to draw on would need new code in the 8K cartridge.

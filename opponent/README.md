@@ -18,7 +18,7 @@ It will move to its own repo, under its own name, before anything is published.
 
 ## The easy way: the page
 
-Open [`../site/combat-patcher.html`](../site/combat-patcher.html). Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, then play it there or save it. It is one file, works with the network off, and holds none of *Combat*. `make page` builds it from [`page/`](page/).
+Open [`../site/combat-patcher.html`](../site/combat-patcher.html). Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, draw your own mazes and clouds if you like, then play it there or save it. It is one file, works with the network off, and holds none of *Combat*. `make page` builds it from [`page/`](page/).
 
 ## Build and play
 
@@ -75,6 +75,8 @@ In the 6502.ts emulator, by `tools/test.mjs`, with a scripted player in place of
 - Both menus, with `tools/test-menus.mjs`: every choice, every game started from the 8K title, and the way back.
 - Forty games on each cartridge, begun at different moments of the title, all start at 0-0.
 - The page, with `tools/test-page.mjs`: nine mixes of level, word and title match `make` byte for byte. Opened from disk in Chrome, it took the ROM, saved the right file and played it.
+- Drawn fields, with `tools/test-fields.mjs`: six fields in two games each. The picture matched the drawing in every square, every frame kept its length, and the computer scored wherever the page says it can find its way. The original fields, read and written back, change nothing.
+- Plain and shaded words on both titles.
 - Stella reads the two files as 4K and as F8.
 - The tracked position matched the picture in all 77 places it was compared.
 - The second joystick takes over, and RESET gives it back.
@@ -83,6 +85,7 @@ Cartographer's check against a second emulator (Gopher2600) says the two disagre
 
 ## Known faults
 
+- On some drawn fields with many dead ends the computer gets stuck. The page works out how often and says so. Of 240 random scribbles, 24 were like that.
 - In the bouncing-shell games it plays less well than in the others, at any level.
 - In the 4K cartridge, pressing SELECT past game 27 makes the picture jump once. The joystick does not.
 - Going between the title and a game in the 8K cartridge makes one or two frames a few lines too long.

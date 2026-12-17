@@ -163,6 +163,19 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Published.** The repo and [the site](https://twenty-seven-fields.retroverse.studio/), on 2026-12-17. No ROM is in the history.
 
+### 11. Draw your own fields
+
+**Asked.** The same licences as *Dot & Dash*. Yes to drawing your own fields, taking ideas from Cartwright. Could we make the other hackers' ideas ourselves and credit them, or is that too messy, when nobody will believe an AI did it without looking at their ROMs? Is drawing only for tanks, or for the planes too? Then, while that was being built: plain colours for the title as well as the shaded ones, "let the user decide".
+
+**Came back.** Fields you draw on the page's television. An earlier note said this would need the 8K cartridge. It does not: a drawing replaces the original's own bytes. Tanks get two whole mazes. Planes get one small cloud shape, because that is all the original keeps. Twelve plain colours, on both titles.
+
+**On the hacks.** Use the ideas and say whose they were. Leave their code and drawings alone, and do not open their files. See [`docs/patcher-ideas.md`](docs/patcher-ideas.md).
+
+**What went wrong.**
+
+1. The computer got lost on fields with gaps three squares wide, the width the page tells people to leave. It only considered turning points with room to spare. It now looks again at the tight ones.
+2. Two of the faults found by the tests were in the tests: one measured the field a row too low, and one drew in the wrong place after the page had scrolled.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -177,4 +190,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `6756b0d` | 8 | Hedges that keep their colour, and the map |
 | `1a9af9e` | 9 | The 32K cartridge, the mender and the bridge |
 | `eb64973` | 10 | The repo and the site go public |
-| the next one | 10 | Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit |
+| `c931f1b` | 10 | Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit |
+| the next one | 11 | Drawn fields, plain title colours and the licences |

@@ -1,6 +1,7 @@
 // The page must make the same cartridges as the Makefile, and hold none of the original.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import '../page/fields.js';
 import '../page/patcher.js';
 const parts = JSON.parse(fs.readFileSync('build/parts.json', 'utf8')), file = new Uint8Array(fs.readFileSync('rom/combat.a26'));
 const { rom, known } = Patcher.read(file, Patcher.crc32(file)); let bad = 0;
