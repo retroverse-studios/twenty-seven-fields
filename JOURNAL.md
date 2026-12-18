@@ -198,6 +198,16 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Came back.** The hack is now **Tanks: a Combat hack** everywhere it is listed, and the links go straight to its page. **Twenty-Seven Fields** means the open world and nothing else. The landing page used to show the two as halves of one thing. It now starts with the open world, shows frames from the test cartridge, and tells the story above under "Where it started", with the hack beside it. The long description of the hack came off the landing page, since its own page already says it.
 
+## 2026-12-18, session 2
+
+### 15. Staying on the site
+
+**Asked.** Do any of the site's links open markdown on GitHub? Michael would rather a reader stayed in the game's world: manuals, stories and other material shown as pages of the site, with a PDF to download where it makes sense. He had seen the same thing in *Last Spur*. Should this be audited project by project, and does it call for a standard way of building landing pages, in a repo of its own or in the Atari lab kit?
+
+**Came back.** Two links did it here, to `AI-USE.md` and this journal, and 34 of the studio's projects had at least one. The model suggested one small tool shared by all of them, in a repo of its own, since many of the sites are not for Atari games: the [landing kit](https://github.com/retroverse-studios/landing-kit). It turns a project's markdown into pages in the site's own look, adds a PDF for things worth keeping, and checks that no page sends a reader to the project's markdown on GitHub. Twenty-Seven Fields went first because it is small, and *Last Spur* goes next because it is the hardest.
+
+**Decided.** Yes to the kit, and to this project first. The AI statement, this journal, the design notes, the notes on the hack and the first drive are now pages of the site. None of them has a PDF: there is no manual or story yet. The landing page's styles moved into `site/style.css`, which the new pages share.
+
 ## Commits, for the making-of
 
 | Commit | Sessions | What |
@@ -216,4 +226,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `8adb026` | 11 | Drawn fields, plain title colours and the licences |
 | `acc5614` | 12 | Mixed games, and the box about other people's patches |
 | `08e471a` | 13 | The open world says what it is inspired by |
-| the next one | 14 | Two names for two things, and a landing page about the open world |
+| `0e0f3a5` | 14 | Two names for two things, and a landing page about the open world |
+| the next one | 15 | The documents become pages of the site |

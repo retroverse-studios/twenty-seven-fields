@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A computer opponent for the tank games · Twenty-Seven Fields</title>
+<meta name="description" content="Adds a computer player to the fourteen tank games of Combat (Atari, 1977). You supply your own ROM. This folder holds only our part: nothing of Atari's is in it, and the finished cartridge file is…">
+<meta property="og:title" content="A computer opponent for the tank games · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>A computer opponent for the tank games</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#the-easy-way-the-page">The easy way: the page</a></li><li class="l2"><a href="#build-and-play">Build and play</a></li><li class="l2"><a href="#how-it-works">How it works</a></li><li class="l2"><a href="#what-has-been-checked">What has been checked</a></li><li class="l2"><a href="#known-faults">Known faults</a></li><li class="l2"><a href="#the-word-on-the-title">The word on the title</a></li><li class="l2"><a href="#thanks">Thanks</a></li></ol></nav>
+  <article class="doc">
+<p>Adds a computer player to the fourteen tank games of <em>Combat</em> (Atari, 1977). You supply your own ROM. This folder holds only our part: nothing of Atari's is in it, and the finished cartridge file is never put in git.</p>
+<p>It will move to its own repo, under its own name, before anything is published.</p>
+<p><strong>Status, 2026-12-17:</strong> it plays all fourteen tank games at three levels. The plane games are unchanged and need two people. There are two cartridges to choose from:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>4K</th>
+<th>8K</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td><img src="assets/pages/docs-img-title-4k.png" alt="The 4K cartridge&#39;s name and menu" /></td>
+<td><img src="assets/pages/docs-img-title-8k.png" alt="The 8K cartridge&#39;s title screen" /></td>
+</tr>
+<tr>
+<td>Size</td>
+<td>One bank, no bank switching. One byte is left</td>
+<td>Two banks (F8). The title has a bank of its own</td>
+</tr>
+<tr>
+<td>Title</td>
+<td>The name and the kind of game, over the field you are about to play</td>
+<td>The name, two machines chasing each other, and the options in words</td>
+</tr>
+<tr>
+<td>Game</td>
+<td>Left and right: number on the left</td>
+<td>First line: kind. Second line: number</td>
+</tr>
+<tr>
+<td>Level</td>
+<td>Up and down: number on the right. 0 two people, 1 easy, 2 normal, 3 hard</td>
+<td>Third line</td>
+</tr>
+<tr>
+<td>Start</td>
+<td>Press and let go of the button, or RESET</td>
+<td>The same</td>
+</tr>
+<tr>
+<td>After a game</td>
+<td>The score stays. The menu works again after three seconds</td>
+<td>The button or SELECT goes back to the title</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-easy-way-the-page">The easy way: the page</h2>
+<p>Open <a href="https://github.com/retroverse-studios/twenty-seven-fields/blob/main/site/combat-patcher.html"><code>../site/combat-patcher.html</code></a>. Give it your ROM, choose the opponent, its level, the title, the word and colours on it and whether the games are named, mix the rules of any of the 27 games and draw your own mazes and clouds if you like, then play it there or save it. It is one file, works with the network off, and holds none of <em>Combat</em>. <code>make page</code> builds it from <a href="https://github.com/retroverse-studios/twenty-seven-fields/tree/main/opponent/page"><code>page/</code></a>.</p>
+<h2 id="build-and-play">Build and play</h2>
+<p>Put your own 2K ROM at <code>rom/combat.a26</code>. You need <code>dasm</code>, Python 3 and Stella.</p>
+<pre><code>make          build both
+make run      play the 8K one in Stella
+make run4     play the 4K one
+make plain    a 4K one with no name and no menu
+make page     build the patching page
+make test     work the menus, test the page, and play all fourteen games in an emulator with no window</code></pre>
+<p>Add <code>LEVEL=1</code>, <code>2</code> or <code>3</code> for the level at power on, and <code>NAME=WORD</code> for another name on the title. After changing either, use <code>make -B</code>.</p>
+<table>
+<thead>
+<tr>
+<th>In Stella</th>
+<th>Key</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Menu, drive and fire</td>
+<td>Arrow keys and Space</td>
+</tr>
+<tr>
+<td>Start (RESET)</td>
+<td>F2 (Fn+F2 on a Mac laptop)</td>
+</tr>
+<tr>
+<td>Next game (SELECT)</td>
+<td>F1 (Fn+F1 on a Mac laptop)</td>
+</tr>
+</tbody>
+</table>
+<p>The computer has the blue tank on the right. If anyone touches the second joystick it hands over to them until the next game.</p>
+<p>The kinds of game are our own short names. The manual calls GHOST "Invisible Tank".</p>
+<h2 id="how-it-works">How it works</h2>
+<ul>
+<li><strong>It only moves the second joystick.</strong> Turning, driving, shooting and being hit all work as they do for a person.</li>
+<li><strong>Four places in the original are changed</strong>: where it reads the joysticks, where it reads a button, where it moves something sideways, and once in its main loop. The 4K menu changes two more: the start, and the first line of the field.</li>
+<li><strong>Where am I?</strong> The original does not know where a tank is from side to side, so the opponent adds up every sideways move.</li>
+<li><strong>Can I see you?</strong> It walks along the line between the two tanks and looks for walls.</li>
+<li><strong>How do I get there?</strong> <code>tools/routes.py</code> works out turning points for each maze from your ROM, and a table says which to go to next.</li>
+<li><strong>Invisible tanks.</strong> It uses only what is on the screen: it heads for where it last saw you.</li>
+<li><strong>Bouncing shells.</strong> When a shot must bounce to count, it aims at your reflection in a wall.</li>
+<li><strong>Levels.</strong> Easy looks for you, and is ready to fire, every four seconds, and rests half the time. Normal looks every second. Hard never stops looking. So the way to beat the lower levels is to keep moving.</li>
+<li><strong>After a miss</strong> it goes somewhere else before it tries again.</li>
+<li><strong>It thinks in slices</strong>, a few steps a frame, and does nothing on a frame where the original is busy.</li>
+</ul>
+<h2 id="what-has-been-checked">What has been checked</h2>
+<p>In the 6502.ts emulator, by <code>tools/test.mjs</code>, with a scripted player in place of a person:</p>
+<ul>
+<li><p>About two minutes of each of the fourteen games. Every frame was 263 lines, the same as the original.</p></li>
+<li><p>It scored in every one, against a player that wanders about at random.</p></li>
+<li><p>The levels differ. Hits by the computer and by the player, added up over games 1 to 5:</p>
+<table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Easy</th>
+<th>Normal</th>
+<th>Hard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stands still</td>
+<td>18-0</td>
+<td>33-0</td>
+<td>39-0</td>
+</tr>
+<tr>
+<td>Wanders, fires a little</td>
+<td>19-7</td>
+<td>27-5</td>
+<td>44-3</td>
+</tr>
+<tr>
+<td>Wanders, fires a lot</td>
+<td>10-21</td>
+<td>33-11</td>
+<td>43-5</td>
+</tr>
+</tbody>
+</table></li>
+<li><p>Both menus, with <code>tools/test-menus.mjs</code>: every choice, every game started from the 8K title, and the way back.</p></li>
+<li><p>Forty games on each cartridge, begun at different moments of the title, all start at 0-0.</p></li>
+<li><p>The page, with <code>tools/test-page.mjs</code>: nine mixes of level, word and title match <code>make</code> byte for byte. Opened from disk in Chrome, it took the ROM, saved the right file and played it.</p></li>
+<li><p>Drawn fields, with <code>tools/test-fields.mjs</code>: six fields in two games each. The picture matched the drawing in every square, every frame kept its length, and the computer scored wherever the page says it can find its way. The original fields, read and written back, change nothing.</p></li>
+<li><p>Plain and shaded words on both titles.</p></li>
+<li><p>Mixed games, with <code>tools/test-games.mjs</code>: every mix the page offers, 36 for tanks and 64 for planes, played with a scripted player. No mix gave a frame length the original does not have, and somebody scored in every one. The computer beat the script with every kind of shell except the two that must bounce first, where it lost 10 to 28. This test takes about a quarter of an hour</p></li>
+<li><p>Stella reads the two files as 4K and as F8.</p></li>
+<li><p>The tracked position matched the picture in all 77 places it was compared.</p></li>
+<li><p>The second joystick takes over, and RESET gives it back.</p></li>
+</ul>
+<p>Cartographer's check against a second emulator (Gopher2600) says the two disagree. They also disagree on the untouched ROM, from the same step, because the original uses memory it never clears at power-on. So that check proves nothing either way here.</p>
+<h2 id="known-faults">Known faults</h2>
+<ul>
+<li>On some drawn fields with many dead ends the computer gets stuck. The page works out how often and says so. Of 240 random scribbles, 24 were like that.</li>
+<li>In the bouncing-shell games it plays less well than in the others, at any level.</li>
+<li>In the 4K cartridge, pressing SELECT past game 27 makes the picture jump once. The joystick does not.</li>
+<li>Going between the title and a game in the 8K cartridge makes one or two frames a few lines too long.</li>
+</ul>
+<h2 id="the-word-on-the-title">The word on the title</h2>
+<p><em>Combat</em> is Atari's name, so the title says TANKS unless you ask for another word. Whether the patch gets a repo and a name of its own is still to be decided.</p>
+<h2 id="thanks">Thanks</h2>
+<p>The disassembly of <em>Combat</em> by Harry Dodgson, Nick Bensema and Roger Williams is where the four places and the memory map come from. Nick Bild (2022) and Zach Matley (2003) made computer opponents first. No code of theirs is used.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>opponent/README.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

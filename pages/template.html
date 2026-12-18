@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{plainTitle}} · Twenty-Seven Fields</title>
+<meta name="description" content="{{description}}">
+<meta property="og:title" content="{{plainTitle}} · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>{{title}}</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  {{pdf}}
+</div></header>
+
+<main class="in doc-wrap{{tocClass}}">
+  {{toc}}
+  <article class="doc">
+{{content}}
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>{{from}}</code> in the <a href="{{repo}}">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

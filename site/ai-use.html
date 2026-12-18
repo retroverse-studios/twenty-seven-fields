@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How AI is used to make Twenty-Seven Fields · Twenty-Seven Fields</title>
+<meta name="description" content="Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the work goes on.">
+<meta property="og:title" content="How AI is used to make Twenty-Seven Fields · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>How AI is used to make Twenty-Seven Fields</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>Some people in the Atari 2600 scene would rather not play or support games made with AI. This page is here so they can decide with the facts in front of them. It will be updated as the work goes on.</p>
+<h2 id="what-generative-ai-models-did">What generative AI models did</h2>
+<ul>
+<li><p><strong>Design documents.</strong> Wrote every document in this folder, and proposed many of the ideas in them. One model wrote the concept in <a href="another-model.html"><code>docs/input-other-model.md</code></a>; another criticised it and wrote <a href="ideas.html"><code>docs/ideas.md</code></a>.</p></li>
+<li><p><strong>Research.</strong> Read the published disassembly of <em>Combat</em> and looked for earlier versions with a computer opponent.</p></li>
+<li><p><strong>Code.</strong> Wrote all of the computer opponent in <a href="https://github.com/retroverse-studios/twenty-seven-fields/tree/main/opponent"><code>opponent/</code></a>: the 6507 assembly, the title screens and menus, the Python that works out routes, draws the titles and joins the parts, and the test scripts. Wrote all of the open world's first test cartridge in <a href="https://github.com/retroverse-studios/twenty-seven-fields/tree/main/first-drive"><code>first-drive/</code></a>, with its nine places, and the game that is growing from it in <a href="https://github.com/retroverse-studios/twenty-seven-fields/tree/main/open-world"><code>open-world/</code></a>.</p></li>
+<li><p><strong>Drawn fields.</strong> Wrote the patcher's field editor, the part that works out the computer's routes round a drawn field, and the three fields offered as a start: Pillars, Rooms and Corners. The idea of drawing on a grid follows <a href="https://github.com/retroverse-studios/cartwright">Cartwright</a>, another project here. None of its code is used.</p></li>
+<li><p><strong>Mixed games.</strong> Wrote the part of the patcher that changes the rules of any of the 27 games, and the box there about other people's patches.</p></li>
+<li><p><strong>Tests.</strong> Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.</p></li>
+<li><p><strong>Art.</strong> Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.</p></li>
+<li><p><strong>Web pages.</strong> Wrote the words, design and code of the landing page and the patcher in <a href="https://github.com/retroverse-studios/twenty-seven-fields/tree/main/site"><code>site/</code></a>, and the template that turns this repo's documents (this one, the journal, the design notes) into pages of the site, using the studio's <a href="https://github.com/retroverse-studios/landing-kit">landing kit</a>.</p></li>
+<li><p><strong>Sound.</strong> Wrote the click in the patch's menu and the sound effects in the open world, as code.</p></li>
+</ul>
+<p>There is no manual yet.</p>
+<h2 id="what-i-did">What I did</h2>
+<p>I asked which old cartridges were popular and why, and then whether one of them could be extended into an open world, as <em>Dot &amp; Dash</em> was. I chose <em>Combat</em>. I asked for the base game to be extended, with a computer opponent, and for a story and a world that are the reason to play and not a picture of the console's buttons. <a href="journal.html"><code>JOURNAL.md</code></a> records it as it happened.</p>
+<p>I also asked for the title and menu, the three levels, names for the games, a page that lets people patch their own copy with the parts they want, and a landing page. I later asked for the hack and the open world to be named and shown apart.</p>
+<h2 id="what-ai-did-not-make">What AI did not make</h2>
+<p><em>Combat</em> itself, by Joe Decuir and Larry Wagner at Atari. The commented disassembly by Harry Dodgson, Nick Bensema and Roger Williams. The earlier versions with a computer opponent: <em>Tank AI</em> by Zach Matley (2003) and Nick Bild's <em>Combat AI</em> (2022). No code, art or text from any of them is in this repo. The opponent's program names places in <em>Combat</em>'s memory that the disassembly describes.</p>
+<p>New fields for <em>Combat</em> were done first in hacks listed at AtariAge, above all <em>Combat Redux</em> (Zach Matley, 2004, with fields by the people who entered its contest). Mixing the rules was done first in <em>Combat Plus</em> (Pixellated Ghost, 2003). The models read AtariAge's descriptions of those hacks. They did not open the hacks' files, and no field from them is here. <a href="hack-ideas.html"><code>docs/patcher-ideas.md</code></a> lists them.</p>
+<p>The emulator inside the patcher is 6502.ts, with the packages it uses. Their licences are at the foot of that page.</p>
+<p>The tools: the <a href="https://dasm-assembler.github.io/">dasm</a> assembler, the <a href="https://stella-emu.github.io/">Stella</a> emulator, <a href="https://github.com/6502ts/6502.ts">6502.ts</a> by Christian Speckner, and <a href="https://github.com/JetSetIlly/Gopher2600">Gopher2600</a>. The site's document pages are read from markdown by <a href="https://pandoc.org/">pandoc</a>.</p>
+<h2 id="how-the-work-is-checked">How the work is checked</h2>
+<p>I check the work by playing it. I do not review the code line by line; the automated checks do that job. What I find when I play goes in <a href="journal.html"><code>JOURNAL.md</code></a>.</p>
+<p>The automated checks play all fourteen tank games with a scripted player, work both menus, and count the TV lines of every frame. They also check that the patcher makes the same cartridges as the command-line build, byte for byte, and that no eight bytes in a row of <em>Combat</em> are in the parts it holds. They play the computer on drawn fields and compare the picture with the drawing, square by square. <a href="how-the-hack-works.html"><code>opponent/README.md</code></a> lists them, and the one that could not settle anything.</p>
+<p>Mistakes may remain. If you find one, please <a href="https://github.com/retroverse-studios/twenty-seven-fields/issues">open an issue</a> or send a pull request.</p>
+<h2 id="the-project-history">The project history</h2>
+<p>The folder has been under git since the first day. Commits a model helped with carry a co-author line. Treat the whole project as made with AI help.</p>
+<p>More of this kind of work is at <a href="https://2600.retroverse.studio/">2600.retroverse.studio</a> and <a href="https://worlds.retroverse.studio/">worlds.retroverse.studio</a>, and the way of working is the subject of the book <a href="https://michael-borck.github.io/design-the-game-direct-ai/"><em>Design the Game, Direct the AI</em></a>.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>AI-USE.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

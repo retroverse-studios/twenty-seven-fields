@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal · Twenty-Seven Fields</title>
+<meta name="description" content="What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Michael's words are shortened and tidied; where they are in quotation marks, only…">
+<meta property="og:title" content="Journal · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>Journal</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap has-toc">
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-17-session-1-from-a-list-of-old-games-to-a-world">2026-12-17, session 1: from a list of old games to a world</a></li><li class="l3"><a href="#1-which-old-cartridges-were-popular-and-why">1. Which old cartridges were popular, and why?</a></li><li class="l3"><a href="#2-could-one-of-them-become-an-open-world">2. Could one of them become an open world?</a></li><li class="l3"><a href="#3-the-world-is-the-reason">3. The world is the reason</a></li><li class="l3"><a href="#4-timers-grind-and-the-missing-field">4. Timers, grind and the missing field</a></li><li class="l3"><a href="#5-getting-about-being-hit-and-the-first-build">5. Getting about, being hit, and the first build</a></li><li class="l3"><a href="#6-titles-menus-and-levels">6. Titles, menus and levels</a></li><li class="l3"><a href="#7-the-patcher-and-the-landing-page">7. The patcher and the landing page</a></li><li class="l3"><a href="#8-the-first-drive">8. The first drive</a></li><li class="l3"><a href="#9-something-to-do-with-the-quiet">9. Something to do with the quiet</a></li><li class="l3"><a href="#10-running-for-it-other-peoples-hacks-and-going-public">10. Running for it, other people's hacks, and going public</a></li><li class="l3"><a href="#11-draw-your-own-fields">11. Draw your own fields</a></li><li class="l3"><a href="#12-mix-your-own-games-and-saying-who-was-first">12. Mix your own games, and saying who was first</a></li><li class="l3"><a href="#13-a-place-on-the-shelf">13. A place on the shelf</a></li><li class="l3"><a href="#14-two-names-for-two-things">14. Two names for two things</a></li><li class="l2"><a href="#2026-12-18-session-2">2026-12-18, session 2</a></li><li class="l3"><a href="#15-staying-on-the-site">15. Staying on the site</a></li><li class="l2"><a href="#commits-for-the-making-of">Commits, for the making-of</a></li></ol></nav>
+  <article class="doc">
+<p>What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Michael's words are shortened and tidied; where they are in quotation marks, only spelling and slips are changed. "The model" is the generative AI model in the session. This is the raw material for a <code>MAKING-OF.md</code> later.</p>
+<p>The full record of each session is kept on Michael's machine in <code>journal-raw/</code>, which is not in git.</p>
+<p>Each entry has: <strong>asked</strong>, <strong>came back</strong>, <strong>turned down or changed</strong>, <strong>decided</strong>, <strong>mistakes</strong>, <strong>open</strong>.</p>
+<h2 id="2026-12-17-session-1-from-a-list-of-old-games-to-a-world">2026-12-17, session 1: from a list of old games to a world</h2>
+<h3 id="1-which-old-cartridges-were-popular-and-why">1. Which old cartridges were popular, and why?</h3>
+<p><strong>Asked.</strong> For the best-known Atari 2600 cartridges by copies sold, allowing for the ones that were popular because they came with the console, and by how they play.</p>
+<p><strong>Came back.</strong> A sales table led by <em>Pac-Man</em> and <em>Space Invaders</em>. <em>Combat</em> was not in it. It came in the box from 1977 to 1982 and no count was found.</p>
+<h3 id="2-could-one-of-them-become-an-open-world">2. Could one of them become an open world?</h3>
+<p><strong>Asked.</strong> "I'm looking for an old cart game that was popular, and trying to extend it into an open world, a bit like <em>Dot &amp; Dash</em>." Michael suggested <em>Combat</em>, with a map at the top as in a screenshot of a newer game, and portals to other fights. He raised using the real ROM, with players supplying their own copy, and asked whether being a two-player game ruled it out. He also asked whether his book defines an open world properly.</p>
+<p><strong>Came back.</strong> Yes to <em>Combat</em>. The model argued for a game of our own over wrapping the ROM, because the original has no way out of an arena. It proposed a map of 9 fields by 3, the variations as local rules, a roaming rival, and the name <em>Twenty-Seven Fields</em>. The book's definition holds, with gaps; they are noted in the book's <code>PLAN.md</code>.</p>
+<p><strong>Mistakes.</strong> The model said an earlier computer opponent had been fitted into 2K. It took 4K. Found and corrected in the next exchange, when the project's own page was read.</p>
+<h3 id="3-the-world-is-the-reason">3. The world is the reason</h3>
+<p><strong>Asked.</strong> To look at <em>Last Spur</em> and <em>Long Haul</em>, the first open-world ideas. To extend the base game and not reinvent it, perhaps with the version that has a computer opponent as the arcade game. And the main point: "I don't want the map to turn into a visual of the console buttons. The world is the reason, not an easier way to play the variations." Michael brought a concept from another model and asked for it to be criticised, and for a better idea if there was one.</p>
+<p><strong>Turned down or changed.</strong></p>
+<ul>
+<li>The model's own 9 by 3 map with a variation in each square. It was the menu Michael described.</li>
+<li>Most of the other model's concept: sectors in number order, ranks as locks, four tasks in every sector. See <a href="another-model.html"><code>docs/input-other-model.md</code></a>.</li>
+<li>Wrapping the whole world round the original ROM. The original is now proposed for the arcade game only.</li>
+</ul>
+<p><strong>Came back.</strong> A story taken from <em>Combat</em>'s own odd rule, that a tank that is hit is never destroyed. A fight buys quiet and the quiet is spent in the world. A wreck that should not exist, a twenty-eighth field, and a bell. See <a href="ideas.html"><code>docs/ideas.md</code></a>.</p>
+<p><strong>Decided by Michael.</strong> <em>Combat</em> is the base. The twenty-seven fields stay as an idea. The world comes first. A journal is kept from the first day.</p>
+<p><strong>Open.</strong> Everything in "Open questions" in <code>docs/ideas.md</code>.</p>
+<h3 id="4-timers-grind-and-the-missing-field">4. Timers, grind and the missing field</h3>
+<p><strong>Asked.</strong> Whether every field is still timed, and how you get from one to the next. Michael said it sounded as if every map had to be played, which "could feel like a grind". He checked that the playfields would be our own and that twenty-seven is a homage. For the arcade game he wants a tool people download to patch their own ROM; he considered a web app and turned it down, because it might feel as if it runs on our server. He wants a real story with goals, and suggested the missing field is hidden in the centre and stops the war.</p>
+<p><strong>Turned down or changed.</strong></p>
+<ul>
+<li>A clock on each field. Now one bell for the whole country.</li>
+<li>The model's twenty-eighth field off the edge of the map, where the bell could not be heard. Michael's centre is better: the bell itself stands there, and it can be followed by ear.</li>
+</ul>
+<p><strong>Came back.</strong> About seven fields needed out of twenty-seven, with more clues than the player has to find. Driving off the screen edge in place of portals. Three questions, one after another, in place of ranks. A patching tool that is one page saved to disk.</p>
+<p><strong>Decided by Michael.</strong> Our own playfields. Twenty-seven as homage. No need to play every field. The search for a missing field is the story. A downloaded tool for the arcade patch.</p>
+<p><strong>Open.</strong> Whether the opponent or the world is built first.</p>
+<h3 id="5-getting-about-being-hit-and-the-first-build">5. Getting about, being hit, and the first build</h3>
+<p><strong>Asked.</strong> Whether each room has four exits and no way to jump, since seven fields far apart would be slow to reach, and close together would make it "Seven Fields". Michael suggested a special exit to the map and a cursor to jump, energy that sets how far, shields for finishing a field quickly, and some fear of death. He thought aloud about a helicopter, and about a spacecraft in the missing field as a hint at another game. He said to start on the opponent, supplied his ROM, asked how hard a title screen and a menu of variations would be, and pointed to <em>Cartographer</em> as a tool that might help.</p>
+<p><strong>Came back.</strong> Proposals for all of these in <code>docs/ideas.md</code>, and a first build of the opponent in <code>opponent/</code>, which plays all fourteen tank games.</p>
+<p><strong>How the build went.</strong> The faults, in the order they were found by running it:</p>
+<ol type="1">
+<li>The tank's tracked position ran off. One hardware address was wrong, and it was resetting the tank when it should have moved it.</li>
+<li>A tank knocked through the edge comes back on the other side. The tracking did not allow for it.</li>
+<li>The first route tables sent the tank back and forth between two places: 3,484 of 10,800 test drives arrived. The design was changed to turning points and a check for a clear line.</li>
+<li>With four turning points to a quarter the tank wedged in tight gaps. Six, with wide gaps preferred, got 3,956 of 4,000 test drives home.</li>
+<li>It fired from further away than a shell can fly.</li>
+<li>Some frames ran long and the picture would have rolled. It now checks the time left and thinks less when the original is busy.</li>
+<li>It forgot its route every 4 seconds when it was meant to be every 17.</li>
+<li>It stood still close to a wall corner and fired into it for ever. Now it keeps rolling.</li>
+</ol>
+<p><strong>Open.</strong> How the duel feels to a person. Levels, a title and a menu, which I thought needed 8K (they did not: see 6).</p>
+<h3 id="6-titles-menus-and-levels">6. Titles, menus and levels</h3>
+<p><strong>Asked.</strong> A title with a gradient and an options menu: either a basic one in the 69 bytes left and a better one in a larger cartridge, or "if you can magically" a title and options in 4K. The sprite letters used in his other games for the options. Easy, normal and hard. Then, seeing it fit, whether the games could have names as well as numbers, or whether that was too much.</p>
+<p><strong>Came back.</strong> Both. A 4K cartridge with the name in a gradient, the kind of game under it, the number, the level, and the field below; and an 8K one with a full title, a chase, and the options in words.</p>
+<p><strong>How it fitted.</strong> The routes round the mazes were stored for every part of the arena. Storing them from turning point to turning point took 392 bytes off, and made them better: 4,000 of 4,000 test drives arrive, where 3,956 did. The names needed about 40 bytes more than were left, and those came from going over the code for waste. One byte is free.</p>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>The 4K cartridge started a game by itself at power on. The original clears the byte I was using to tell.</li>
+<li>The first three levels were alike in the open field: 12, 12 and 16 hits. Firing less often did not help, since each shot still hit. Being slow to notice that you have moved did.</li>
+<li>It still fired into a wall corner for ever in one game, at a tank that stood still. It was counting a steered shell as a fresh start each time. Now it moves after a miss.</li>
+<li>Leaving an 8K game scrambled the choices. Each start had left two bytes on the stack.</li>
+</ol>
+<p><strong>His reaction to the 4K one.</strong> "keeping it in 4K is awesome". It gave him the idea of a tool that adds a title screen to any old cartridge, noted in <code>../ideas/title-screens-for-old-cartridges.md</code>.</p>
+<p><strong>Open.</strong> How the levels feel to a person. Which word the public version shows as its name. A page that does the patching without any tools.</p>
+<h3 id="7-the-patcher-and-the-landing-page">7. The patcher and the landing page</h3>
+<p><strong>Asked.</strong> For the page that patches the ROM, where people choose the opponent, the title and the names, save the result, and play it in Stella or on a Harmony cartridge. Michael hoped the patched game could also be played online, "assume we can hide the rom", and if that is not allowed, an animated picture would do, since the open-world game with a tank, a chopper and a plane "will feel more like a homage and not a direct copy". Then a landing page: the vision, <em>Combat</em> as the arcade game, pictures of the patched version, and a coming-soon card for the open world.</p>
+<p><strong>Came back.</strong> One web page that patches and plays the visitor's own file, with nothing sent anywhere. A landing page in the manner of <em>Dot &amp; Dash</em>, dressed as a walking map.</p>
+<p><strong>Turned down or changed.</strong> Playing a hidden ROM online. A browser has to download a game to run it, so it cannot be hidden, and a patched copy is still a copy. The animated picture took its place.</p>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>Recording the animated picture showed the player 1-0 up as soon as an 8K game began. The title's little chase fires a shell across a tank, and the console remembers that they touched. The game read it as a hit. The tests had missed it because they never looked at the score in the first second. One instruction, and a new test that fails on the old build.</li>
+<li>The page's own safety rules stopped the emulator from starting, since it writes some of its code as it runs.</li>
+<li>The check for Atari's bytes in our parts failed on the usual lines for starting a TV frame, which many 2600 programs share. Ours were rewritten, so that the check can stay strict.</li>
+</ol>
+<p><strong>Open.</strong> Whether the patcher keeps its own name and repo, as first planned, or lives on this site. How the levels feel to a person.</p>
+<p><strong>Decided by Michael.</strong> The title says TANKS, "to reduce potential issues". People can type another word. The open world is next.</p>
+<h3 id="8-the-first-drive">8. The first drive</h3>
+<p><strong>Asked.</strong> TANKS on the title, then on to the open world.</p>
+<p><strong>Came back.</strong> A test cartridge before a spec, the way <em>Dot &amp; Dash</em> began. Nine places, five of them fought over, the bell, three shields, the wreck, and two people with a line or two to say.</p>
+<p><strong>Choices made by the model, to be judged by playing.</strong></p>
+<ul>
+<li>Twice the speed where nobody is fighting, so that a quiet field is worth something at once.</li>
+<li>A tank slides along a hedge and does not stick to it.</li>
+<li>Losing all three shields makes the bell come quickly, so nobody waits two minutes.</li>
+<li>Each place can have its own ways out on the left and on the right, though the machine mirrors the rest.</li>
+</ul>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>It was meant to be 4K and came out 428 bytes over. It is 8K, and the second half is nearly empty.</li>
+<li>The rival could turn one way only, so it stood still in most fields.</li>
+<li>Then it was too good: 109 hits to 1 against a player who wanders. Now it looks for you only now and then, and waits a moment after it hits you.</li>
+</ol>
+<p><strong>After the first play.</strong> Michael: "looking good so far". He had not seen every place yet. He found blocks in the wall at the top left and right in a different shade, drove the tank into one, and wondered if that was the way to the map.</p>
+<ul>
+<li>It was a fault. The machine holds one colour for walls on a line, so the hedge beside a red barn turned red too. The colour now changes twice on every line and the hedge keeps its own. The barns moved in a little to leave time for it.</li>
+<li>A tank could go two dots into a wall. Now one.</li>
+<li>The map he was looking for did not exist. It does now, on the button, in quiet places only.</li>
+</ul>
+<p>He also had the idea of treating <em>Berzerk</em> the same way. It is in <code>../ideas/berzerk-open-world.md</code>, for another session.</p>
+<p><strong>Open.</strong> The four questions in <code>first-drive/README.md</code>.</p>
+<h3 id="9-something-to-do-with-the-quiet">9. Something to do with the quiet</h3>
+<p><strong>Asked.</strong> To continue. Michael had updated the book in another session from the four gaps noted on the first day.</p>
+<p><strong>Came back.</strong> The first errand. A mender in the town needs a lift to the ford, across a field that is fought over. He gets out if you are hit. The bridge he mends opens a way that was not there, and the bell does not close it. The question of whether a fight is worth having could not be answered before, because there was nothing to do with the quiet it bought.</p>
+<p><strong>Changed.</strong> The cartridge is now 32K with extra memory, like <em>Dot &amp; Dash</em>. The first drive had 51 bytes left where it mattered. There is now room for every field, and places can change while you play.</p>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>The bridge never opened. The check for it was skipped whenever somebody else was in the place, and the ferryman always is.</li>
+<li>Holding RESET made the picture a few lines too long.</li>
+</ol>
+<p><strong>Open.</strong> Is winning a field worth it, now that there is a reason to? The helicopter is next if so.</p>
+<h3 id="10-running-for-it-other-peoples-hacks-and-going-public">10. Running for it, other people's hacks, and going public</h3>
+<p><strong>Asked.</strong> Michael's answer on the errand was to run for it. Then: do not go too hard, running needs to be a valid strategy in some places. He also asked whether the patcher could offer other people's <em>Combat</em> hacks, with acknowledgement. Then, worried about losing the history, he asked for the project to go on GitHub with the landing page and the patcher live.</p>
+<p><strong>Came back.</strong> A measurement, <code>open-world/tools/runs.mjs</code>: a scripted driver crosses each field with the mender, running or winning first. In the version he had played, running through North Field by the left gap worked every time, in about two seconds. The first attempt at a fix went too far and running never worked anywhere, which is what his second message warned about. The second attempt gives each field's rival its own alertness and lets the mender hang on through one hit. Running with him then worked 7 times in 10 through Mill Field, 1 in 10 through North Field and never through Cross Field. In North Field the script mostly ran out of time, so that figure says little yet. The tuning is not finished.</p>
+<p><strong>The hacks.</strong> <a href="hack-ideas.html"><code>docs/patcher-ideas.md</code></a> lists them. The pages read give no permission to reuse the work, so nothing goes in without asking its author. The suggestion is to let people draw their own fields first.</p>
+<p><strong>Published.</strong> The repo and <a href="https://twenty-seven-fields.retroverse.studio/">the site</a>, on 2026-12-17. No ROM is in the history.</p>
+<h3 id="11-draw-your-own-fields">11. Draw your own fields</h3>
+<p><strong>Asked.</strong> The same licences as <em>Dot &amp; Dash</em>. Yes to drawing your own fields, taking ideas from Cartwright. Could we make the other hackers' ideas ourselves and credit them, or is that too messy, when nobody will believe an AI did it without looking at their ROMs? Is drawing only for tanks, or for the planes too? Then, while that was being built: plain colours for the title as well as the shaded ones, "let the user decide".</p>
+<p><strong>Came back.</strong> Fields you draw on the page's television. An earlier note said this would need the 8K cartridge. It does not: a drawing replaces the original's own bytes. Tanks get two whole mazes. Planes get one small cloud shape, because that is all the original keeps. Twelve plain colours, on both titles.</p>
+<p><strong>On the hacks.</strong> Use the ideas and say whose they were. Leave their code and drawings alone, and do not open their files. See <a href="hack-ideas.html"><code>docs/patcher-ideas.md</code></a>.</p>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>The computer got lost on fields with gaps three squares wide, the width the page tells people to leave. It only considered turning points with room to spare. It now looks again at the tight ones.</li>
+<li>Two of the faults found by the tests were in the tests: one measured the field a row too low, and one drew in the wrong place after the page had scrolled.</li>
+</ol>
+<h3 id="12-mix-your-own-games-and-saying-who-was-first">12. Mix your own games, and saying who was first</h3>
+<p><strong>Asked.</strong> Yes to mixing your own games. Also a box that shows the ideas we considered and left out, and why, so people can see some research was done. Then a correction: the credits were at the foot of the page, "too far away" from the buttons. They should be where the patching happens.</p>
+<p><strong>Came back.</strong> Any of the 27 games can have its rules changed, or the whole list shuffled. The original keeps each game in one byte, with room for mixes it never used. The box is now straight under Play and Save, in three parts: in the patcher, left out, not yet.</p>
+<p><strong>What went wrong.</strong> Choosing a game from the list changed game 1 instead. The page redrew the list before it read the choice. Trying it in a browser found it.</p>
+<h3 id="13-a-place-on-the-shelf">13. A place on the shelf</h3>
+<p><strong>Asked.</strong> A card on the studio's 2600 page and a line on the main site. Should there be a row for open worlds, or one for patched cartridges, or do the patchers belong with the tools? Then a coming-soon card for the open world. Later: does the open world say that it is inspired by <em>Combat</em> and carries on from it?</p>
+<p><strong>Came back.</strong> No row for open worlds yet, as only two could be played, but a button that finds them. A row called "Bring your own cartridge" for the patches, since somebody who wants to play <em>Combat</em> against the computer is there to play. The open world's card has a frame from the test cartridge. On the last question, the game's page named <em>Combat</em> but the card only said "the tank duel", so the card, the page and the open world's README now say it outright.</p>
+<p><strong>Grown from this.</strong> The note about titles for any old cartridge became <a href="https://title-cart.retroverse.studio/">Title Cart</a>, a project of its own.</p>
+<h3 id="14-two-names-for-two-things">14. Two names for two things</h3>
+<p><strong>Asked.</strong> The hack and the open world shared one name, and that was confusing. Michael's suggestion was to call the hack what its title screen says. He also told the story of where all this came from, in his words: "I wrote Dot and Dash, and the prototype became the arcade version, and I then thought, umm... are there any popular old 4K carts that could seed an open world game, so I chose <em>Combat</em> (came with almost every console) and <em>Berzerk</em> (cause it was actually an arcade game)."</p>
+<p><strong>Came back.</strong> The hack is now <strong>Tanks: a Combat hack</strong> everywhere it is listed, and the links go straight to its page. <strong>Twenty-Seven Fields</strong> means the open world and nothing else. The landing page used to show the two as halves of one thing. It now starts with the open world, shows frames from the test cartridge, and tells the story above under "Where it started", with the hack beside it. The long description of the hack came off the landing page, since its own page already says it.</p>
+<h2 id="2026-12-18-session-2">2026-12-18, session 2</h2>
+<h3 id="15-staying-on-the-site">15. Staying on the site</h3>
+<p><strong>Asked.</strong> Do any of the site's links open markdown on GitHub? Michael would rather a reader stayed in the game's world: manuals, stories and other material shown as pages of the site, with a PDF to download where it makes sense. He had seen the same thing in <em>Last Spur</em>. Should this be audited project by project, and does it call for a standard way of building landing pages, in a repo of its own or in the Atari lab kit?</p>
+<p><strong>Came back.</strong> Two links did it here, to <code>AI-USE.md</code> and this journal, and 34 of the studio's projects had at least one. The model suggested one small tool shared by all of them, in a repo of its own, since many of the sites are not for Atari games: the <a href="https://github.com/retroverse-studios/landing-kit">landing kit</a>. It turns a project's markdown into pages in the site's own look, adds a PDF for things worth keeping, and checks that no page sends a reader to the project's markdown on GitHub. Twenty-Seven Fields went first because it is small, and <em>Last Spur</em> goes next because it is the hardest.</p>
+<p><strong>Decided.</strong> Yes to the kit, and to this project first. The AI statement, this journal, the design notes, the notes on the hack and the first drive are now pages of the site. None of them has a PDF: there is no manual or story yet. The landing page's styles moved into <code>site/style.css</code>, which the new pages share.</p>
+<h2 id="commits-for-the-making-of">Commits, for the making-of</h2>
+<table>
+<thead>
+<tr>
+<th>Commit</th>
+<th>Sessions</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>c8c4463</code></td>
+<td>1 to 3</td>
+<td>The concept, the journal and the AI statement</td>
+</tr>
+<tr>
+<td><code>0048be2</code></td>
+<td>4</td>
+<td>One bell, the field in the centre, no need to play them all</td>
+</tr>
+<tr>
+<td><code>aa383e1</code></td>
+<td>5</td>
+<td>First build of the opponent</td>
+</tr>
+<tr>
+<td><code>5925272</code></td>
+<td>6</td>
+<td>Titles, menus, names and levels</td>
+</tr>
+<tr>
+<td><code>9369017</code></td>
+<td>7</td>
+<td>The patcher, the landing page, and the free point fixed</td>
+</tr>
+<tr>
+<td><code>784d15b</code></td>
+<td>8</td>
+<td>TANKS on the title</td>
+</tr>
+<tr>
+<td><code>d3db049</code></td>
+<td>8</td>
+<td>The first drive</td>
+</tr>
+<tr>
+<td><code>6756b0d</code></td>
+<td>8</td>
+<td>Hedges that keep their colour, and the map</td>
+</tr>
+<tr>
+<td><code>1a9af9e</code></td>
+<td>9</td>
+<td>The 32K cartridge, the mender and the bridge</td>
+</tr>
+<tr>
+<td><code>eb64973</code></td>
+<td>10</td>
+<td>The repo and the site go public</td>
+</tr>
+<tr>
+<td><code>c931f1b</code></td>
+<td>10</td>
+<td>Field tuning, part way: each rival has its own alertness, and the mender hangs on through one hit</td>
+</tr>
+<tr>
+<td><code>8adb026</code></td>
+<td>11</td>
+<td>Drawn fields, plain title colours and the licences</td>
+</tr>
+<tr>
+<td><code>acc5614</code></td>
+<td>12</td>
+<td>Mixed games, and the box about other people's patches</td>
+</tr>
+<tr>
+<td><code>08e471a</code></td>
+<td>13</td>
+<td>The open world says what it is inspired by</td>
+</tr>
+<tr>
+<td><code>0e0f3a5</code></td>
+<td>14</td>
+<td>Two names for two things, and a landing page about the open world</td>
+</tr>
+<tr>
+<td>the next one</td>
+<td>15</td>
+<td>The documents become pages of the site</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>JOURNAL.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

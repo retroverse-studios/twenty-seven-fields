@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ideas for the patcher · Twenty-Seven Fields</title>
+<meta name="description" content="Michael's question, 2026-12-17: other people have changed Combat over the years. Could the patch page offer their changes as options too, with acknowledgement? Drawing your own fields and mixing…">
+<meta property="og:title" content="Ideas for the patcher · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>Ideas for the patcher</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>Michael's question, 2026-12-17: other people have changed <em>Combat</em> over the years. Could the patch page offer their changes as options too, with acknowledgement? Drawing your own fields and mixing your own games are done. The patcher has a box under its buttons that says what was looked at, what was used and what was left out.</p>
+<h2 id="what-exists">What exists</h2>
+<p>From AtariAge's hack pages, read on 2026-12-17.</p>
+<table>
+<thead>
+<tr>
+<th>Hack</th>
+<th>By</th>
+<th>Year</th>
+<th>What it changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Combat Redux</td>
+<td>Zach Matley</td>
+<td>2004</td>
+<td>28 new playfields, chosen in a public contest. Each has a named designer</td>
+</tr>
+<tr>
+<td>Combat Plus</td>
+<td>Pixellated Ghost</td>
+<td>2003</td>
+<td>35 games, with mixes of the rules such as shells that both steer and bounce</td>
+</tr>
+<tr>
+<td>Red vs. Blue 2600 Wars</td>
+<td>mojofltr</td>
+<td>2004</td>
+<td>Finer mazes and smaller tanks, with an early version of the Combat AI code</td>
+</tr>
+<tr>
+<td>Holiday Combat</td>
+<td>Zach Matley</td>
+<td>2003</td>
+<td>Three seasonal screens for the plane games</td>
+</tr>
+<tr>
+<td>Combat Rock</td>
+<td>Paul Slocum</td>
+<td>2002</td>
+<td>Plays "Rock the Casbah"</td>
+</tr>
+<tr>
+<td>Ace</td>
+<td>Manuel Rotschkar</td>
+<td>2003</td>
+<td>An older arcade game, built from <em>Combat</em>'s source, for driving controllers</td>
+</tr>
+<tr>
+<td>Crazy Combat</td>
+<td>Krytol</td>
+<td>not checked</td>
+<td>Listed, page not read</td>
+</tr>
+</tbody>
+</table>
+<p>There is also an <em>All Terrain Combat</em> thread on the forum, which could not be read. The list may not be complete.</p>
+<h2 id="what-stands-in-the-way">What stands in the way</h2>
+<ul>
+<li><strong>Permission.</strong> None of the pages read says others may reuse the work. Credit is not permission, so we ask first. Redux also has the playfield designers to ask.</li>
+<li><strong>They are offered as whole ROMs.</strong> Those files contain Atari's program, so the page cannot carry them. It would need only the author's own part.</li>
+<li><strong>They may not combine.</strong> Each changes the program in its own places, and ours has one byte left in the 4K cartridge. Two changes to the same spot cannot both go in. Most would need the 8K cartridge.</li>
+<li><strong>Combat Rock</strong> uses a published song, which needs the songwriters' permission as well. Leave it out.</li>
+</ul>
+<h2 id="the-line-we-keep-to">The line we keep to</h2>
+<p>An idea is free to use: new mazes, mixed rules, more games. We say who did it first. Someone's own work is not free to use: their code, their drawings of the fields, their sound. That holds even if their file has Atari's program in it and they had no permission for that either.</p>
+<p>So we work only from the public descriptions and do not open the hacks' files. Then there is no question of where ours came from, and this repo shows how each part was made.</p>
+<h2 id="what-could-be-done">What could be done</h2>
+<ol type="1">
+<li><strong>Draw your own fields. Done, 2026-12-17.</strong> Two mazes and the clouds, drawn on the page's television. A drawing takes the place of the original's own bytes, so it fits the 4K cartridge as well as the 8K one. The computer's routes are worked out again in the page.</li>
+<li><strong>Mix your own game. Done, 2026-12-17.</strong> Choose the machines, the field, the shells, whether tanks can be seen, and how many planes a side. <em>Combat</em> keeps each game's rules in one byte, so this takes no room. It allows mixes the original never used, such as shells that steer and bounce. Combat Plus did this first, and is credited for the idea. The list stays at 27.</li>
+<li><strong>Combat Redux's fields, if Zach Matley and the designers agree.</strong> They would be drawings with a name beside each. Ask first.</li>
+<li><strong>A list of the others</strong>, with links to their own pages.</li>
+</ol>
+<p>Leave out Combat Rock's song, and the hacks that are whole other games.</p>
+<h2 id="what-can-be-drawn">What can be drawn</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Games</th>
+<th>How much</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maze 1</td>
+<td>4, 5, 7</td>
+<td>A quarter of the field, which the console mirrors. The edge, the strip beside it and the starting places are fixed</td>
+</tr>
+<tr>
+<td>Maze 2</td>
+<td>2, 3, 6, 9, 11, 12, 14</td>
+<td>The same</td>
+</tr>
+<tr>
+<td>Open field</td>
+<td>1, 8, 10, 13</td>
+<td>Not offered. It shares its bytes with the clouds, and the computer drives straight at you there</td>
+</tr>
+<tr>
+<td>Clouds</td>
+<td>15, 16, 17, 21, 22, 25</td>
+<td>One shape, eight squares by three, used eight times over</td>
+</tr>
+<tr>
+<td>Clear sky</td>
+<td>18, 19, 20, 23, 24, 26, 27</td>
+<td>Nothing to draw</td>
+</tr>
+</tbody>
+</table>
+<p>A whole sky to draw on would need new code in the 8K cartridge.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>docs/patcher-ideas.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

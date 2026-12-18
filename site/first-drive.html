@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The first drive · Twenty-Seven Fields</title>
+<meta name="description" content="A small test cartridge, made before there is a spec, to answer questions that only playing can answer. Nine places, three by three, with our own fields. It uses nothing from Combat.">
+<meta property="og:title" content="The first drive · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>The first drive</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>A small test cartridge, made before there is a spec, to answer questions that only playing can answer. Nine places, three by three, with our own fields. It uses nothing from <em>Combat</em>.</p>
+<p><img src="assets/pages/docs-img-first-drive.png" alt="The wreck, a duel in South Field, the town, and the map" /></p>
+<h2 id="play">Play</h2>
+<pre><code>make run     play it in Stella
+make check   drive it with no window</code></pre>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>In Stella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn left and right, drive, back up</td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td>Fire, when the rival is there. Open and close the map, when it is not</td>
+<td>Space</td>
+</tr>
+<tr>
+<td>Start again (RESET)</td>
+<td>F2 (Fn+F2 on a Mac laptop)</td>
+</tr>
+</tbody>
+</table>
+<p>There is no title. You start at the depot. Drive out through a gap in the hedge and you are in the next place.</p>
+<ul>
+<li><strong>Five fields</strong> are fought over. Hit the rival three times and it pulls back. The field is then quiet until the bell.</li>
+<li><strong>In quiet places</strong> the tank goes twice as fast.</li>
+<li><strong>The bell</strong> rings every two minutes. The yellow bar at the top shows how long is left. Then every field is fought over again, and your shields are back. It is louder nearer the middle.</li>
+<li><strong>Three shields</strong>, the white blocks. Lose them all and you wait for the bell, which comes quickly, and wake at the depot.</li>
+<li><strong>The map</strong> opens with the button in any quiet place. Grey is somewhere you have not been, red is fought over, green is quiet, and the white block is you. The bell keeps coming while it is up.</li>
+<li><strong>The marsh</strong> has mist. You see the rival there only when it fires or is hit.</li>
+<li><strong>Stop beside</strong> the wreck, or a person, and read the line under the picture.</li>
+</ul>
+<pre><code>MILL FIELD ---- THE FORD ----- NORTH FIELD
+    |                               |
+THE FARM ------ CROSS FIELD --- THE TOWN
+    |               |               |
+THE DEPOT ----- SOUTH FIELD     THE MARSH</code></pre>
+<h2 id="what-to-look-for">What to look for</h2>
+<ol type="1">
+<li>Does driving from place to place feel good? Are the two speeds right?</li>
+<li>Is a fight worth having, when the field comes back at the bell?</li>
+<li>Is two minutes between bells too long, or too short?</li>
+<li>Is the rival too hard, or too easy?</li>
+</ol>
+<p>Each is one number near the top of <code>src/drive.asm</code>, or in <code>tools/country.py</code>, and is a first guess.</p>
+<h2 id="what-has-been-checked">What has been checked</h2>
+<p>By <code>tools/check.mjs</code>, in an emulator with no window:</p>
+<ul>
+<li>Every way between two places, driven in both directions.</li>
+<li>Three hits send the rival away, the bell brings it back, and losing the last shield ends at the depot.</li>
+<li>Every frame is 262 lines, with the map up or not.</li>
+<li>The map opens and closes in a quiet place, and the button fires where there is a rival.</li>
+<li>A tank goes no more than one dot into the outer hedge.</li>
+<li>Seven and a half minutes against two scripted players. One wanders and fires at random: the rival hit it 68 times and was hit 13. The other turns to face the rival, half a second late, and fires: 55 and 119.</li>
+</ul>
+<h2 id="what-it-does-not-have">What it does not have</h2>
+<p>A title, the helicopter or the plane, jumping between depots, a story beyond two lines at the wreck, or a second player. The rival's way round hedges is simpler than the one in <code>../opponent</code>: it feels its way along, and sometimes takes a while.</p>
+<p>It is an 8K cartridge with no extra memory. The half with the words is mostly empty.</p>
+<h2 id="how-the-places-are-made">How the places are made</h2>
+<p><code>tools/country.py</code> lists the blocks of each place. The machine mirrors the left half to make the right, but the last four blocks on each side are drawn apart, so a place can have a way out on one side only. Each row of a place has one colour for its blocks, and the edges keep the hedge's colour; a coloured block has to stand eight blocks in from the side to leave time for the change. The tool drives a pretend tank everywhere, and stops if it cannot reach all nine.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>first-drive/README.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

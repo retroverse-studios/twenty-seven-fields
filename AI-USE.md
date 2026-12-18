@@ -11,7 +11,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Mixed games.** Wrote the part of the patcher that changes the rules of any of the 27 games, and the box there about other people's patches.
 - **Tests.** Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.
 - **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.
-- **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/).
+- **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/), and the template that turns this repo's documents (this one, the journal, the design notes) into pages of the site, using the studio's [landing kit](https://github.com/retroverse-studios/landing-kit).
 
 - **Sound.** Wrote the click in the patch's menu and the sound effects in the open world, as code.
 
@@ -31,7 +31,7 @@ New fields for *Combat* were done first in hacks listed at AtariAge, above all *
 
 The emulator inside the patcher is 6502.ts, with the packages it uses. Their licences are at the foot of that page.
 
-The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella](https://stella-emu.github.io/) emulator, [6502.ts](https://github.com/6502ts/6502.ts) by Christian Speckner, and [Gopher2600](https://github.com/JetSetIlly/Gopher2600).
+The tools: the [dasm](https://dasm-assembler.github.io/) assembler, the [Stella](https://stella-emu.github.io/) emulator, [6502.ts](https://github.com/6502ts/6502.ts) by Christian Speckner, and [Gopher2600](https://github.com/JetSetIlly/Gopher2600). The site's document pages are read from markdown by [pandoc](https://pandoc.org/).
 
 ## How the work is checked
 

@@ -18,7 +18,8 @@ There are two things here, and they are separate. **Twenty-Seven Fields** is the
 | [`open-world/README.md`](open-world/README.md) | The open-world game, as far as it goes |
 | [`first-drive/README.md`](first-drive/README.md) | The open world's first test cartridge: driving from place to place, the rival and the bell |
 | [`opponent/README.md`](opponent/README.md) | The computer opponent: how to build it, how it works, what has been checked |
-| [`site/`](site/) | The landing page, and the patcher, which is built from [`opponent/page/`](opponent/page/) |
+| [`site/`](site/) | The landing page; the patcher, which is built from [`opponent/page/`](opponent/page/); and pages made from this repo's documents |
+| [`pages/`](pages/) | Which documents become pages, and their template. `node ../landing-kit/pages.mjs` remakes them from the [landing kit](https://github.com/retroverse-studios/landing-kit) |
 | [`docs/patcher-ideas.md`](docs/patcher-ideas.md) | What other people have done to *Combat*, and what the patcher could offer next |
 | [`docs/input-other-model.md`](docs/input-other-model.md) | A concept another generative AI model wrote, and what was kept and dropped from it |
 | [`JOURNAL.md`](JOURNAL.md) | What was asked, suggested, turned down and decided, session by session |

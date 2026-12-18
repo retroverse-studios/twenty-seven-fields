@@ -1,0 +1,36 @@
+{
+  "repo": "https://github.com/retroverse-studios/twenty-seven-fields",
+  "pages": [
+    {
+      "from": "AI-USE.md",
+      "to": "ai-use.html"
+    },
+    {
+      "from": "JOURNAL.md",
+      "to": "journal.html",
+      "toc": 3
+    },
+    {
+      "from": "docs/ideas.md",
+      "to": "ideas.html",
+      "toc": 2
+    },
+    {
+      "from": "docs/patcher-ideas.md",
+      "to": "hack-ideas.html"
+    },
+    {
+      "from": "docs/input-other-model.md",
+      "to": "another-model.html"
+    },
+    {
+      "from": "opponent/README.md",
+      "to": "how-the-hack-works.html",
+      "toc": 2
+    },
+    {
+      "from": "first-drive/README.md",
+      "to": "first-drive.html"
+    }
+  ]
+}
