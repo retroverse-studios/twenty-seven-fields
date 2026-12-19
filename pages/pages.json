@@ -31,6 +31,7 @@
     {
       "from": "first-drive/README.md",
       "to": "first-drive.html"
-    }
+    },
+    { "from": "LYRICS.md", "to": "lyrics.html" }
   ]
 }

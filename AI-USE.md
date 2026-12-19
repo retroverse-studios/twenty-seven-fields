@@ -23,6 +23,10 @@ I asked which old cartridges were popular and why, and then whether one of them 
 
 I also asked for the title and menu, the three levels, names for the games, a page that lets people patch their own copy with the parts they want, and a landing page. I later asked for the hack and the open world to be named and shown apart.
 
+## The song
+
+*When the Bell Rings*, the song on the game's page, is not in the cartridge. Generative AI models wrote its words, from the landing page, and made its music and singing. Michael Borck picked it by ear from three takes. [How the song was made](https://third-voice.retroverse.studio/making-of.html) is told in the Third Voice project, which keeps a song for each game.
+
 ## What AI did not make
 
 *Combat* itself, by Joe Decuir and Larry Wagner at Atari. The commented disassembly by Harry Dodgson, Nick Bensema and Roger Williams. The earlier versions with a computer opponent: *Tank AI* by Zach Matley (2003) and Nick Bild's *Combat AI* (2022). No code, art or text from any of them is in this repo. The opponent's program names places in *Combat*'s memory that the disassembly describes.
