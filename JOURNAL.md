@@ -228,3 +228,7 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `08e471a` | 13 | The open world says what it is inspired by |
 | `0e0f3a5` | 14 | Two names for two things, and a landing page about the open world |
 | the next one | 15 | The documents become pages of the site |
+
+## 2026-12-24: the test cartridge goes public
+
+Michael said the open world's test cartridge is in a good enough state to share, and asked for it on the shelf in Switchbox. The page now links to it there and has the file to download. The file is `site/twenty-seven-fields.bin`, a copy of what `open-world/` builds.

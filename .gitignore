@@ -8,6 +8,8 @@ journal-raw/
 # other people's ROMs never go in this repo
 *.bin
 *.a26
+# our own, for the page and for Switchbox
+!site/twenty-seven-fields.bin
 
 # build output
 build/
