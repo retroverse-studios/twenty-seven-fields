@@ -10,9 +10,10 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Drawn fields.** Wrote the patcher's field editor, the part that works out the computer's routes round a drawn field, and the three fields offered as a start: Pillars, Rooms and Corners. The idea of drawing on a grid follows [Cartwright](https://github.com/retroverse-studios/cartwright), another project here. None of its code is used.
 - **Mixed games.** Wrote the part of the patcher that changes the rules of any of the 27 games, and the box there about other people's patches.
 - **Tests.** Ran each build in an emulator with no window, with a scripted player, and traced and fixed the faults that showed up.
-- **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. No image model has been used.
+- **Art.** Drew the title screen's letters, the small tank, biplane and jet, and the colours, as code. Also by code, the country and the three machines on the landing page. An image model painted the pictures in the trailer, and nothing else here.
 - **Web pages.** Wrote the words, design and code of the landing page and the patcher in [`site/`](site/), and the template that turns this repo's documents (this one, the journal, the design notes) into pages of the site, using the studio's [landing kit](https://github.com/retroverse-studios/landing-kit).
 
+- **Trailer.** Wrote the script, planned how the test cartridge is played in it, painted its three pictures with an image model, and made the music and the voice, with [Trailerwright](https://trailerwright.retroverse.studio/). The game footage is the cartridge running in an emulator.
 - **Sound.** Wrote the click in the patch's menu and the sound effects in the open world, as code.
 
 There is no manual yet.

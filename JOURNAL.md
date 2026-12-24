@@ -232,3 +232,5 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 ## 2026-12-24: the test cartridge goes public
 
 Michael said the open world's test cartridge is in a good enough state to share, and asked for it on the shelf in Switchbox. The page now links to it there and has the file to download. The file is `site/twenty-seven-fields.bin`, a copy of what `open-world/` builds.
+
+**A trailer.** Michael asked for one while the game is still in development, to be updated later if needed. It is filmed from the test cartridge, and the last card says the game is still being built. He watched it, said it looked good, and asked for it on the home page.

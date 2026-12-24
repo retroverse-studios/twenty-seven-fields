@@ -13,6 +13,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="trailer/player.css">
+<script src="trailer/player.js" defer></script>
 </head>
 <body>
 <div class="bar"><div class="in">
@@ -20,11 +22,12 @@
   <nav aria-label="On this page"><a href="#world">The country</a><a href="#sofar">So far</a><a href="#start">Where it started</a><a href="#made">How it is made</a></nav>
 </div></div>
 
-<header class="land" id="top"><div class="in"><div class="sign">
+<header class="land" id="top" data-trailer-stage><div class="in"><div class="sign">
   <p class="state soon">Coming soon</p>
   <h1>Twenty-Seven Fields</h1>
   <p class="lede">An open world for the Atari 2600, inspired by <em>Combat</em>. A country you can cross by tank, helicopter and plane, where the war starts again every time the bell rings.</p>
-  <div class="go"><a class="btn main" href="#world">See the country</a><a class="btn" href="#start">Where it started</a>
+  <div class="go"><a class="btn main" href="#world">See the country</a>
+<!-- trailer --><a class="btn" data-poster="trailer/twenty-seven-fields.jpg" data-trailer data-captions="trailer/twenty-seven-fields.vtt" href="trailer/twenty-seven-fields.mp4" aria-label="Watch the Twenty-Seven Fields trailer, 52 seconds">Watch the trailer <span class="rv-time">0:52</span></a><!-- /trailer --><a class="btn" href="#start">Where it started</a>
   <!-- third-voice:cta --><a class="btn" href="#song">Listen to the song</a><!-- /third-voice:cta -->
 </div>
 </div></div></header>
