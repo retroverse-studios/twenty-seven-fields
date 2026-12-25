@@ -26,7 +26,7 @@
 </div></header>
 
 <main class="in doc-wrap has-toc">
-  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-17-session-1-from-a-list-of-old-games-to-a-world">2026-12-17, session 1: from a list of old games to a world</a></li><li class="l3"><a href="#1-which-old-cartridges-were-popular-and-why">1. Which old cartridges were popular, and why?</a></li><li class="l3"><a href="#2-could-one-of-them-become-an-open-world">2. Could one of them become an open world?</a></li><li class="l3"><a href="#3-the-world-is-the-reason">3. The world is the reason</a></li><li class="l3"><a href="#4-timers-grind-and-the-missing-field">4. Timers, grind and the missing field</a></li><li class="l3"><a href="#5-getting-about-being-hit-and-the-first-build">5. Getting about, being hit, and the first build</a></li><li class="l3"><a href="#6-titles-menus-and-levels">6. Titles, menus and levels</a></li><li class="l3"><a href="#7-the-patcher-and-the-landing-page">7. The patcher and the landing page</a></li><li class="l3"><a href="#8-the-first-drive">8. The first drive</a></li><li class="l3"><a href="#9-something-to-do-with-the-quiet">9. Something to do with the quiet</a></li><li class="l3"><a href="#10-running-for-it-other-peoples-hacks-and-going-public">10. Running for it, other people's hacks, and going public</a></li><li class="l3"><a href="#11-draw-your-own-fields">11. Draw your own fields</a></li><li class="l3"><a href="#12-mix-your-own-games-and-saying-who-was-first">12. Mix your own games, and saying who was first</a></li><li class="l3"><a href="#13-a-place-on-the-shelf">13. A place on the shelf</a></li><li class="l3"><a href="#14-two-names-for-two-things">14. Two names for two things</a></li><li class="l2"><a href="#2026-12-18-session-2">2026-12-18, session 2</a></li><li class="l3"><a href="#15-staying-on-the-site">15. Staying on the site</a></li><li class="l2"><a href="#commits-for-the-making-of">Commits, for the making-of</a></li><li class="l2"><a href="#2026-12-24-the-test-cartridge-goes-public">2026-12-24: the test cartridge goes public</a></li></ol></nav>
+  <nav class="toc" aria-label="Contents"><ol><li class="l2"><a href="#2026-12-17-session-1-from-a-list-of-old-games-to-a-world">2026-12-17, session 1: from a list of old games to a world</a></li><li class="l3"><a href="#1-which-old-cartridges-were-popular-and-why">1. Which old cartridges were popular, and why?</a></li><li class="l3"><a href="#2-could-one-of-them-become-an-open-world">2. Could one of them become an open world?</a></li><li class="l3"><a href="#3-the-world-is-the-reason">3. The world is the reason</a></li><li class="l3"><a href="#4-timers-grind-and-the-missing-field">4. Timers, grind and the missing field</a></li><li class="l3"><a href="#5-getting-about-being-hit-and-the-first-build">5. Getting about, being hit, and the first build</a></li><li class="l3"><a href="#6-titles-menus-and-levels">6. Titles, menus and levels</a></li><li class="l3"><a href="#7-the-patcher-and-the-landing-page">7. The patcher and the landing page</a></li><li class="l3"><a href="#8-the-first-drive">8. The first drive</a></li><li class="l3"><a href="#9-something-to-do-with-the-quiet">9. Something to do with the quiet</a></li><li class="l3"><a href="#10-running-for-it-other-peoples-hacks-and-going-public">10. Running for it, other people's hacks, and going public</a></li><li class="l3"><a href="#11-draw-your-own-fields">11. Draw your own fields</a></li><li class="l3"><a href="#12-mix-your-own-games-and-saying-who-was-first">12. Mix your own games, and saying who was first</a></li><li class="l3"><a href="#13-a-place-on-the-shelf">13. A place on the shelf</a></li><li class="l3"><a href="#14-two-names-for-two-things">14. Two names for two things</a></li><li class="l2"><a href="#2026-12-18-session-2">2026-12-18, session 2</a></li><li class="l3"><a href="#15-staying-on-the-site">15. Staying on the site</a></li><li class="l2"><a href="#commits-for-the-making-of">Commits, for the making-of</a></li><li class="l2"><a href="#2026-12-24-the-test-cartridge-goes-public">2026-12-24: the test cartridge goes public</a></li><li class="l2"><a href="#2026-12-25-session-3">2026-12-25, session 3</a></li><li class="l3"><a href="#16-north-field-becomes-a-gamble">16. North Field becomes a gamble</a></li></ol></nav>
   <article class="doc">
 <p>What was asked, what came back, what was turned down and why, in the order it happened. Newest at the bottom. Michael's words are shortened and tidied; where they are in quotation marks, only spelling and slips are changed. "The model" is the generative AI model in the session. This is the raw material for a <code>MAKING-OF.md</code> later.</p>
 <p>The full record of each session is kept on Michael's machine in <code>journal-raw/</code>, which is not in git.</p>
@@ -137,6 +137,7 @@
 <h3 id="10-running-for-it-other-peoples-hacks-and-going-public">10. Running for it, other people's hacks, and going public</h3>
 <p><strong>Asked.</strong> Michael's answer on the errand was to run for it. Then: do not go too hard, running needs to be a valid strategy in some places. He also asked whether the patcher could offer other people's <em>Combat</em> hacks, with acknowledgement. Then, worried about losing the history, he asked for the project to go on GitHub with the landing page and the patcher live.</p>
 <p><strong>Came back.</strong> A measurement, <code>open-world/tools/runs.mjs</code>: a scripted driver crosses each field with the mender, running or winning first. In the version he had played, running through North Field by the left gap worked every time, in about two seconds. The first attempt at a fix went too far and running never worked anywhere, which is what his second message warned about. The second attempt gives each field's rival its own alertness and lets the mender hang on through one hit. Running with him then worked 7 times in 10 through Mill Field, 1 in 10 through North Field and never through Cross Field. In North Field the script mostly ran out of time, so that figure says little yet. The tuning is not finished.</p>
+<p><em>Corrected on 2026-12-25: the North Field figure was wrong. The script was stuck on a hedge. Running there worked every time. See 16.</em></p>
 <p><strong>The hacks.</strong> <a href="hack-ideas.html"><code>docs/patcher-ideas.md</code></a> lists them. The pages read give no permission to reuse the work, so nothing goes in without asking its author. The suggestion is to let people draw their own fields first.</p>
 <p><strong>Published.</strong> The repo and <a href="https://twenty-seven-fields.retroverse.studio/">the site</a>, on 2026-12-17. No ROM is in the history.</p>
 <h3 id="11-draw-your-own-fields">11. Draw your own fields</h3>
@@ -250,15 +251,74 @@
 <td>Two names for two things, and a landing page about the open world</td>
 </tr>
 <tr>
-<td>the next one</td>
+<td><code>5da9cf6</code></td>
 <td>15</td>
 <td>The documents become pages of the site</td>
+</tr>
+<tr>
+<td><code>d318cee</code></td>
+<td></td>
+<td>The game's song on its page</td>
+</tr>
+<tr>
+<td><code>1cd0645</code></td>
+<td></td>
+<td>The test cartridge goes public</td>
+</tr>
+<tr>
+<td><code>ab964e9</code></td>
+<td></td>
+<td>The trailer on the home page</td>
+</tr>
+<tr>
+<td>the next one</td>
+<td>16</td>
+<td>North Field becomes a gamble</td>
 </tr>
 </tbody>
 </table>
 <h2 id="2026-12-24-the-test-cartridge-goes-public">2026-12-24: the test cartridge goes public</h2>
 <p>Michael said the open world's test cartridge is in a good enough state to share, and asked for it on the shelf in Switchbox. The page now links to it there and has the file to download. The file is <code>site/twenty-seven-fields.bin</code>, a copy of what <code>open-world/</code> builds.</p>
 <p><strong>A trailer.</strong> Michael asked for one while the game is still in development, to be updated later if needed. It is filmed from the test cartridge, and the last card says the game is still being built. He watched it, said it looked good, and asked for it on the home page.</p>
+<h2 id="2026-12-25-session-3">2026-12-25, session 3</h2>
+<h3 id="16-north-field-becomes-a-gamble">16. North Field becomes a gamble</h3>
+<p><strong>Asked.</strong> Where is the game up to, and what should come next? Michael picked this game out of several for an audit. He then said yes to making North Field riskier, correcting the notes and pushing.</p>
+<p><strong>Came back.</strong> The errand never needed a fight. The shortest road from the town to the ford goes through North Field, and running it with the mender worked 12 times in 12, without a hit.</p>
+<p><strong>What went wrong.</strong></p>
+<ol type="1">
+<li>The figure in 10, that running worked 1 time in 10 there, came from a fault in the measuring script. It drove into the hedge just below the gap and stayed there. It now lines up with the gap first.</li>
+<li>The model blamed the rival for being slow to notice. Making it more than four times quicker changed nothing. It was waiting on the right of the field, and the way to the ford is on the left.</li>
+<li>A check that said the rival stood still in North Field was wrong too. The check moved the tank while the game was half way into the next place.</li>
+</ol>
+<p><strong>Changed.</strong> Coming up from the town, the rival now waits by the way out to the ford, and looks for you every 50 frames and not every 110. Two bytes of the cartridge. Measured again, 24 tries each:</p>
+<table>
+<thead>
+<tr>
+<th>Road</th>
+<th>Running</th>
+<th>Winning first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Town to the ford by North Field</td>
+<td>11</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Farm to the ford by Mill Field</td>
+<td>22</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Town to the farm by Cross Field</td>
+<td>0</td>
+<td>18</td>
+</tr>
+</tbody>
+</table>
+<p>So one field is safe to run, one is a gamble and one has to be won. These are a script's figures, and a person will do better or worse.</p>
+<p><strong>Suggested next,</strong> and not decided: a title, and a way to start again from the joystick; the helicopter, with an errand only it can do; the wreck's first clue; a second person driving the rival. Working memory is the limit, with about 34 bytes free, so some tidying comes before the helicopter.</p>
 
   </article>
 </main>

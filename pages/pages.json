@@ -29,9 +29,16 @@
       "toc": 2
     },
     {
+      "from": "open-world/README.md",
+      "to": "open-world.html"
+    },
+    {
       "from": "first-drive/README.md",
       "to": "first-drive.html"
     },
-    { "from": "LYRICS.md", "to": "lyrics.html" }
+    {
+      "from": "LYRICS.md",
+      "to": "lyrics.html"
+    }
   ]
 }

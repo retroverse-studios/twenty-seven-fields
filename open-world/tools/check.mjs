@@ -42,7 +42,7 @@ for (const kind of ['wanders', 'fights']) {
       if (f % 30 === 0) see = (s.p('aim') + 8) & 15;
       if (kind === 'wanders') { if (f % 22 === 0) s.stick(0, ['U', 'U', 'UL', 'UR', 'F', 'UF'][rnd(6)]); }
       else { const d = (see - s.p('dir')) & 15; s.stick(0, d === 0 ? (s.p('sees') ? (f & 8 ? 'F' : '') : 'U') : d < 8 ? 'R' : 'L'); if (f % 300 > 220) s.stick(0, f % 600 > 300 ? 'UL' : 'U'); }
-      if (s.p('room') !== r) back();
+      if (s.p('room') !== r) { s.step(); back(); } // let it finish going in next door first
       s.step(); const h = s.p('hits'); if (h > wh) you++; wh = h; if (h > 1 && !s.p('spin', 1)) s.poke('hits', wh = 0); if (s.p('shield') < 3) { it++; s.poke('shield', 3); }
       if (f % 240 === 0) { if (Math.abs(s.p('xh', 1) - px) + Math.abs(s.p('yh', 1) - py) < 4) stuck++; px = s.p('xh', 1); py = s.p('yh', 1); }
     }

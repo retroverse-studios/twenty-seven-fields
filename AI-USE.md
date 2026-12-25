@@ -44,6 +44,8 @@ I check the work by playing it. I do not review the code line by line; the autom
 
 The automated checks play all fourteen tank games with a scripted player, work both menus, and count the TV lines of every frame. They also check that the patcher makes the same cartridges as the command-line build, byte for byte, and that no eight bytes in a row of *Combat* are in the parts it holds. They play the computer on drawn fields and compare the picture with the drawing, square by square. [`opponent/README.md`](opponent/README.md) lists them, and the one that could not settle anything.
 
+For the open world, they drive every way between the nine places, play the errand from start to finish, ring the bell and count the TV lines. Another script crosses each field many times, running or fighting first, to see which pays. [`open-world/README.md`](open-world/README.md) has the results.
+
 Mistakes may remain. If you find one, please [open an issue](https://github.com/retroverse-studios/twenty-seven-fields/issues) or send a pull request.
 
 ## The project history

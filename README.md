@@ -6,7 +6,7 @@ An idea for an open-world game for the **Atari 2600** that grows out of *Combat*
 
 There are two things here, and they are separate. **Twenty-Seven Fields** is the open world, a new game that needs no ROM. **Tanks: a Combat hack** is where it started: a page that gives your own copy of *Combat* a computer opponent and more.
 
-**Status, 2026-12-17:** the open-world game has nine places, a rival, a bell, a map and one errand. The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it. You can change the rules of its 27 games and draw your own mazes there too.
+**Status, 2026-12-25:** the open-world game has nine places, a rival, a bell, a map and one errand, and its test cartridge can be played from [its page](https://twenty-seven-fields.retroverse.studio/#sofar). The rest of it is ideas. The computer opponent for the arcade game plays, with a title and a menu, as a 4K or an 8K cartridge. It needs your own *Combat* ROM, and one web page adds our part to it. You can change the rules of its 27 games and draw your own mazes there too.
 
 ![The patched arcade game: the title and menu, then a duel against the computer](site/assets/arcade.gif)
 

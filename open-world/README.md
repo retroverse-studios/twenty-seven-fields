@@ -44,6 +44,14 @@ Going into a place copies it to the extra memory, and the picture and the hedges
 
 By `tools/check.mjs`, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, hangs on through one hit, gets out at the second, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET puts it all back. Every frame is 262 lines.
 
+`node tools/runs.mjs` measures running against fighting. A scripted driver takes the mender across each field 24 times. This is how often he arrived, on 2026-12-25:
+
+| Road | Running | Winning first |
+| --- | --- | --- |
+| Town to the ford by North Field | 11 | 15 |
+| Farm to the ford by Mill Field | 22 | 24 |
+| Town to the farm by Cross Field | 0 | 18 |
+
 ## Not in it yet
 
 The helicopter, the plane, more places, what the wreck leads to, a title, and saving.

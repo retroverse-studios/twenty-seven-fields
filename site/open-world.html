@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The open world, so far · Twenty-Seven Fields</title>
+<meta name="description" content="A game of our own, inspired by Combat (Atari, 1977) and carrying on from it. It has none of Combat's code or pictures in it, and needs no ROM.">
+<meta property="og:title" content="The open world, so far · Twenty-Seven Fields">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#24442a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bar"><div class="in">
+  <a href="index.html"><b>Twenty-Seven Fields</b></a>
+  <nav aria-label="The site"><a href="index.html#world">The country</a><a href="index.html#start">Where it started</a><a href="ai-use.html">How it is made</a><a href="journal.html">Journal</a></nav>
+</div></div>
+
+<header class="doc-head"><div class="in">
+  <h1>The open world, so far</h1>
+  <p>From the making of <a href="index.html">Twenty-Seven Fields</a>, an open world for the Atari 2600.</p>
+  
+</div></header>
+
+<main class="in doc-wrap">
+  
+  <article class="doc">
+<p>A game of our own, inspired by <em>Combat</em> (Atari, 1977) and carrying on from it. It has none of <em>Combat</em>'s code or pictures in it, and needs no ROM.</p>
+<p>The first drive (<a href="first-drive.html"><code>../first-drive/</code></a>) grown into the cartridge the game will be built on, with the first errand in it. Not a finished game: nine places out of many, one errand, no title and no ending.</p>
+<p><img src="assets/pages/docs-img-open-world.png" alt="The mender in the town, the mender aboard, the bridge open at the ford, and Cross Field with its new way in" /></p>
+<h2 id="play">Play</h2>
+<pre><code>make run     play it in Stella
+make check   drive it with no window</code></pre>
+<table>
+<thead>
+<tr>
+<th>Control</th>
+<th>In Stella</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turn left and right, drive, back up</td>
+<td>Arrow keys</td>
+</tr>
+<tr>
+<td>Fire, when the rival is there. Open and close the map, when it is not</td>
+<td>Space</td>
+</tr>
+<tr>
+<td>Start again (RESET)</td>
+<td>F2 (Fn+F2 on a Mac laptop)</td>
+</tr>
+</tbody>
+</table>
+<p>The fields, the bell, the shields and the map work as in the first drive.</p>
+<h2 id="the-errand">The errand</h2>
+<p>There is no bridge at the ford. The person there says to fetch the mender, who is in the town and wants a lift. Drive up close and he climbs in. Your tank turns a lighter red while he is aboard.</p>
+<p>He hangs on through one hit. At the second he gets out and goes home. Every way from the town to the ford crosses at least one field that is fought over, so you can run for it, or win the field first and cross while it is quiet. That is the test: <strong>is winning a field worth it when you have something to do with the quiet?</strong></p>
+<p>Take him to the bottom of the ford, across the river. The bridge opens a way into Cross Field, and it stays open when the bell rings.</p>
+<h2 id="the-cartridge">The cartridge</h2>
+<p>32K, the F4SC kind that <em>Dot &amp; Dash</em> uses, with 128 bytes of extra memory and no ARM chip. Stella reads it as F4SC.</p>
+<ul>
+<li><strong>First 4K:</strong> the picture and the rules. About 970 bytes free.</li>
+<li><strong>Second 4K:</strong> the words and the map. About 2,400 free.</li>
+<li><strong>Third 4K:</strong> the places, 110 bytes each. Twenty-four more would fit, which is more than the twenty-seven fields need.</li>
+<li><strong>The other five</strong> are empty.</li>
+</ul>
+<p>Going into a place copies it to the extra memory, and the picture and the hedges are read from there. So a place can change while you play: the bridge is two bytes.</p>
+<h2 id="what-has-been-checked">What has been checked</h2>
+<p>By <code>tools/check.mjs</code>, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, hangs on through one hit, gets out at the second, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET puts it all back. Every frame is 262 lines.</p>
+<p><code>node tools/runs.mjs</code> measures running against fighting. A scripted driver takes the mender across each field 24 times. This is how often he arrived, on 2026-12-25:</p>
+<table>
+<thead>
+<tr>
+<th>Road</th>
+<th>Running</th>
+<th>Winning first</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Town to the ford by North Field</td>
+<td>11</td>
+<td>15</td>
+</tr>
+<tr>
+<td>Farm to the ford by Mill Field</td>
+<td>22</td>
+<td>24</td>
+</tr>
+<tr>
+<td>Town to the farm by Cross Field</td>
+<td>0</td>
+<td>18</td>
+</tr>
+</tbody>
+</table>
+<h2 id="not-in-it-yet">Not in it yet</h2>
+<p>The helicopter, the plane, more places, what the wreck leads to, a title, and saving.</p>
+
+  </article>
+</main>
+
+<footer><div class="in">
+  <p>A <a href="https://2600.retroverse.studio/">RetroVerse Studios</a> project for the Atari 2600, made with the help of generative AI models. This page is made from <code>open-world/README.md</code> in the <a href="https://github.com/retroverse-studios/twenty-seven-fields">project's repository</a>.</p>
+  <p>Atari, Atari 2600 and <em>Combat</em> are trademarks of their owner, which has no part in this.</p>
+</div></footer>
+</body>
+</html>

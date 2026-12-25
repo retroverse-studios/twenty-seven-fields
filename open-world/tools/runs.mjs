@@ -3,6 +3,9 @@
 // then crossing with him. A field lost, or a mender who gets out, is a failure.
 //    node tools/runs.mjs [tries]
 import fs from 'node:fs';
+import { execFile } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 import { load } from '../../opponent/tools/sim.mjs';
 const sym = Object.fromEntries(fs.readFileSync(new URL('../build/world.sym', import.meta.url), 'utf8').split('\n').map((l) => l.match(/^(\S+)\s+([0-9a-f]{4})/)).filter(Boolean).map((m) => [m[1], parseInt(m[2], 16)]));
 const rom = new URL('../build/twenty-seven-fields.bin', import.meta.url).pathname.replaceAll('%20', ' '), tries = Number(process.argv[2] ?? 24);
@@ -32,12 +35,22 @@ async function cross(leg, way, wait) {
     if (way === 'win' && p('foe') & 128) { d = (see - dirNow) & 15; s.stick(0, d === 0 ? (p('sees') ? (f & 8 ? 'F' : '') : 'U') : d < 8 ? 'R' : 'L'); if (f % 300 > 220) s.stick(0, f % 600 > 300 ? 'UL' : 'U'); s.step(); path = null; continue; }
     if (!path || f % 30 === 0) path = route(s, ...me, to, field);
     if (!path) { s.stick(0, 'U'); s.step(); continue; }
-    const n = path[Math.min(path.length - 1, still > 1 ? 1 : 3)], last = path.length < 4; d = last ? ({ '-1': 12, 1: 4, '-3': 0, 3: 8 })[to - field] : turn(n[0] * 4 - me[0], n[1] * 4 - me[1]); d = (d - dirNow) & 15;
+    const n = path[Math.min(path.length - 1, still > 1 ? 1 : 3)], last = path.length < 4;
+    if (last) { // line up with the gap first, or it drives into the hedge beside it for ever
+      const end = path[path.length - 1], side = Math.abs(to - field) === 1, off = side ? me[1] - end[1] * 4 : me[0] - end[0] * 4;
+      if (Math.abs(off) > 1) { d = ((side ? (off < 0 ? 8 : 0) : (off < 0 ? 4 : 12)) - dirNow) & 15; s.stick(0, d === 0 ? 'U' : d < 8 ? 'R' : 'L'); s.step(); continue; }
+    }
+    d = last ? ({ '-1': 12, 1: 4, '-3': 0, 3: 8 })[to - field] : turn(n[0] * 4 - me[0], n[1] * 4 - me[1]); d = (d - dirNow) & 15;
     s.stick(0, d === 0 ? 'U' : d === 1 ? 'UR' : d === 15 ? 'UL' : d < 8 ? 'R' : 'L'); s.step();
   }
   return { ok: false, t: 45, shield: p('shield') };
 }
-for (const leg of LEGS) for (const way of (process.env.WAY ?? 'run win').split(' ')) {
-  const r = []; for (let i = 0; i < tries; i++) r.push(await cross(leg, way, i * 7)); if (process.env.ALL) console.log(r.map((v) => `${v.ok ? 'yes' : 'no'} ${v.t.toFixed(0)}s`).join(', ')); const ok = r.filter((v) => v.ok);
-  console.log(`${leg[0]}: ${way === 'run' ? 'running' : 'winning first'}, the mender got there ${Math.round(100 * ok.length / tries)}% of the time, ${(r.reduce((a, v) => a + v.t, 0) / tries).toFixed(1)}s, shields left ${(r.reduce((a, v) => a + v.shield, 0) / tries).toFixed(1)}`);
+if (process.env.LEG) { // one road, one way of crossing it
+  const leg = LEGS[+process.env.LEG], way = process.env.WAY, r = []; for (let i = 0; i < tries; i++) r.push(await cross(leg, way, i * 7)); const ok = r.filter((v) => v.ok);
+  if (process.env.ALL) console.log(r.map((v) => `${v.ok ? 'yes' : 'no'} ${v.t.toFixed(0)}s`).join(', '));
+  console.log(`${leg[0]}: ${way === 'run' ? 'running' : 'winning first'}, the mender got there ${ok.length} times in ${tries}, ${(r.reduce((a, v) => a + v.t, 0) / tries).toFixed(1)}s, shields left ${(r.reduce((a, v) => a + v.shield, 0) / tries).toFixed(1)}`);
+} else { // all six, three at a time
+  const jobs = LEGS.flatMap((_, l) => ['run', 'win'].map((w) => [l, w])), out = [], self = fileURLToPath(import.meta.url);
+  await Promise.all([0, 1, 2].map(async () => { for (let j; (j = jobs.shift());) { const at = j[0] * 2 + (j[1] === 'win'); out[at] = (await promisify(execFile)(process.execPath, [self, String(tries)], { env: { ...process.env, LEG: j[0], WAY: j[1] } })).stdout; } }));
+  process.stdout.write(out.join(''));
 }

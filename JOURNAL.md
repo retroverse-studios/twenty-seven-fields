@@ -159,6 +159,8 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 
 **Came back.** A measurement, `open-world/tools/runs.mjs`: a scripted driver crosses each field with the mender, running or winning first. In the version he had played, running through North Field by the left gap worked every time, in about two seconds. The first attempt at a fix went too far and running never worked anywhere, which is what his second message warned about. The second attempt gives each field's rival its own alertness and lets the mender hang on through one hit. Running with him then worked 7 times in 10 through Mill Field, 1 in 10 through North Field and never through Cross Field. In North Field the script mostly ran out of time, so that figure says little yet. The tuning is not finished.
 
+*Corrected on 2026-12-25: the North Field figure was wrong. The script was stuck on a hedge. Running there worked every time. See 16.*
+
 **The hacks.** [`docs/patcher-ideas.md`](docs/patcher-ideas.md) lists them. The pages read give no permission to reuse the work, so nothing goes in without asking its author. The suggestion is to let people draw their own fields first.
 
 **Published.** The repo and [the site](https://twenty-seven-fields.retroverse.studio/), on 2026-12-17. No ROM is in the history.
@@ -227,10 +229,40 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `acc5614` | 12 | Mixed games, and the box about other people's patches |
 | `08e471a` | 13 | The open world says what it is inspired by |
 | `0e0f3a5` | 14 | Two names for two things, and a landing page about the open world |
-| the next one | 15 | The documents become pages of the site |
+| `5da9cf6` | 15 | The documents become pages of the site |
+| `d318cee` | | The game's song on its page |
+| `1cd0645` | | The test cartridge goes public |
+| `ab964e9` | | The trailer on the home page |
+| the next one | 16 | North Field becomes a gamble |
 
 ## 2026-12-24: the test cartridge goes public
 
 Michael said the open world's test cartridge is in a good enough state to share, and asked for it on the shelf in Switchbox. The page now links to it there and has the file to download. The file is `site/twenty-seven-fields.bin`, a copy of what `open-world/` builds.
 
 **A trailer.** Michael asked for one while the game is still in development, to be updated later if needed. It is filmed from the test cartridge, and the last card says the game is still being built. He watched it, said it looked good, and asked for it on the home page.
+
+## 2026-12-25, session 3
+
+### 16. North Field becomes a gamble
+
+**Asked.** Where is the game up to, and what should come next? Michael picked this game out of several for an audit. He then said yes to making North Field riskier, correcting the notes and pushing.
+
+**Came back.** The errand never needed a fight. The shortest road from the town to the ford goes through North Field, and running it with the mender worked 12 times in 12, without a hit.
+
+**What went wrong.**
+
+1. The figure in 10, that running worked 1 time in 10 there, came from a fault in the measuring script. It drove into the hedge just below the gap and stayed there. It now lines up with the gap first.
+2. The model blamed the rival for being slow to notice. Making it more than four times quicker changed nothing. It was waiting on the right of the field, and the way to the ford is on the left.
+3. A check that said the rival stood still in North Field was wrong too. The check moved the tank while the game was half way into the next place.
+
+**Changed.** Coming up from the town, the rival now waits by the way out to the ford, and looks for you every 50 frames and not every 110. Two bytes of the cartridge. Measured again, 24 tries each:
+
+| Road | Running | Winning first |
+| --- | --- | --- |
+| Town to the ford by North Field | 11 | 15 |
+| Farm to the ford by Mill Field | 22 | 24 |
+| Town to the farm by Cross Field | 0 | 18 |
+
+So one field is safe to run, one is a gamble and one has to be won. These are a script's figures, and a person will do better or worse.
+
+**Suggested next,** and not decided: a title, and a way to start again from the joystick; the helicopter, with an errand only it can do; the wreck's first clue; a second person driving the rival. Working memory is the limit, with about 34 bytes free, so some tidying comes before the helicopter.
