@@ -2,6 +2,12 @@
   "repo": "https://github.com/retroverse-studios/twenty-seven-fields",
   "pages": [
     {
+      "from": "MANUAL.md",
+      "to": "manual.html",
+      "pdf": true,
+      "description": "How to play Twenty-Seven Fields, an open world for the Atari 2600: the controls, the bell, the rival, and when to run and when to fight."
+    },
+    {
       "from": "AI-USE.md",
       "to": "ai-use.html"
     },

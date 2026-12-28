@@ -233,7 +233,8 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `d318cee` | | The game's song on its page |
 | `1cd0645` | | The test cartridge goes public |
 | `ab964e9` | | The trailer on the home page |
-| the next one | 16 | North Field becomes a gamble |
+| `8819628` | 16 | North Field becomes a gamble |
+| the next one | 17 | The manual |
 
 ## 2026-12-24: the test cartridge goes public
 
@@ -266,3 +267,13 @@ Michael said the open world's test cartridge is in a good enough state to share,
 So one field is safe to run, one is a gamble and one has to be won. These are a script's figures, and a person will do better or worse.
 
 **Suggested next,** and not decided: a title, and a way to start again from the joystick; the helicopter, with an errand only it can do; the wreck's first clue; a second person driving the rival. Working memory is the limit, with about 34 bytes free, so some tidying comes before the helicopter.
+
+## 2026-12-29, session 3, continued
+
+### 17. The manual
+
+**Asked.** Michael said the new balance feels good. He asked for the manual to mention the different strategies, and that running is sometimes not possible. He was not sure whether to name the field.
+
+**Came back.** There was no manual, so the model wrote a short one, [`MANUAL.md`](MANUAL.md), with a page and a PDF on the site. It gives four ways to cross a field: run, win it first, hit the rival once and go, or go round. It says some fields are easy to run, some are a gamble, and some hardly ever let you through.
+
+**The model's choice, open to change.** It does not name the fields. Finding out which is which is part of the game, and the figures may move as the game grows. The measurements stay in the open world's notes.

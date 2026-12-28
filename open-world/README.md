@@ -8,6 +8,8 @@ The first drive ([`../first-drive/`](../first-drive/README.md)) grown into the c
 
 ## Play
 
+[`MANUAL.md`](../MANUAL.md) is the player's manual. These are notes for whoever is working on the game.
+
 ```
 make run     play it in Stella
 make check   drive it with no window

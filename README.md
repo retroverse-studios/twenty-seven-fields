@@ -14,6 +14,7 @@ There are two things here, and they are separate. **Twenty-Seven Fields** is the
 
 | File | What |
 | --- | --- |
+| [`MANUAL.md`](MANUAL.md) | How to play the open-world game, and when to run and when to fight |
 | [`docs/ideas.md`](docs/ideas.md) | The concept as it stands: the world, the rule, the story, the goals, and what is open |
 | [`open-world/README.md`](open-world/README.md) | The open-world game, as far as it goes |
 | [`first-drive/README.md`](first-drive/README.md) | The open world's first test cartridge: driving from place to place, the rival and the bell |

@@ -16,7 +16,7 @@ Some people in the Atari 2600 scene would rather not play or support games made 
 - **Trailer.** Wrote the script, planned how the test cartridge is played in it, painted its three pictures with an image model, and made the music and the voice, with [Trailerwright](https://trailerwright.retroverse.studio/). The game footage is the cartridge running in an emulator.
 - **Sound.** Wrote the click in the patch's menu and the sound effects in the open world, as code.
 
-There is no manual yet.
+- **Manual.** Wrote [`MANUAL.md`](MANUAL.md). Michael asked for it to cover the different ways to cross a field, and to say that running is not always possible.
 
 ## What I did
 
