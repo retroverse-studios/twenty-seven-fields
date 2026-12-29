@@ -29,7 +29,7 @@
   
   <article class="doc">
 <p>A game of our own, inspired by <em>Combat</em> (Atari, 1977) and carrying on from it. It has none of <em>Combat</em>'s code or pictures in it, and needs no ROM.</p>
-<p>The first drive (<a href="first-drive.html"><code>../first-drive/</code></a>) grown into the cartridge the game will be built on, with the first errand in it. Not a finished game: nine places out of many, one errand, no title and no ending.</p>
+<p>The first drive (<a href="first-drive.html"><code>../first-drive/</code></a>) grown into the cartridge the game will be built on, with the first errand in it. Not a finished game: nine places out of many, one errand and no ending.</p>
 <p><img src="assets/pages/docs-img-open-world.png" alt="The mender in the town, the mender aboard, the bridge open at the ford, and Cross Field with its new way in" /></p>
 <h2 id="play">Play</h2>
 <p><a href="manual.html"><code>MANUAL.md</code></a> is the player's manual. These are notes for whoever is working on the game.</p>
@@ -52,7 +52,15 @@ make check   drive it with no window</code></pre>
 <td>Space</td>
 </tr>
 <tr>
-<td>Start again (RESET)</td>
+<td>Start, at the title</td>
+<td>Space</td>
+</tr>
+<tr>
+<td>Back to the title</td>
+<td>Hold Space as the map opens, about two and a half seconds</td>
+</tr>
+<tr>
+<td>Back to the title (RESET)</td>
 <td>F2 (Fn+F2 on a Mac laptop)</td>
 </tr>
 </tbody>
@@ -65,15 +73,16 @@ make check   drive it with no window</code></pre>
 <h2 id="the-cartridge">The cartridge</h2>
 <p>32K, the F4SC kind that <em>Dot &amp; Dash</em> uses, with 128 bytes of extra memory and no ARM chip. Stella reads it as F4SC.</p>
 <ul>
-<li><strong>First 4K:</strong> the picture and the rules. About 970 bytes free.</li>
+<li><strong>First 4K:</strong> the picture and the rules. About 850 bytes free.</li>
 <li><strong>Second 4K:</strong> the words and the map. About 2,400 free.</li>
 <li><strong>Third 4K:</strong> the places, 110 bytes each. Twenty-four more would fit, which is more than the twenty-seven fields need.</li>
-<li><strong>The other five</strong> are empty.</li>
+<li><strong>Fourth 4K:</strong> the title, drawn by <code>tools/title.py</code>. About 2,800 free. It has the memory to itself while it is up, and one byte is used to time the button in the game.</li>
+<li><strong>The other four</strong> are empty.</li>
 </ul>
 <p>Going into a place copies it to the extra memory, and the picture and the hedges are read from there. So a place can change while you play: the bridge is two bytes.</p>
 <h2 id="what-has-been-checked">What has been checked</h2>
-<p>By <code>tools/check.mjs</code>, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, hangs on through one hit, gets out at the second, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET puts it all back. Every frame is 262 lines.</p>
-<p><code>node tools/runs.mjs</code> measures running against fighting. A scripted driver takes the mender across each field 24 times. This is how often he arrived, on 2026-12-25:</p>
+<p>By <code>tools/check.mjs</code>, in an emulator with no window: everything the first drive checks, and the errand from start to finish. The mender climbs in, hangs on through one hit, gets out at the second, is back in the town, stays aboard from place to place, and opens the bridge. The bridge works both ways and outlasts the bell. RESET, then fire, puts it all back. So is the title: fire starts a game, holding the button warns and then goes back, letting go calls it off, and winning a field with the button held down does neither. Every frame is 262 lines.</p>
+<p><code>node tools/runs.mjs</code> measures running against fighting. A scripted driver takes the mender across each field 24 times. This is how often he arrived, on 2026-12-29:</p>
 <table>
 <thead>
 <tr>
@@ -86,7 +95,7 @@ make check   drive it with no window</code></pre>
 <tr>
 <td>Town to the ford by North Field</td>
 <td>11</td>
-<td>15</td>
+<td>18</td>
 </tr>
 <tr>
 <td>Farm to the ford by Mill Field</td>
@@ -96,12 +105,12 @@ make check   drive it with no window</code></pre>
 <tr>
 <td>Town to the farm by Cross Field</td>
 <td>0</td>
-<td>18</td>
+<td>19</td>
 </tr>
 </tbody>
 </table>
 <h2 id="not-in-it-yet">Not in it yet</h2>
-<p>The helicopter, the plane, more places, what the wreck leads to, a title, and saving.</p>
+<p>The helicopter, the plane, more places, what the wreck leads to, and saving.</p>
 
   </article>
 </main>

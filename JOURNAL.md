@@ -234,7 +234,8 @@ He also had the idea of treating *Berzerk* the same way. It is in `../ideas/berz
 | `1cd0645` | | The test cartridge goes public |
 | `ab964e9` | | The trailer on the home page |
 | `8819628` | 16 | North Field becomes a gamble |
-| the next one | 17 | The manual |
+| `c3572a4` | 17 | The manual |
+| the next one | 18 | A title, and a way back to it |
 
 ## 2026-12-24: the test cartridge goes public
 
@@ -277,3 +278,17 @@ So one field is safe to run, one is a gamble and one has to be won. These are a 
 **Came back.** There was no manual, so the model wrote a short one, [`MANUAL.md`](MANUAL.md), with a page and a PDF on the site. It gives four ways to cross a field: run, win it first, hit the rival once and go, or go round. It says some fields are easy to run, some are a gamble, and some hardly ever let you through.
 
 **The model's choice, open to change.** It does not name the fields. Finding out which is which is part of the game, and the figures may move as the game grows. The measurements stay in the open world's notes.
+
+### 18. A title, and a way back to it
+
+**Asked.** Michael said yes to a simple title and a way to start again from the joystick.
+
+**Came back.** A sunset over a patchwork country, with a yellow bell between a red tank and a blue one. The bell rings three times. There are exactly twenty-seven fields in the picture, and the tool that draws it stops if there are not.
+
+**The way back.** The button is busy: it fires in a fight and opens the map anywhere else. So holding it as the map opens goes back to the title. After half a second the line under the map says TO THE TITLE, and letting go calls it off. It cannot happen in a fight, or when a field is won with the button still down. RESET goes to the title as well. It used to start a new game at once.
+
+**What it cost.** One byte of working memory. The title has a 4K bank to itself, and borrows the game's memory, since a new game clears it.
+
+**What went wrong.** The first bell was so wide that it looked like a sunrise, and the second like a tree. Four new checks failed at first: the checks were looking for the title in memory that the game leaves as it was. They look at the picture now. The checks also run four at a time, which more than halved the wait.
+
+**Measured again,** since every game now starts from a different moment: North Field 11 running and 18 winning first, Mill Field 22 and 24, Cross Field 0 and 19, out of 24. Nothing has moved that matters.

@@ -5,7 +5,11 @@ build/places.inc: tools/country.py
 	mkdir -p build
 	python3 tools/country.py build
 
-build/twenty-seven-fields.bin: src/world.asm src/small1.inc src/small2.inc build/places.inc
+build/title.inc: tools/title.py tools/country.py
+	mkdir -p build
+	python3 tools/title.py build
+
+build/twenty-seven-fields.bin: src/world.asm src/titlescreen.inc src/small1.inc src/small2.inc build/places.inc build/title.inc
 	dasm src/world.asm -Ibuild -Isrc -f3 -o$@ -lbuild/world.lst -sbuild/world.sym
 
 run: all

@@ -23,7 +23,7 @@ function route(s, x, y, to, room) { // squares of four dots by four steps, the t
 }
 async function cross(leg, way, wait) {
   const [, a, x, y, dir, field, to] = leg, s = await load(rom), p = (n, i = 0) => s.peek(sym[n] + i), k = (n, v, i = 0) => s.bus.write(sym[n] + i, v);
-  s.run(60 + wait); k('room', a); k('need', 1); k('xh', dir ? x : x - 10 + wait % 5 * 5); k('yh', y); k('dir', dir); k('foe', 0); k('mend', way === 'run' ? 1 : 0); k('grip', 1); k('hedge', 0); k('shield', 3); s.stick(0, 'U'); for (let f = 0; f < 200 && p('room') !== field; f++) s.step();
+  s.run(60); s.stick(0, 'F'); s.run(4); s.stick(0, ''); s.run(4 + wait); k('room', a); k('need', 1); k('xh', dir ? x : x - 10 + wait % 5 * 5); k('yh', y); k('dir', dir); k('foe', 0); k('mend', way === 'run' ? 1 : 0); k('grip', 1); k('hedge', 0); k('shield', 3); s.stick(0, 'U'); for (let f = 0; f < 200 && p('room') !== field; f++) s.step();
   const t0 = s.frame; let won = 0, see = 0, path = null, at = 0, still = 0, lx = 0, ly = 0;
   for (let f = 0; f < 60 * 45; f++) {
     if (p('room') === to) return { ok: p('mend') === 1, t: (s.frame - t0) / 60, shield: p('shield') };

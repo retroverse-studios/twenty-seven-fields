@@ -28,7 +28,7 @@ PLACES = [
 ACROSS = {0: (4, 8), 1: (2, 6), 3: (9, 13), 4: (2, 6), 6: (14, 18)}
 DOWN = {0: "C", 3: "P", 4: "C", 2: "C", 5: "C"}
 GAP = {"C": range(16, 20), "P": range(6, 10)}
-WORDS = ["FIELD QUIET", "THE BELL", "WAIT FOR IT", "BURNT OUT", "GRASS IN IT", "NOBODY DIES", "IT GOES ON", "NO BRIDGE", "FETCH MENDER", "LIFT PLEASE", "TO THE FORD", "WITH MENDER", "HE GOT OUT", "BRIDGE OPEN", "HOLD ON"]
+WORDS = ["FIELD QUIET", "THE BELL", "WAIT FOR IT", "BURNT OUT", "GRASS IN IT", "NOBODY DIES", "IT GOES ON", "NO BRIDGE", "FETCH MENDER", "LIFT PLEASE", "TO THE FORD", "WITH MENDER", "HE GOT OUT", "BRIDGE OPEN", "HOLD ON", "TO THE TITLE"]
 ROWS = 22
 FONT = {
     "A": ".#. #.# ### #.# #.#",
@@ -178,4 +178,5 @@ def main():
             print("  ".join(f"{p[y]:08b}".replace("0", ".").replace("1", "#") for p in pics[:5]))
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -39,7 +39,7 @@ section span[id]{display:block}.sign .state{margin-bottom:14px}.card .btn{align-
 .kit li:last-child{border-bottom:1px solid var(--rule)}
 .kit span{background:var(--hedge);border-radius:4px;padding:12px 10px}
 .kit p{margin:0}
-.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
 figure{margin:0}figure img{width:100%;border:3px solid var(--ink);border-radius:4px}
 figcaption{font-size:16px;line-height:1.45;color:var(--soft);margin-top:8px}
 .steps{padding-left:24px;margin:0 0 18px}.steps li{margin-bottom:8px;max-width:60ch}
@@ -72,7 +72,7 @@ footer a{color:var(--corn)}footer p{margin:0 0 8px}
 .pdf{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:0 18px;border-radius:4px;background:var(--roof);color:#fff!important;font-weight:700;text-decoration:none}
 @media(max-width:800px){.doc-wrap.has-toc{grid-template-columns:minmax(0,1fr)}.toc{position:static;border-bottom:1px solid var(--rule);padding-bottom:14px}}
 @media print{
-  table{break-inside:avoid}
+  table{break-inside:avoid}.doc img{max-height:75mm;width:auto}
   body{background:#fff;font-size:12pt}.bar,.pdf,.toc,footer{display:none}
   .doc-head{background:none;color:var(--ink);padding:0 0 12pt}.doc-head p{color:var(--soft)}
   .doc-wrap,.doc-wrap.has-toc{display:block;padding:0}.doc{border:0;padding:0;max-width:none;background:none}

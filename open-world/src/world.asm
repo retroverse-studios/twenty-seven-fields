@@ -8,10 +8,11 @@
 ; mended.
 ;
 ; Stick: left and right turn, up drives, down backs. Button: fire, or the map
-; where nobody is fighting. RESET: start again.
+; where nobody is fighting; hold it there to go back to the title. RESET: the
+; title too.
 ;
 ; The first 4K holds the picture and the rules, the second the words and the
-; map, the third the places. A place is 110 bytes. Going into one copies it to
+; map, the third the places, the fourth the title. A place is 110 bytes. Going into one copies it to
 ; the extra memory, and the picture and the hedges are read from there, so the
 ; places can be kept anywhere and can change: a bridge is a few bytes.
 ;
@@ -63,6 +64,8 @@ TOWN	= 5
 HITS	= 3			; to make the rival pull back
 TOLL	= 420			; frames to one step of the bell's bar; 17 steps
 RELOAD	= 50
+WARN	= 30			; frames of holding the button before it says what comes of it
+LEAVE	= 150			; and before it does it
 MERCY	= 150			; frames before it fires again after a hit
 
 ; the place you are in, in the extra memory: written at RW, read at RR
@@ -144,6 +147,7 @@ m1	ds 1
 hedge	ds 1			; the colour of this place's edges
 map	ds 1			; bit 7: the map is up
 was	ds 1			; the button last frame
+hold	ds 1			; frames it has been held since it opened the map
 seen	ds 9			; a place you have been to
 txt	ds 12
 	echo "RAM: ", [$FA - *]d, "bytes free, with 6 for the stack"
@@ -165,12 +169,18 @@ txt	ds 12
 	rts
 	sta $FFF4
 	jmp Cold
+	sta $FFF7
+	jmp Title
+	sta $FFF4
+	jmp Start
 	ENDM
 CALLS	= $FFC0
 FarMap	= CALLS
 FarWords = CALLS+10
 FarLoad	= CALLS+20
 FarCold	= CALLS+30
+FarTitle = CALLS+36
+FarStart = CALLS+42
 	MAC BANK		; the number, from 0. The first 256 bytes are the extra memory
 	org $10000+[{1}*$1000]
 	rorg $F000
@@ -337,9 +347,25 @@ Cold	sei
 C_Clr	sta $00,x
 	inx
 	bne C_Clr
+	lda #20
+	sta TIM64T
+	jmp FarTitle
+
+; from the title, below the picture: all the memory cleared, and a game nobody
+; has seen before, from how long the title was up
+Start	ldy frame
+	ldx #$3F
+	lda #0
+St_1	sta $80,x
+	sta $C0,x
+	dex
+	bpl St_1
+	tya
+	bne St_2
 	lda #$5A
-	sta rng
-New	jsr NewGame
+St_2	sta rng
+	jsr NewGame
+	jmp O_Wait
 
 Main	lda #2
 	sta WSYNC
@@ -442,7 +468,7 @@ B_Done
 	lda SWCHB
 	lsr
 	bcs O_Wait
-	jsr NewGame
+	jmp FarTitle
 O_Wait	lda INTIM
 	bne O_Wait
 	jmp Main
@@ -651,8 +677,11 @@ P_Free	lda foe			; with nobody to fight, the button is for the map
 	lda map
 	eor #$80
 	sta map
+	lda #0
+	sta hold
 P_Map	bit map
 	bpl P_Drive
+	jsr Held
 	lda #$FF
 	sta joy
 	rts
@@ -740,6 +769,29 @@ P_Deep	sta yh
 	stx room
 	jmp Enter
 P_Done	rts
+
+; the map is up. Keep hold of the button that opened it to go back to the title.
+; It says so first, and letting go calls it off
+Held	bit INPT4
+	bpl H_1
+	lda hold
+	cmp #WARN
+	bcc H_0
+	lda #1
+	sta sayt
+H_0	lda #0
+	sta hold
+	rts
+H_1	inc hold
+	lda hold
+	cmp #LEAVE
+	bcs H_Go
+	cmp #WARN
+	bcc H_Done
+	lda #W_TO_THE_TITLE
+	jmp Tell
+H_Go	jmp FarTitle
+H_Done	rts
 
 Tell	sta say
 	lda #150
@@ -1202,6 +1254,8 @@ Clock	lda sayt
 	sta say
 C_1	bit foe			; somebody to talk to, or something to look at
 	bvc C_Ride
+	lda hold		; (not over the warning)
+	bne C_Ride
 	lda #13
 	jsr NearBy
 	bcs C_Ride
@@ -1697,7 +1751,10 @@ Ld_Out	rts
 	echo "Places: ", [CALLS - *]d, "bytes free"
 	BANKEND 2
 
+; ------------------------------------------------------------------- the title
 	BANK 3
+	.include "titlescreen.inc"
+	echo "Title: ", [CALLS - *]d, "bytes free"
 	BANKEND 3
 	BANK 4
 	BANKEND 4

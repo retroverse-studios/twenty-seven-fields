@@ -8,7 +8,7 @@ Nothing is ever destroyed in this war. A tank that is hit spins, and the fight g
 
 ## Starting
 
-[Play it in Switchbox](https://switchbox.retroverse.studio/#play/twenty-seven-fields), or [download the cartridge](https://twenty-seven-fields.retroverse.studio/twenty-seven-fields.bin) for Stella. It is 32K, type F4SC. There is no title screen: you start at the depot, in the red tank.
+[Play it in Switchbox](https://switchbox.retroverse.studio/#play/twenty-seven-fields), or [download the cartridge](https://twenty-seven-fields.retroverse.studio/twenty-seven-fields.bin) for Stella. It is 32K, type F4SC. Fire at the title starts a game. You are in the red tank, at the depot.
 
 | Control | On a keyboard, in Stella |
 | --- | --- |
@@ -16,7 +16,10 @@ Nothing is ever destroyed in this war. A tank that is hit spins, and the fight g
 | Up: drive. Down: back up | Arrow keys |
 | Button, when the rival is there: fire | Space |
 | Button, when it is not: open or close the map | Space |
-| RESET: start again | F2 (Fn+F2 on a Mac laptop) |
+| Button, held as the map opens: back to the title | Hold Space |
+| RESET: back to the title | F2 (Fn+F2 on a Mac laptop) |
+
+To start again without leaving the joystick, open the map and keep the button down. After half a second the line under it says **TO THE TITLE**. Let go and you stay in your game. Hold on for two seconds more and the game is over, and the title is back.
 
 ## Getting about
 
